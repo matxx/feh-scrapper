@@ -81,8 +81,22 @@ module Scrappers
       super
     end
 
+    # resets everything (scrapped & filled data), except the responses of the wiki
+    # so the next `handle_everything` re-scraps from the wiki responses (without any request)
+    # and re-fills data from scratch
+    # (to query the wiki again, call `reset_wiki_cache!` before)
     def reset!
       boot
+      reset_all_scrapped_data!
+    end
+
+    # table: name of the cargo table to query again (ex: 'Skills'), or nil for all tables
+    def reset_wiki_cache!(table = nil)
+      if table
+        @wiki_cache&.delete_if { |key, _| key.first == table }
+      else
+        @wiki_cache = nil
+      end
     end
 
     def handle_everything
@@ -218,6 +232,28 @@ module Scrappers
       reset_cached_units!
     end
 
+    # the images & divine codes are not reset (not altered by the fill methods)
+    def reset_all_scrapped_data!
+      reset_all_banners!
+      reset_all_chosen_heroes!
+      reset_all_distributions!
+      reset_all_duo_heroes!
+      reset_all_emblem_heroes!
+      reset_all_harmonized_heroes!
+      reset_all_legendary_heroes!
+      reset_all_mythic_heroes!
+      reset_all_resplendent_heroes!
+      reset_all_sacred_seal_costs!
+      reset_all_skills!
+      reset_all_unit_skills!
+      reset_all_unit_stats!
+      reset_all_units!
+      reset_all_version_updates!
+      reset_all_weapon_upgrades!
+      reset_generic_summon_pool!
+      reset_special_summon_pool!
+    end
+
     def empty_errors
       Hash.new { |h, k| h[k] = [] }
     end
@@ -244,7 +280,16 @@ module Scrappers
       false
     end
 
+    # responses are cached (cf. `reset!` & `reset_wiki_cache!`)
+    # a deep copy is returned, so the fill methods never alter the cached responses
     def retrieve_all_pages(table, fields, limit: BATCH_SIZE, cycle_limit: nil)
+      @wiki_cache ||= {}
+      key = [table, fields, limit, cycle_limit]
+      @wiki_cache[key] ||= query_all_pages(table, fields, limit:, cycle_limit:)
+      Marshal.load(Marshal.dump(@wiki_cache[key]))
+    end
+
+    def query_all_pages(table, fields, limit:, cycle_limit:)
       pages = []
       offset = 0
       cycle = 1
