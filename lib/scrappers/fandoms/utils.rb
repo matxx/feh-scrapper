@@ -55,7 +55,8 @@ module Scrappers
 
       # https://feheroes.fandom.com/wiki/Template:SkillWikiName?action=edit
       def skill_pagename_to_wikiname(str)
-        pagename_to_wikiname(str).gsub('+', ' Plus')
+        # "+" must be replaced before `pagename_to_wikiname` strips it
+        pagename_to_wikiname(str.gsub('+', ' Plus'))
       end
 
       # handling disambiguations (ex: Atlas, Kvasir, Naga, Thief, Seiðr)
