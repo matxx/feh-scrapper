@@ -34,8 +34,14 @@ puts "Updated in #{hours.to_i}h #{minutes.to_i}m #{seconds.to_i}sec"
 
 # after code update
 
+# concerns cannot be reloaded (MultipleIncludedBlocks) and are not re-included
+# if already included => remove it so a brand new module gets created & included
+# (it must be loaded before `units.rb`, which comes first alphabetically)
+concern = 'lib/scrappers/fandoms/units/abbreviated_names.rb'
+Scrappers::Fandoms::Units.send(:remove_const, :AbbreviatedNames)
+load(concern)
 Dir['lib/scrappers/**/*.rb'].each do |file|
-  load(file) unless file == 'lib/scrappers/fandoms/units/abbreviated_names.rb'
+  load(file) unless file == concern
 end
 # a = Scrappers::All.new
 a.reset!
