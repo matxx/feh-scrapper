@@ -272,7 +272,7 @@ module Scrappers
           is_prf: true,
           tier: 1,
 
-          addition_date: owner['AdditionDate'],
+          # addition_date: owner['AdditionDate'],
           release_date:  owner['ReleaseDate'],
           version:       owner[:version],
         }
@@ -330,7 +330,7 @@ module Scrappers
           if unit.nil?
             errors[:owner_not_found] << first_owner_detail['WikiName']
           else
-            addition_date = unit['AdditionDate']
+            # addition_date = unit['AdditionDate']
             release_date  = unit['ReleaseDate']
             version       = unit[:version]
           end
@@ -356,7 +356,7 @@ module Scrappers
           if data.nil?
             errors[:no_owner] << { cat: skill['Scategory'], wikiname: skill['WikiName'] }
           else
-            addition_date = data[:addition_date]
+            # addition_date = data[:addition_date]
             release_date  = data[:release_date]
             version       = data[:version]
           end
@@ -429,7 +429,7 @@ module Scrappers
             end
           ),
 
-          addition_date:,
+          # addition_date:,
           release_date:,
           version:,
         }
