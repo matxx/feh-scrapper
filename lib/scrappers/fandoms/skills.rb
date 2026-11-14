@@ -176,15 +176,45 @@ module Scrappers
           next unless previous['release_date_verified'] == RELEASE_DATE_VERIFIED_MANUALLY
           next (errors[:skill_verified_without_release_date] << skill['WikiName']) if previous['release_date'].blank?
 
-          skill[:addition_date] = previous['addition_date'].presence || previous['release_date']
           skill[:release_date]  = previous['release_date']
+          skill[:addition_date] = previous['addition_date'].presence || previous['release_date']
           # not taken from the previous export, it may not match the release date filled manually
           skill[:version]       = version_for_date(previous['release_date'])
           skill[:release_date_verified] = RELEASE_DATE_VERIFIED_MANUALLY
           errors[:skill_without_version] << skill['WikiName'] if skill[:version].nil?
+
+          fill_skill_owners_with_date(skill)
         end
 
         nil
+      end
+
+      # weapon refine => refine of the owners ; other skill => remix of the owners
+      # (ignored: base weapons, refines of non PRF weapons, non PRF skills which are not part of a remix)
+      # ex: "Physic+" or "Recover+" were added to all staff units in an update (not a remix)
+      # must be launched after `fill_skills_with_availabilities` (cf. `:owner_details`)
+      def fill_skill_owners_with_date(skill)
+        is_weapon = skill['Scategory'] == SKILL_CAT_WEAPON
+        return if is_weapon && skill['RefinePath'].blank?
+        # the refine itself is always flagged as "Exclusive" (ex: "Candlelight Plus SKILL1")
+        # so the base weapon must be checked
+        return if is_weapon && all_skills_by_tag_id[skill[:base_id]]&.dig('Exclusive') != '1'
+        return if !is_weapon && skill['Exclusive'] != '1'
+
+        key = is_weapon ? :refine_date : :remix_date
+
+        skill[:owner_details]&.each do |owner_detail|
+          unit = all_units_by_wikiname[owner_detail['WikiName']]
+          next (errors[:owner_not_found_for_release_date] << owner_detail['WikiName']) if unit.nil?
+
+          date = skill[:release_date]
+          if unit[key].present? && unit[key] != date
+            errors[:"units_with_multiple_#{key}s"] << [unit['WikiName'], [unit[key], date].sort]
+            # keep the latest one
+            date = [unit[key], date].max
+          end
+          unit[key] = date
+        end
       end
 
       def fill_skills_with_genealogy

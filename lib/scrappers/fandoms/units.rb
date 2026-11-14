@@ -443,6 +443,8 @@ module Scrappers
 
           # addition_date: unit['AdditionDate'],
           release_date: unit['ReleaseDate'],
+          refine_date: unit[:refine_date],
+          remix_date: unit[:remix_date],
           version: unit[:version],
         }.merge(
           unit.slice(
