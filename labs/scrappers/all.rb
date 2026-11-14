@@ -7,6 +7,8 @@ $LOAD_PATH.unshift(lib) unless $LOAD_PATH.include?(lib)
 
 require 'scrappers/all'
 
+started_at = Time.now
+
 # a = Scrappers::All.new
 # a = Scrappers::All.new(game8: { force_extraction: true })
 # a = Scrappers::All.new(level: Logger::UNKNOWN)
@@ -19,6 +21,13 @@ a.game8.log_and_launch(:reset_index_files)
 # a.game8.log_and_launch(:reset_html_files)
 # a.game8.log_and_launch(:reset_json_files)
 a.handle_everything
+
+ended_at = Time.now
+duration = ended_at - started_at
+hours = duration / 3600
+minutes = (duration % 3600) / 60
+seconds = duration % 60
+puts "Updated in #{hours.to_i}h #{minutes.to_i}m #{seconds.to_i}sec"
 
 # 3.2.2 :024 > a.fandom.errors[:skills_with_same_name]
 #  => ["Falchion", "Missiletainn", "Rallying Cry", "Umbra Burst"]
