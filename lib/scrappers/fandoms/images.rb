@@ -134,7 +134,7 @@ module Scrappers
                 iiprop: :url,
                 titles:,
               )
-            rescue MediawikiApi::ApiError => e
+            rescue MediawikiApi::ApiError, MediawikiApi::HttpError => e
               raise e unless retry_wiki_error?(e)
 
               retry
