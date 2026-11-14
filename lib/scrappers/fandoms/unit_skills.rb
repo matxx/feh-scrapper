@@ -134,6 +134,12 @@ module Scrappers
         all_skills.each do |skill|
           skill[:owner_details]   = all_unit_skills_by_skill_name[skill['WikiName']]
           skill[:owner_details] ||= all_unit_skills_by_skill_name[skill_pagename_to_wikiname(skill['Name'])]
+          # refines of weapons with a suffix in their WikiName
+          # ex: "Laevatein weapon SKILL1" => "Laevatein weapon", "Missiletainn sword SKILL1" => "Missiletainn sword"
+          if skill[:owner_details].nil? && skill[:base_id]
+            base_wikiname = all_skills_by_tag_id[skill[:base_id]]&.dig('WikiName')
+            skill[:owner_details] = all_unit_skills_by_skill_name[base_wikiname] if base_wikiname
+          end
           skill[:is_in] = hash_for_is_in
           skill[:owner_lowest_rarity_when_obtained] = hash_for_lowest_rarity
           skill[:owner_lowest_rarity_for_inheritance] = hash_for_lowest_rarity
