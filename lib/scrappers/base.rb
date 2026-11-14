@@ -31,7 +31,7 @@ module Scrappers
             raise "method not handled : #{method.class}"
           end
 
-        string = JSON.pretty_generate(hash)
+        string = "#{JSON.pretty_generate(hash)}\n"
         file_write("exports/#{filename}", string)
       end
 
