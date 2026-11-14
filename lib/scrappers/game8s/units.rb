@@ -238,6 +238,15 @@ module Scrappers
             'recommended_bane' => 'none',
             'recommended_plus10' => 'spd',
           )
+        when '629953', '637661', '637660'
+          # https://game8.co/games/fire-emblem-heroes/archives/629953#hl_2
+          # https://game8.co/games/fire-emblem-heroes/archives/637661#hl_2
+          # https://game8.co/games/fire-emblem-heroes/archives/637660#hl_2
+          return base.merge(
+            'recommended_boon' => 'spd',
+            'recommended_bane' => 'def',
+            'recommended_plus10' => 'spd',
+          )
         when '543979'
           # no IV advice (yet ?)
           # https://game8.co/games/fire-emblem-heroes/archives/543979#hl_2
@@ -363,9 +372,9 @@ module Scrappers
           plus10 = [nil, 'Spd']
         end
 
-        recommended_boon = sanitize_iv(ivs[1]) if ivs
-        recommended_bane = sanitize_iv(ivs[3]) if ivs
-        recommended_plus10 = sanitize_iv(plus10[1]) if plus10
+        recommended_boon   = sanitize_iv(ivs[1], base) if ivs
+        recommended_bane   = sanitize_iv(ivs[3], base) if ivs
+        recommended_plus10 = sanitize_iv(plus10[1], base) if plus10
 
         base.merge(
           'recommended_boon' => recommended_boon,
@@ -374,13 +383,16 @@ module Scrappers
         )
       end
 
-      def sanitize_iv(stat)
+      def sanitize_iv(stat, item)
         iv = stat.strip
         return if iv.nil?
         return iv.downcase if ['HP', 'Atk', 'Spd', 'Def', 'Res', 'none'].include?(iv)
         return 'hp' if iv == 'Hp'
 
-        raise_with_item "unknown iv : #{iv}"
+        # raise_with_item "unknown iv : #{iv}"
+        @errors[:iv_not_handled] << [item['game8_id'], iv]
+
+        nil
       end
     end
   end

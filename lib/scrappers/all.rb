@@ -141,6 +141,9 @@ module Scrappers
       'A/R Crux：Ploy' => 'A/R Crux: Ploy',
       'S/D Crux：Ploy' => 'S/D Crux: Ploy',
       'S/R Crux：Ploy' => 'S/R Crux: Ploy',
+      'A/R Crux：Con' => 'A/R Crux: Con',
+      'S/D Crux：Con' => 'S/D Crux: Con',
+      'S/R Crux：Con' => 'S/R Crux: Con',
       'The Plan：Part II' => 'The Plan: Part II',
     }.freeze
 
