@@ -52,14 +52,17 @@ module Scrappers
           end
 
           unit[:release_date] = unit['ReleaseDate'].to_date
-          v = sorted_version_updates.find { |version| version[:release_date] <= unit[:release_date] }
-          if v.nil?
-            errors[:units_without_version] << unit['WikiName']
-            next
-          end
+          version = version_for_date(unit[:release_date])
+          next (errors[:units_without_version] << unit['WikiName']) if version.nil?
 
-          unit[:version] = v[:version]
+          unit[:version] = version
         end
+      end
+
+      # last version released before (or on) the given date
+      def version_for_date(date)
+        date = date.to_date
+        sorted_version_updates.find { |version| version[:release_date] <= date }&.dig(:version)
       end
     end
   end

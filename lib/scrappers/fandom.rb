@@ -130,6 +130,8 @@ module Scrappers
       log_and_launch(:fill_skills_with_availabilities)
       log_and_launch(:fill_skills_with_prefodder)
 
+      log_and_launch(:fill_skills_with_release_dates)
+
       log_and_launch(:fill_seals_with_genealogy)
 
       log_and_launch(:fill_units_with_duo_duel_scores)

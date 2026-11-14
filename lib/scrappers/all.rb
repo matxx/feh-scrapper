@@ -60,10 +60,10 @@ module Scrappers
     end
 
     def handle_everything
+      s3.log_and_launch(:handle_everything)
       pages.log_and_launch(:handle_everything)
       game8.log_and_launch(:handle_everything)
       fandom.log_and_launch(:handle_everything)
-      s3.log_and_launch(:handle_everything)
 
       log_and_launch(:retrieve_game8_unit_ratings)
       log_and_launch(:retrieve_game8_skill_ratings)

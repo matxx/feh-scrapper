@@ -162,6 +162,31 @@ module Scrappers
         end
       end
 
+      # release dates filled manually in the export (more accurate than the release date of the skill owner)
+      RELEASE_DATE_VERIFIED_MANUALLY = 'manually'
+
+      # keep the release dates verified manually in the previous export (s3)
+      # must be launched after `fill_skills_with_availabilities` (cf. `relevant_skill?`)
+      def fill_skills_with_release_dates
+        all_skills.each do |skill|
+          next unless relevant_skill?(skill)
+
+          previous = s3&.all_skills_by_id&.dig(skill['TagID'])
+          next if previous.nil?
+          next unless previous['release_date_verified'] == RELEASE_DATE_VERIFIED_MANUALLY
+          next (errors[:skill_verified_without_release_date] << skill['WikiName']) if previous['release_date'].blank?
+
+          skill[:addition_date] = previous['addition_date'].presence || previous['release_date']
+          skill[:release_date]  = previous['release_date']
+          # not taken from the previous export, it may not match the release date filled manually
+          skill[:version]       = version_for_date(previous['release_date'])
+          skill[:release_date_verified] = RELEASE_DATE_VERIFIED_MANUALLY
+          errors[:skill_without_version] << skill['WikiName'] if skill[:version].nil?
+        end
+
+        nil
+      end
+
       def fill_skills_with_genealogy
         all_skills.each do |skill|
           next if skill['Required'].blank?
@@ -223,6 +248,26 @@ module Scrappers
       end
 
       private
+
+      # page title on the wiki (not escaped)
+      def skill_page_title(skill)
+        return "#{skill_name(skill)} (weapon)" if skill['WikiName'].include?('weapon')
+        return skill_name(skill) if skill['Name'] == 'Falchion'
+        # ex: "Missiletainn sword SKILL1" => "Missiletainn (sword)"
+        return "Missiletainn (#{skill['WikiName'].split[1]})" if skill['Name'] == 'Missiletainn'
+
+        sanitize_name(skill['GroupName'])
+      end
+
+      # Falchion has multiple versions with the same name
+      # ex: "Falchion Mystery SKILL1" => "Falchion (Mystery)"
+      def skill_name(skill)
+        name = sanitize_name(skill['Name'])
+        return name unless name == 'Falchion'
+
+        suffix = skill['WikiName'].match(/\AFalchion ([^ ]+)/)[1]
+        "#{name} (#{suffix})"
+      end
 
       def rec_fill_skill_tier(skill, tier)
         skill[:tier] = tier
@@ -315,9 +360,11 @@ module Scrappers
         constants[:skills_max_might] = might if might && constants[:skills_max_might] < might
         constants[:skills_max_range] = range if range && constants[:skills_max_range] < range
 
-        addition_date = nil
-        release_date = nil
-        version = nil
+        # filled from the previous export (manually verified)
+        # (cf. `fill_skills_with_release_dates`)
+        # addition_date = skill[:addition_date]
+        release_date  = skill[:release_date]
+        version       = skill[:version]
 
         first_owner_detail =
           skill[:owner_details]
@@ -325,7 +372,9 @@ module Scrappers
           &.reject { |us| us['WikiName'].include?('Kiran') }
           &.reject { |us| us['additionDate'].blank? }
           &.min_by { |us| us['additionDate'] }
-        if first_owner_detail
+        if release_date.present?
+          # dates already known
+        elsif first_owner_detail
           unit = all_units_by_wikiname[first_owner_detail['WikiName']]
           if unit.nil?
             errors[:owner_not_found] << first_owner_detail['WikiName']
@@ -362,11 +411,7 @@ module Scrappers
           end
         end
 
-        name = sanitize_name(skill['Name'])
-        if name == 'Falchion'
-          suffix = skill['WikiName'].match(/\AFalchion ([^ ]+)/)[1]
-          name = "#{name} (#{suffix})"
-        end
+        name = skill_name(skill)
 
         errors[:missing_tier_on_skill] << name if tier.nil?
 
@@ -388,9 +433,13 @@ module Scrappers
 
         errors[:missing_refine_image] << name if skill[:base_id].present? && skill[:image_url].blank?
 
-        has_name_of_unit = skill['WikiName'].include?('weapon')
-        fandom_id = skill['GroupName'].tr('/', '_')
-        fandom_id = "#{name} (weapon)" if has_name_of_unit
+        weapon_type = sanitize_weapon_type(skill)
+        refine_kind = skill['RefinePath'].presence
+        if refine_kind == 'skill2' && weapon_type != self.class::WEAPON_C_ST
+          errors[:skill2_refine_on_non_staff] << skill['WikiName']
+        end
+
+        fandom_id = skill_page_title(skill).tr('/', '_')
 
         res = {
           id: skill['TagID'],
@@ -400,7 +449,7 @@ module Scrappers
 
           name:,
           category: skill['Scategory'],
-          weapon_type: sanitize_weapon_type(skill),
+          weapon_type:,
 
           image_url: skill[:image_url],
 
@@ -413,7 +462,7 @@ module Scrappers
 
           has_refine: true_or_nil(skill[:refine_ids].present?),
           refines_max_sp: skill[:refine_ids]&.map { |id| all_skills_by_tag_id[id]['SP'].to_i }&.max,
-          refine_kind: skill['RefinePath'].presence,
+          refine_kind:,
 
           cd:,
           eff: skill['WeaponEffectiveness'].presence&.split(','),
@@ -431,6 +480,7 @@ module Scrappers
 
           # addition_date:,
           release_date:,
+          release_date_verified: skill[:release_date_verified],
           version:,
         }
 
