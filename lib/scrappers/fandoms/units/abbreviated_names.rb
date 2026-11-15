@@ -29,8 +29,8 @@ module Scrappers
             :ABBREVIATED_NAME,
             {
               const_get(:INT_ID_ANNIVERSARY_MARTH) => '35!Marth',
-              const_get(:INT_ID_D_ELINCIA) => 'D!Elincia',
-              const_get(:INT_ID_D_SIGURD) => 'D!Sigurd',
+              # const_get(:INT_ID_D_ELINCIA) => 'D!Elincia',
+              # const_get(:INT_ID_D_SIGURD) => 'D!Sigurd',
 
               const_get(:INT_ID_CAMILLA_ADRIFT) => 'Ad!Camilla',
               const_get(:INT_ID_CORRIN_M_ADRIFT) => 'Ad!Corrin(M)',
