@@ -229,12 +229,17 @@ module Scrappers
         end
         return unless relevant_skill?(skill)
 
+        # by default, fandom fills `additionDate` with the unit release date
+        addition_date = unit_skill['additionDate'].presence
+        addition_date = nil if addition_date && addition_date.to_date == unit['ReleaseDate'].presence&.to_date
+
         {
           unit_id: unit['TagID'],
           skill_id: skill['TagID'],
           default: unit_skill['defaultRarity'].to_i,
           unlock: unit_skill['unlockRarity'].to_i,
-        }
+          addition_date:,
+        }.compact
       end
 
       def duo_unit_skill_as_json(hero)
