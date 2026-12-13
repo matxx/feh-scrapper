@@ -7,45 +7,65 @@ $LOAD_PATH.unshift(lib) unless $LOAD_PATH.include?(lib)
 
 require 'scrappers/all'
 
-started_at = Time.now
+def time_execution(title)
+  started_at = Time.now
 
-# a = Scrappers::All.new
-# a = Scrappers::All.new(game8: { force_extraction: true })
-# a = Scrappers::All.new(level: Logger::UNKNOWN)
-# a = Scrappers::All.new(level: Logger::FATAL)
-# a = Scrappers::All.new(level: Logger::ERROR)
-# a = Scrappers::All.new(level: Logger::WARN)
-a = Scrappers::All.new(level: Logger::INFO)
-# a = Scrappers::All.new(level: Logger::DEBUG)
-a.game8.log_and_launch(:reset_index_files)
-# a.game8.log_and_launch(:reset_html_files)
-# a.game8.log_and_launch(:reset_json_files)
-a.handle_everything
+  res = yield
 
-ended_at = Time.now
-duration = ended_at - started_at
-hours = duration / 3600
-minutes = (duration % 3600) / 60
-seconds = duration % 60
-puts "Updated in #{hours.to_i}h #{minutes.to_i}m #{seconds.to_i}sec"
+  ended_at = Time.now
+  duration = ended_at - started_at
+  hours = duration / 3600
+  minutes = (duration % 3600) / 60
+  seconds = duration % 60
+  puts "#{title} in #{hours.to_i}h #{minutes.to_i}m #{seconds.to_i}sec"
+
+  res
+end
+
+def launch
+  time_execution('Updated') do
+    # a = Scrappers::All.new
+    # a = Scrappers::All.new(game8: { force_extraction: true })
+    # a = Scrappers::All.new(level: Logger::UNKNOWN)
+    # a = Scrappers::All.new(level: Logger::FATAL)
+    # a = Scrappers::All.new(level: Logger::ERROR)
+    # a = Scrappers::All.new(level: Logger::WARN)
+    a = Scrappers::All.new(level: Logger::INFO)
+    # a = Scrappers::All.new(level: Logger::DEBUG)
+    a.game8.log_and_launch(:reset_index_files)
+    # a.game8.log_and_launch(:reset_html_files)
+    # a.game8.log_and_launch(:reset_json_files)
+    a.handle_everything
+    a
+  end
+end
+
+a = launch
 
 # 3.2.2 :024 > a.fandom.errors[:skills_with_same_name]
 #  => ["Falchion", "Missiletainn", "Rallying Cry", "Umbra Burst"]
 
 # after code update
 
-# concerns cannot be reloaded (MultipleIncludedBlocks) and are not re-included
-# if already included => remove it so a brand new module gets created & included
-# (it must be loaded before `units.rb`, which comes first alphabetically)
-concern = 'lib/scrappers/fandoms/units/abbreviated_names.rb'
-Scrappers::Fandoms::Units.send(:remove_const, :AbbreviatedNames)
-load(concern)
-Dir['lib/scrappers/**/*.rb'].each do |file|
-  load(file) unless file == concern
+def reload(scrapper)
+  time_execution('Reloaded') do
+    # concerns cannot be reloaded (MultipleIncludedBlocks) and are not re-included
+    # if already included => remove it so a brand new module gets created & included
+    # (it must be loaded before `units.rb`, which comes first alphabetically)
+    concern = 'lib/scrappers/fandoms/units/abbreviated_names.rb'
+    Scrappers::Fandoms::Units.send(:remove_const, :AbbreviatedNames)
+    load(concern)
+    Dir['lib/scrappers/**/*.rb'].each do |file|
+      load(file) unless file == concern
+    end
+
+    # scrapper = Scrappers::All.new
+    scrapper.reset!
+    scrapper.handle_everything
+  end
 end
-# a = Scrappers::All.new
-a.reset!
-a.handle_everything
+
+reload(a)
 
 a.errors.keys
 
