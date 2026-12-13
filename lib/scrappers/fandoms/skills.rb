@@ -591,6 +591,11 @@ module Scrappers
         end
 
         constants[:keywords] += (base_keywords || []) + (upgrade_desc_keywords || [])
+        check_description_keywords(
+          skill['WikiName'],
+          [full, base_desc, upgrade_d],
+          (base_keywords || []) + (upgrade_desc_keywords || []),
+        )
 
         {
           id: skill['TagID'],
@@ -639,6 +644,7 @@ module Scrappers
         base_keywords = parts[1..].map { |l| "【#{l}" }.presence
 
         constants[:keywords] += base_keywords || []
+        check_description_keywords(id, [full], base_keywords || [])
 
         {
           id:,
@@ -646,6 +652,19 @@ module Scrappers
           base:,
           base_keywords:,
         }.compact
+      end
+
+      KEYWORD_REGEX = /【([^】]*)】/
+
+      # every keyword referenced in a description (ex: "Enables【Canto (２)】")
+      # must have an exact match in the exported keywords
+      # (ex: "【Canto (2)】..." would not match because of the full-width digit)
+      def check_description_keywords(name, descriptions, keywords)
+        keyword_names = keywords.filter_map { |keyword| keyword[/\A#{KEYWORD_REGEX}/o, 1] }
+        referenced_names = descriptions.compact.flat_map { |desc| desc.scan(KEYWORD_REGEX).flatten }.uniq
+
+        missing = referenced_names - keyword_names
+        errors[:skills_with_unmatched_keywords] << [name, missing] if missing.any?
       end
 
       def sanitize_description(desc)
