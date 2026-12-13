@@ -1,6 +1,7 @@
 # frozen_string_literal: true
 
 require 'awesome_print'
+require 'time'
 
 require 'scrappers/base'
 require 'scrappers/fandom'
@@ -318,6 +319,7 @@ module Scrappers
 
     def errors_report
       {
+        exported_at: Time.now.utc.iso8601,
         all: errors,
         pages: pages.errors,
         game8: game8.errors,
