@@ -6,7 +6,7 @@ module Scrappers
   class S3 < Base
     attr_reader :now, :logger, :all_seals_by_id, :all_skills_by_id
 
-    COMMIT = ENV.fetch('FEH_PEELER_COMMIT_HASH').freeze
+    COMMIT = ENV.fetch('COMMIT_HASH').freeze
     DIR = "https://data.feh-peeler.com/commits/#{COMMIT}".freeze
 
     def initialize(level: Logger::ERROR)

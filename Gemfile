@@ -6,6 +6,7 @@ ruby '3.4.1'
 
 gem 'aws-sdk-s3', '~> 1'
 gem 'diffy'
+gem 'dotenv'
 gem 'http'
 gem 'nokogiri'
 gem 'rspec', '~> 3.13'

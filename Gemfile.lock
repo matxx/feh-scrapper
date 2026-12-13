@@ -45,6 +45,7 @@ GEM
     diff-lcs (1.6.2)
     diffy (3.4.4)
     domain_name (0.6.20240107)
+    dotenv (3.2.0)
     drb (2.2.3)
     faraday (2.14.0)
       faraday-net_http (>= 2.0, < 3.5)
@@ -173,6 +174,7 @@ DEPENDENCIES
   awesome_print
   aws-sdk-s3 (~> 1)
   diffy
+  dotenv
   http
   mediawiki_api
   nokogiri

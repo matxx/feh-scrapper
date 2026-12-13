@@ -6,10 +6,10 @@ module Scrappers
   module Utils
     module S3
       def setup_s3
-        Aws.config[:region] = ENV.fetch('FEH_S3_REGION')
+        Aws.config[:region] = ENV.fetch('S3_REGION')
         Aws.config[:credentials] = Aws::Credentials.new(
-          ENV.fetch('FEH_S3_ACCESS_KEY_ID'),
-          ENV.fetch('FEH_S3_SECRET_ACCESS_KEY'),
+          ENV.fetch('S3_ACCESS_KEY_ID'),
+          ENV.fetch('S3_SECRET_ACCESS_KEY'),
         )
         @debug_s3 = ENV.fetch('S3_DEBUG', nil) == 'enabled'
       end
@@ -19,7 +19,7 @@ module Scrappers
       end
 
       def s3_bucket
-        @s3_bucket ||= Aws::S3::Bucket.new(ENV.fetch('FEH_S3_BUCKET_NAME'))
+        @s3_bucket ||= Aws::S3::Bucket.new(ENV.fetch('S3_BUCKET_NAME'))
       end
 
       def s3_files_in(prefix, &)
