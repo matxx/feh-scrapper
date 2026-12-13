@@ -6,8 +6,7 @@ module Scrappers
   class S3 < Base
     attr_reader :now, :logger, :all_seals_by_id, :all_skills_by_id
 
-    COMMIT = ENV.fetch('COMMIT_HASH').freeze
-    DIR = "https://data.feh-peeler.com/commits/#{COMMIT}".freeze
+    BASE_URL = 'https://data.feh-peeler.com/commits'
 
     def initialize(level: Logger::ERROR)
       @now = Time.now
@@ -37,15 +36,19 @@ module Scrappers
       nil
     end
 
+    def commit_hash
+      @commit_hash ||= fetch_json("#{BASE_URL}/latest.json").fetch('commit_hash')
+    end
+
     def fetch_seals
-      @all_seals = fetch_json("#{DIR}/seals.json")
+      @all_seals = fetch_json("#{dir}/seals.json")
       @all_seals_by_id = @all_seals.index_by { |s| s['id'] }
 
       nil
     end
 
     def fetch_skills
-      @all_skills = fetch_json("#{DIR}/skills.json")
+      @all_skills = fetch_json("#{dir}/skills.json")
       @all_skills_by_id = @all_skills.index_by { |s| s['id'] }
 
       nil
@@ -57,12 +60,17 @@ module Scrappers
 
     private
 
+    def dir
+      "#{BASE_URL}/#{commit_hash}"
+    end
+
     def fetch_json(url)
       raw = URI.parse(url).open.read
       JSON.parse(raw)
     end
 
     def boot
+      @commit_hash = nil
       @all_seals = nil
       @all_seals_by_id = nil
       @all_skills = nil
