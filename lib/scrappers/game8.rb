@@ -10,6 +10,10 @@ require 'scrappers/game8s/utils'
 
 module Scrappers
   class Game8 < Base
+    # Game8 refused to serve a page (AWS WAF challenge, error status, empty body):
+    # abort the scrap rather than export empty Game8 data
+    class FetchError < StandardError; end
+
     include Scrappers::Game8s::Skills
     include Scrappers::Game8s::Units
     include Scrappers::Game8s::Utils
@@ -83,8 +87,7 @@ module Scrappers
           html = file_read(html_path)
         else
           logger.warn "-- fetching : #{page_id} - #{kind}"
-          response = HTTP.get(game8_url(page_id))
-          html = response.body.to_s
+          html = fetch_game8_html(game8_url(page_id))
           file_write(html_path, html)
         end
 
@@ -110,6 +113,16 @@ module Scrappers
                 }
                 next
               end
+            if json.empty?
+              logger.error "---- nothing extracted : #{page_id} - #{kind}"
+              errors[:extract_list] << {
+                kind:,
+                page_id:,
+                url: game8_url(page_id),
+                error: 'nothing extracted from the list page',
+              }
+              next
+            end
             file_write(json_path, JSON.pretty_generate(json))
             json
           end
@@ -135,20 +148,38 @@ module Scrappers
           end
 
           logger.warn "-- fetching : #{kind} - #{item['game8_id']} - #{item['game8_name']}"
-          response = HTTP.get(game8_url(item['game8_id']))
+          html = fetch_game8_html(game8_url(item['game8_id']), allow_not_found: true)
           # new units/skills
           # not yet released by game8
-          if response.status.not_found?
+          if html.nil?
             logger.warn "-- skipping save because unit/skill not released : #{html_path}"
             next
           end
 
-          html = response.body.to_s
           file_write(html_path, html)
         end
       end
 
+      if errors[:extract_list].any?
+        kinds = errors[:extract_list].map { |error| error[:kind] }.join(', ')
+        raise FetchError, "could not extract Game8 list pages : #{kinds}"
+      end
+
       nil
+    end
+
+    # returns nil on 404 when allow_not_found (page not released yet)
+    def fetch_game8_html(url, allow_not_found: false)
+      response = HTTP.get(url)
+      return if allow_not_found && response.status.not_found?
+
+      html = response.body.to_s
+      waf_action = response.headers['x-amzn-waf-action']
+      return html if response.status.success? && waf_action.nil? && !html.strip.empty?
+
+      raise FetchError,
+            "Game8 refused #{url} : HTTP #{response.code}, " \
+            "x-amzn-waf-action: #{waf_action.inspect}, body: #{html.bytesize} bytes"
     end
 
     def export_everything
