@@ -170,7 +170,7 @@ module Scrappers
 
     # returns nil on 404 when allow_not_found (page not released yet)
     def fetch_game8_html(url, allow_not_found: false)
-      response = HTTP.get(url)
+      response = game8_http.get(url)
       return if allow_not_found && response.status.not_found?
 
       html = response.body.to_s
@@ -180,6 +180,20 @@ module Scrappers
       raise FetchError,
             "Game8 refused #{url} : HTTP #{response.code}, " \
             "x-amzn-waf-action: #{waf_action.inspect}, body: #{html.bytesize} bytes"
+    end
+
+    # Game8 blocks datacenter IPs (like GitHub runners), PROXY_URL routes its requests elsewhere
+    # e.g. http://user:password@host:port
+    def game8_http
+      @game8_http ||=
+        if (proxy_url = ENV.fetch('PROXY_URL', '')).empty?
+          HTTP
+        else
+          proxy = URI.parse(proxy_url)
+          user = proxy.user && URI.decode_www_form_component(proxy.user)
+          password = proxy.password && URI.decode_www_form_component(proxy.password)
+          HTTP.via(*[proxy.host, proxy.port, user, password].compact)
+        end
     end
 
     def export_everything
