@@ -68,7 +68,9 @@ module Scrappers
       @s3 = s3
 
       @client = MediawikiApi::Client.new 'https://feheroes.fandom.com/api.php'
-      client.log_in(ENV.fetch('WIKIBOT_USERNAME', nil), ENV.fetch('WIKIBOT_PASSWORD', nil))
+      username = ENV.fetch('WIKIBOT_USERNAME', '')
+      password = ENV.fetch('WIKIBOT_PASSWORD', '')
+      client.log_in(username, password) unless username.empty? || password.empty?
 
       @logger = Logger.new($stdout)
       logger.level = level
