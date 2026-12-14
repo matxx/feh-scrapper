@@ -10,6 +10,18 @@ module Scrappers
         "https://game8.co/games/fire-emblem-heroes/archives/#{id}"
       end
 
+      # a real page is titled "<page name>｜Game8" (e.g. "Fire Boost 1｜Game8"),
+      # Game8's generic pages (like its 404) are titled "Game8｜..."
+      # and WAF challenges or CloudFront errors have no <title>
+      # returns nil when the page looks right
+      def game8_page_problem(html)
+        title = html[%r{<title>([^<]*)</title>}, 1]&.strip
+        return 'no <title>' if title.nil?
+        return if title.end_with?('Game8') && !title.start_with?('Game8')
+
+        "unexpected title : #{title}"
+      end
+
       def extract_list(kind, html)
         dom = Nokogiri::HTML.parse(html)
         case kind

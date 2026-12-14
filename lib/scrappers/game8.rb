@@ -175,11 +175,16 @@ module Scrappers
 
       html = response.body.to_s
       waf_action = response.headers['x-amzn-waf-action']
-      return html if response.status.success? && waf_action.nil? && !html.strip.empty?
+      unless response.status.success? && waf_action.nil? && !html.strip.empty?
+        raise FetchError,
+              "Game8 refused #{url} : HTTP #{response.code}, " \
+              "x-amzn-waf-action: #{waf_action.inspect}, body: #{html.bytesize} bytes"
+      end
 
-      raise FetchError,
-            "Game8 refused #{url} : HTTP #{response.code}, " \
-            "x-amzn-waf-action: #{waf_action.inspect}, body: #{html.bytesize} bytes"
+      problem = game8_page_problem(html)
+      raise FetchError, "Game8 served an unexpected page for #{url} : #{problem}" if problem
+
+      html
     end
 
     # Game8 blocks datacenter IPs (like GitHub runners), PROXY_URL routes its requests elsewhere
@@ -243,8 +248,6 @@ module Scrappers
             next
           end
 
-          html = file_read(html_path)
-
           json_path = page_json_key(kind, item['game8_id'])
           if file_exist?(json_path)
             logger.info "-- skipping extract because already done : #{suffix}"
@@ -252,6 +255,7 @@ module Scrappers
           else
             logger.info "-- extracting : #{suffix}"
             @current_item = item['game8_id']
+            html = file_read(html_path)
             json =
               begin
                 extract_item(kind, html, item)
