@@ -47,7 +47,7 @@ module Scrappers
         SLOT_A => 300,
         SLOT_B => 400,
         SLOT_C => 300,
-        SLOT_S => 240,
+        SLOT_S => 300,
       }.freeze
 
       def reset_all_unit_skills!
@@ -104,8 +104,6 @@ module Scrappers
             skills.map { |unit_skill| get_skill_from_wikiname(unit_skill['skill'])['SP'].to_i }.max
           end
 
-          is_missing_dc_seal = unit['WeaponType'].include?('Beast')
-
           errors[:units_without_weapon] << unit['WikiName'] if unit[:original_skills_max_sp_by_slot][SLOT_WEAPON].nil?
 
           unit[:skills_max_sp_by_slot] = {}
@@ -114,14 +112,7 @@ module Scrappers
             # (deals with PRF weapons & Chrom PRF assists skills which are the only "500 SP" assist skills)
             original_skill_max_sp = unit[:original_skills_max_sp_by_slot][slot] || 0
 
-            max_inheritable_sp_cost =
-              if slot == SLOT_S && !is_missing_dc_seal
-                300
-              else
-                MAX_INHERITABLE_SP_COST[slot]
-              end
-
-            unit[:skills_max_sp_by_slot][slot] = [original_skill_max_sp, max_inheritable_sp_cost].max
+            unit[:skills_max_sp_by_slot][slot] = [original_skill_max_sp, MAX_INHERITABLE_SP_COST[slot]].max
           end
 
           unit[:skills_max_sp] = unit[:skills_max_sp_by_slot].values.sum
