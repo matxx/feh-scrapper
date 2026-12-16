@@ -38,15 +38,16 @@ module Scrappers
 
       # https://feheroes.fandom.com/wiki/Special:CargoTables/SummoningEvents
       # WikiName is the same value used by SummoningEventFocuses rows, it lets us
-      # attach a start/end date to each banner (a Page can have several
-      # SummoningEvents rows, ex: multiple EventTypes for the same banner)
+      # attach a name & a start/end date to each appearance of a banner
+      # (a Page can have several SummoningEvents rows : reruns, or other events
+      # with the same focus, ex: "New Heroes: X" & "Free Summon: X")
       def scrap_summoning_events
         return if all_summoning_events
 
         fields = [
           # '_pageName=Page',
           'WikiName',
-          # 'Name',
+          'Name',
           'StartTime',
           'EndTime',
           # 'EventType',
@@ -69,12 +70,7 @@ module Scrappers
       def banners_as_json
         banners =
           all_banner_focuses_by_pagename.map do |name, rows|
-            sanitized_name =
-              name
-              .gsub('&quot;', '"')
-              .gsub('&amp;', '&')
-              .gsub(/ \(Focus\)\Z/, '')
-              .gsub('A Monstrous Harvest', 'A Monstrous Harvest / Treat Fiends') # banner has been renamed after its first appearance
+            page_name = sanitize_name(name)
 
             events = rows.map { |row| row['WikiName'] }.uniq.filter_map do |wikiname|
               event = all_summoning_events_by_wikiname[wikiname]
@@ -103,18 +99,30 @@ module Scrappers
 
               event
             end
-            events.sort_by! { |event| [event['StartTime'] || '', event['EndTime'] || ''] }
+            # when several events start at the same time (ex: "New Heroes: X" & "Free Summon: X"),
+            # the one named like the page comes first, so it gives its name to the banner
+            events.sort_by! do |event|
+              [
+                event['StartTime'] || '',
+                sanitize_name(event['Name']) == page_name ? 0 : 1,
+                event['EndTime'].presence || '9999', # current "Free Summon" have no end time
+              ]
+            end
 
             first_event = events.first
+            # the name of the first appearance (the banner can be renamed in its reruns)
+            base_name = sanitize_name(first_event&.[]('Name')).presence || page_name
             reruns = events[1..].map do |event|
+              event_name = sanitize_name(event['Name'])
               {
+                name: (event_name if event_name.present? && event_name != base_name),
                 start_time: event['StartTime'],
                 end_time: event['EndTime'],
-              }
+              }.compact
             end.presence
 
             {
-              name: sanitized_name,
+              name: base_name,
               fandom_id: escape_url_part(name),
               start_time: first_event&.[]('StartTime'),
               end_time: first_event&.[]('EndTime'),
