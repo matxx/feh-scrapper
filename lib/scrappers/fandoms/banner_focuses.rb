@@ -72,6 +72,14 @@ module Scrappers
           all_banner_focuses_by_pagename.map do |name, rows|
             page_name = sanitize_name(name)
 
+            # every appearance of a banner (first one & reruns) must have the same focus units
+            units_by_wikiname = rows.group_by { |row| row['WikiName'] }.transform_values do |wikiname_rows|
+              wikiname_rows.map { |row| row['Unit'] }.uniq.sort
+            end
+            if units_by_wikiname.values.uniq.size > 1
+              @errors[:banner_focus_reruns_with_different_units] << { page: name, units: units_by_wikiname }
+            end
+
             events = rows.map { |row| row['WikiName'] }.uniq.filter_map do |wikiname|
               event = all_summoning_events_by_wikiname[wikiname]
               if event.nil?
