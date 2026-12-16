@@ -51,7 +51,9 @@ module Scrappers
       return if all_guides
 
       page = 'https://guide.fire-emblem-heroes.com/en-US/category/character/'
-      response = HTTP.get(page)
+      # the CDN serves a stale copy while it refreshes in the background:
+      # a unique query string forces a cache miss, hence a fresh page
+      response = HTTP.get(page, params: { nocache: Time.now.to_i })
       html = response.body.to_s
 
       # MONKEY PATCH: all <li> are wrongfully self closed...
@@ -64,7 +66,7 @@ module Scrappers
 
         all_guides << {
           id: link.split('/').last,
-          name: li.at('.character_name').text.strip,
+          name:  li.at('.character_name').text.strip,
           title: li.at('.character_nick').text.strip,
         }
       end
