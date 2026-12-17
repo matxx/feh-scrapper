@@ -87,6 +87,13 @@ module Scrappers
                 next
               end
 
+              # checked for every event (even the ones with no duration check below)
+              start_time = event['StartTime']&.to_time
+              end_time = event['EndTime']&.to_time
+              if start_time && end_time && end_time < start_time
+                @errors[:banner_focus_summoning_event_ends_before_start] << event
+              end
+
               # "Free Summon" lasts for more than a year
               # and current ones do not have an end_time
               next event if wikiname.include?('Free Summon')
@@ -94,8 +101,6 @@ module Scrappers
               # lasted for 6 months
               next event if wikiname == 'Hero Fest Starter Support 20170810'
 
-              start_time = event['StartTime']&.to_time
-              end_time = event['EndTime']&.to_time
               if start_time && end_time
                 duration = (end_time - start_time) / 3_600 / 24
                 # "summer 1" and "GW Hero Fest CYL" (each year)
