@@ -1,0 +1,3815 @@
+[
+  {
+    "version": "2.0",
+    "date": "2017-11-28",
+    "refines": [
+      {
+        "unit": "Lyn: Lady of the Plains",
+        "weapon": "Sol Katti"
+      },
+      {
+        "unit": "Eldigan: Lionheart",
+        "weapon": "Mystletainn"
+      },
+      {
+        "unit": "Ephraim: Restoration Lord",
+        "weapon": "Siegmund"
+      },
+      {
+        "unit": "Minerva: Red Dragoon",
+        "weapon": "Hauteclere"
+      },
+      {
+        "unit": "Michalis: Ambitious King",
+        "weapon": "Hauteclere"
+      },
+      {
+        "unit": "Takumi: Wild Card",
+        "weapon": "Fujin Yumi"
+      },
+      {
+        "unit": "Jaffar: Angel of Death",
+        "weapon": "Deathly Dagger"
+      }
+    ]
+  },
+  {
+    "version": "2.1",
+    "date": "2018-01-11",
+    "refines": [
+      {
+        "unit": "Sanaki: Begnion's Apostle",
+        "weapon": "Cymbeline"
+      },
+      {
+        "unit": "Jeorge: Perfect Shot",
+        "weapon": "Parthia"
+      }
+    ]
+  },
+  {
+    "version": "2.2",
+    "date": "2018-02-08",
+    "refines": [
+      {
+        "unit": "Zephiel: The Liberator",
+        "weapon": "Eckesachs"
+      },
+      {
+        "unit": "Marth: Altean Prince",
+        "weapon": "Falchion"
+      },
+      {
+        "unit": "Chrom: Exalted Prince",
+        "weapon": "Falchion"
+      },
+      {
+        "unit": "Lucina: Future Witness",
+        "weapon": "Falchion"
+      },
+      {
+        "unit": "Marth: Enigmatic Blade",
+        "weapon": "Falchion"
+      },
+      {
+        "unit": "Alm: Hero of Prophecy",
+        "weapon": "Falchion"
+      },
+      {
+        "unit": "Caeda: Talys's Heart",
+        "weapon": "Wing Sword"
+      },
+      {
+        "unit": "Hinoka: Warrior Princess",
+        "weapon": "Hinoka's Spear"
+      },
+      {
+        "unit": "Raven: Peerless Fighter",
+        "weapon": "Basilikos"
+      },
+      {
+        "unit": "Felicia: Maid Mayhem",
+        "weapon": "Felicia's Plate"
+      }
+    ]
+  },
+  {
+    "version": "2.3",
+    "date": "2018-03-08",
+    "refines": [
+      {
+        "unit": "Eirika: Restoration Lady",
+        "weapon": "Sieglinde"
+      },
+      {
+        "unit": "Leo: Sorcerous Prince",
+        "weapon": "Brynhildr"
+      },
+      {
+        "unit": "Soren: Shrewd Strategist",
+        "weapon": "Wind's Brand"
+      }
+    ]
+  },
+  {
+    "version": "2.4",
+    "date": "2018-04-10",
+    "refines": [
+      {
+        "unit": "Fir: Sword Student",
+        "weapon": "Nameless Blade"
+      },
+      {
+        "unit": "Karel: Sword Demon",
+        "weapon": "Nameless Blade"
+      },
+      {
+        "unit": "Lilina: Delightful Noble",
+        "weapon": "Forblaze"
+      },
+      {
+        "unit": "Roy: Young Lion",
+        "weapon": "Binding Blade"
+      },
+      {
+        "unit": "Lloyd: White Wolf",
+        "weapon": "Regal Blade"
+      }
+    ]
+  },
+  {
+    "version": "2.5",
+    "date": "2018-05-09",
+    "refines": [
+      {
+        "unit": "Clair: Highborn Flier",
+        "weapon": "Rhomphaia"
+      },
+      {
+        "unit": "Camilla: Bewitching Beauty",
+        "weapon": "Camilla's Axe"
+      },
+      {
+        "unit": "Corrin: Fateful Prince",
+        "weapon": "Yato"
+      }
+    ]
+  },
+  {
+    "version": "2.6",
+    "date": "2018-06-08",
+    "refines": [
+      {
+        "unit": "Tiki: Dragon Scion",
+        "weapon": "Breath of Fog"
+      },
+      {
+        "unit": "Tiki: Naga's Voice",
+        "weapon": "Breath of Fog"
+      },
+      {
+        "unit": "Linde: Light Mage",
+        "weapon": "Aura"
+      },
+      {
+        "unit": "Merric: Wind Mage",
+        "weapon": "Excalibur"
+      }
+    ]
+  },
+  {
+    "version": "2.7",
+    "date": "2018-07-09",
+    "refines": [
+      {
+        "unit": "Katarina: Wayward One",
+        "weapon": "Reese's Tome"
+      },
+      {
+        "unit": "Nephenee: Fierce Halberdier",
+        "weapon": "Dauntless Lance"
+      },
+      {
+        "unit": "Titania: Mighty Mercenary",
+        "weapon": "Draconic Poleax"
+      }
+    ]
+  },
+  {
+    "version": "2.8",
+    "date": "2018-08-09",
+    "refines": [
+      {
+        "unit": "Alfonse: Prince of Askr",
+        "weapon": "Fólkvangr"
+      },
+      {
+        "unit": "Sharena: Princess of Askr",
+        "weapon": "Fensalir"
+      },
+      {
+        "unit": "Anna: Commander",
+        "weapon": "Nóatún"
+      }
+    ]
+  },
+  {
+    "version": "2.9",
+    "date": "2018-09-06",
+    "refines": [
+      {
+        "unit": "Cherche: Wyvern Friend",
+        "weapon": "Cherche's Axe"
+      },
+      {
+        "unit": "Odin: Potent Force",
+        "weapon": "Odin's Grimoire"
+      },
+      {
+        "unit": "Celica: Caring Princess",
+        "weapon": "Ragnarok"
+      }
+    ]
+  },
+  {
+    "version": "2.10",
+    "date": "2018-10-09",
+    "refines": [
+      {
+        "unit": "Lon'qu: Solitary Blade",
+        "weapon": "Solitary Blade"
+      },
+      {
+        "unit": "Tana: Winged Princess",
+        "weapon": "Vidofnir"
+      },
+      {
+        "unit": "Innes: Regal Strategician",
+        "weapon": "Nidhogg"
+      }
+    ]
+  },
+  {
+    "version": "2.11",
+    "date": "2018-11-08",
+    "refines": [
+      {
+        "unit": "Saber: Driven Mercenary",
+        "weapon": "Golden Dagger"
+      },
+      {
+        "unit": "Shanna: Sprightly Flier",
+        "weapon": "Shanna's Lance"
+      },
+      {
+        "unit": "Florina: Lovely Flier",
+        "weapon": "Florina's Lance"
+      },
+      {
+        "unit": "Bartre: Fearless Warrior",
+        "weapon": "Axe of Virility"
+      }
+    ]
+  },
+  {
+    "version": "3.0",
+    "date": "2018-12-11",
+    "refines": [
+      {
+        "unit": "Ogma: Loyal Blade",
+        "weapon": "Gladiator's Blade"
+      },
+      {
+        "unit": "Navarre: Scarlet Sword",
+        "weapon": "Scarlet Sword"
+      },
+      {
+        "unit": "Palla: Eldest Whitewing",
+        "weapon": "Whitewing Blade"
+      },
+      {
+        "unit": "Catria: Middle Whitewing",
+        "weapon": "Whitewing Lance"
+      },
+      {
+        "unit": "Est: Junior Whitewing",
+        "weapon": "Whitewing Spear"
+      },
+      {
+        "unit": "Robin: High Deliverer",
+        "weapon": "Tactical Bolt"
+      },
+      {
+        "unit": "Robin: Mystery Tactician",
+        "weapon": "Tactical Gale"
+      }
+    ]
+  },
+  {
+    "version": "3.1",
+    "date": "2019-01-10",
+    "refines": [
+      {
+        "unit": "Tailtiu: Thunder Noble",
+        "weapon": "Tome of Thoron"
+      },
+      {
+        "unit": "Seliph: Heir of Light",
+        "weapon": "Tyrfing"
+      },
+      {
+        "unit": "Julia: Naga's Blood",
+        "weapon": "Naga"
+      },
+      {
+        "unit": "Deirdre: Lady of the Forest",
+        "weapon": "Divine Naga"
+      }
+    ]
+  },
+  {
+    "version": "3.2",
+    "date": "2019-02-07",
+    "refines": [
+      {
+        "unit": "Seth: Silver Knight",
+        "weapon": "Silverbrand"
+      },
+      {
+        "unit": "Hinata: Wild Samurai",
+        "weapon": "Hinata's Katana"
+      },
+      {
+        "unit": "Tharja: Dark Shadow",
+        "weapon": "Tharja's Hex"
+      },
+      {
+        "unit": "Oboro: Fierce Fighter",
+        "weapon": "Oboro's Spear"
+      },
+      {
+        "unit": "Amelia: Rose of the War",
+        "weapon": "Grado Poleax"
+      },
+      {
+        "unit": "Nino: Pious Mage",
+        "weapon": "Iris's Tome"
+      },
+      {
+        "unit": "Niles: Cruel to Be Kind",
+        "weapon": "Niles's Bow"
+      },
+      {
+        "unit": "Eliwood: Knight of Lycia",
+        "weapon": "Durandal"
+      }
+    ]
+  },
+  {
+    "version": "3.3",
+    "date": "2019-03-07",
+    "refines": [
+      {
+        "unit": "Sophia: Nabata Prophet",
+        "weapon": "Eternal Tome"
+      },
+      {
+        "unit": "Klein: Silver Nobleman",
+        "weapon": "Argent Bow"
+      },
+      {
+        "unit": "Linde: Light Mage",
+        "weapon": "Dark Aura"
+      },
+      {
+        "unit": "Delthea: Free Spirit",
+        "weapon": "Dark Aura"
+      },
+      {
+        "unit": "Merric: Wind Mage",
+        "weapon": "Dark Excalibur"
+      },
+      {
+        "unit": "Sonya: Vengeful Mage",
+        "weapon": "Dark Excalibur"
+      }
+    ]
+  },
+  {
+    "version": "3.4",
+    "date": "2019-04-09",
+    "refines": [
+      {
+        "unit": "Cain: The Bull",
+        "weapon": "Bull Blade"
+      },
+      {
+        "unit": "Hana: Focused Samurai",
+        "weapon": "Hana's Katana"
+      },
+      {
+        "unit": "Abel: The Panther",
+        "weapon": "Panther Lance"
+      },
+      {
+        "unit": "Peri: Playful Slayer",
+        "weapon": "Peri's Lance"
+      }
+    ]
+  },
+  {
+    "version": "3.5",
+    "date": "2019-05-09",
+    "refines": [
+      {
+        "unit": "Faye: Devoted Heart",
+        "weapon": "Bow of Devotion"
+      },
+      {
+        "unit": "Lukas: Sharp Soldier",
+        "weapon": "Daybreak Lance"
+      },
+      {
+        "unit": "Stahl: Viridian Knight",
+        "weapon": "Panther Sword"
+      },
+      {
+        "unit": "Sully: Crimson Knight",
+        "weapon": "Bull Spear"
+      }
+    ]
+  },
+  {
+    "version": "3.6",
+    "date": "2019-06-10",
+    "refines": [
+      {
+        "unit": "Oscar: Agile Horseman",
+        "weapon": "Loyal Greatlance"
+      },
+      {
+        "unit": "Saizo: Angry Ninja",
+        "weapon": "Saizo's Star"
+      },
+      {
+        "unit": "Kagero: Honorable Ninja",
+        "weapon": "Kagero's Dart"
+      },
+      {
+        "unit": "Elincia: Lost Princess",
+        "weapon": "Amiti"
+      }
+    ]
+  },
+  {
+    "version": "3.7",
+    "date": "2019-07-08",
+    "refines": [
+      {
+        "unit": "Luke: Rowdy Squire",
+        "weapon": "Rowdy Sword"
+      },
+      {
+        "unit": "Roderick: Steady Squire",
+        "weapon": "Steady Lance"
+      },
+      {
+        "unit": "Matthew: Faithful Spy",
+        "weapon": "Spy's Dagger"
+      },
+      {
+        "unit": "Raigh: Dark Child",
+        "weapon": "Hermit's Tome"
+      }
+    ]
+  },
+  {
+    "version": "3.8",
+    "date": "2019-08-06",
+    "refines": [
+      {
+        "unit": "Selena: Cutting Wit",
+        "weapon": "Selena's Blade"
+      },
+      {
+        "unit": "Beruka: Quiet Assassin",
+        "weapon": "Beruka's Axe"
+      },
+      {
+        "unit": "Mae: Bundle of Energy",
+        "weapon": "Book of Orchids"
+      },
+      {
+        "unit": "Boey: Skillful Survivor",
+        "weapon": "Inscribed Tome"
+      }
+    ]
+  },
+  {
+    "version": "3.9",
+    "date": "2019-09-05",
+    "refines": [
+      {
+        "unit": "Roy: Brave Lion",
+        "weapon": "Blazing Durandal"
+      },
+      {
+        "unit": "Eliwood: Knight of Lycia",
+        "weapon": "Blazing Durandal"
+      },
+      {
+        "unit": "Lucina: Brave Princess",
+        "weapon": "Geirskögul"
+      },
+      {
+        "unit": "Ike: Brave Mercenary",
+        "weapon": "Urvan"
+      },
+      {
+        "unit": "Lyn: Brave Lady",
+        "weapon": "Mulagir"
+      }
+    ]
+  },
+  {
+    "version": "3.10",
+    "date": "2019-10-08",
+    "refines": [
+      {
+        "unit": "Hawkeye: Desert Guardian",
+        "weapon": "Guardian's Axe"
+      },
+      {
+        "unit": "Frederick: Polite Knight",
+        "weapon": "Frederick's Axe"
+      },
+      {
+        "unit": "Virion: Elite Archer",
+        "weapon": "Dignified Bow"
+      },
+      {
+        "unit": "Lute: Prodigy",
+        "weapon": "Weirding Tome"
+      }
+    ]
+  },
+  {
+    "version": "3.11",
+    "date": "2019-11-06",
+    "refines": [
+      {
+        "unit": "Athena: Borderland Sword",
+        "weapon": "Concealed Blade"
+      },
+      {
+        "unit": "Subaki: Perfect Expert",
+        "weapon": "Golden Naginata"
+      },
+      {
+        "unit": "Gordin: Altean Archer",
+        "weapon": "Renowned Bow"
+      },
+      {
+        "unit": "Kana: Dragon Princess",
+        "weapon": "Sun Dragonstone"
+      }
+    ]
+  },
+  {
+    "version": "4.0",
+    "date": "2019-12-05",
+    "refines": [
+      {
+        "unit": "Mathilda: Legendary Knight",
+        "weapon": "Knightly Lance"
+      },
+      {
+        "unit": "Arthur: Hapless Hero",
+        "weapon": "Arthur's Axe"
+      },
+      {
+        "unit": "Clive: Idealistic Knight",
+        "weapon": "Lordly Lance"
+      },
+      {
+        "unit": "Mia: Lady of Blades",
+        "weapon": "Resolute Blade"
+      }
+    ]
+  },
+  {
+    "version": "4.1",
+    "date": "2020-01-08",
+    "refines": [
+      {
+        "unit": "Cordelia: Knight Paragon",
+        "weapon": "Cordelia's Lance"
+      },
+      {
+        "unit": "Rebecca: Wildflower",
+        "weapon": "Rebecca's Bow"
+      },
+      {
+        "unit": "Henry: Twisted Mind",
+        "weapon": "Corvus Tome"
+      },
+      {
+        "unit": "Leif: Prince of Leonster",
+        "weapon": "Light Brand"
+      }
+    ]
+  },
+  {
+    "version": "4.2",
+    "date": "2020-02-06",
+    "refines": [
+      {
+        "unit": "Laslow: Dancing Duelist",
+        "weapon": "Laslow's Blade"
+      },
+      {
+        "unit": "Barst: The Hatchet",
+        "weapon": "Devil Axe"
+      },
+      {
+        "unit": "Jakob: Devoted Servant",
+        "weapon": "Jakob's Tray"
+      },
+      {
+        "unit": "Morgan: Lass from Afar",
+        "weapon": "Father's Tactics"
+      }
+    ]
+  },
+  {
+    "version": "4.3",
+    "date": "2020-03-05",
+    "refines": [
+      {
+        "unit": "Gray: Wry Comrade",
+        "weapon": "Laid-Back Blade"
+      },
+      {
+        "unit": "Tobin: The Clueless One",
+        "weapon": "Jubilant Blade"
+      },
+      {
+        "unit": "Jagen: Veteran Knight",
+        "weapon": "Veteran Lance"
+      },
+      {
+        "unit": "Olwen: Righteous Knight",
+        "weapon": "Thunderhead"
+      }
+    ]
+  },
+  {
+    "version": "4.4",
+    "date": "2020-04-07",
+    "refines": [
+      {
+        "unit": "Gunter: Inveterate Soldier",
+        "weapon": "Inveterate Axe"
+      },
+      {
+        "unit": "Gaius: Candy Stealer",
+        "weapon": "Candied Dagger"
+      },
+      {
+        "unit": "Ursula: Blue Crow",
+        "weapon": "Blue-Crow Tome"
+      },
+      {
+        "unit": "Eirika: Anamnesis Lady",
+        "weapon": "Gleipnir"
+      }
+    ]
+  },
+  {
+    "version": "4.5",
+    "date": "2020-05-07",
+    "refines": [
+      {
+        "unit": "Narcian: Wyvern General",
+        "weapon": "Runeaxe"
+      },
+      {
+        "unit": "Gwendolyn: Adorable Knight",
+        "weapon": "Weighted Lance"
+      },
+      {
+        "unit": "Leon: True of Heart",
+        "weapon": "Bow of Beauty"
+      },
+      {
+        "unit": "Siegbert: Future King",
+        "weapon": "Dark Greatsword"
+      }
+    ]
+  },
+  {
+    "version": "4.6",
+    "date": "2020-06-05",
+    "refines": [
+      {
+        "unit": "Draug: Gentle Giant",
+        "weapon": "Stalwart Sword"
+      },
+      {
+        "unit": "Donnel: Village Hero",
+        "weapon": "Hewn Lance"
+      },
+      {
+        "unit": "Clarisse: Sniper in the Dark",
+        "weapon": "Sniper's Bow"
+      },
+      {
+        "unit": "Myrrh: Great Dragon",
+        "weapon": "Great Flame"
+      }
+    ]
+  },
+  {
+    "version": "4.7",
+    "date": "2020-07-06",
+    "refines": [
+      {
+        "unit": "Berkut: Prideful Prince",
+        "weapon": "Dark Royal Spear"
+      },
+      {
+        "unit": "Sheena: Princess of Gra",
+        "weapon": "Crimson Axe"
+      },
+      {
+        "unit": "Corrin: Fateful Princess",
+        "weapon": "Gloom Breath"
+      },
+      {
+        "unit": "Celica: Imprisoned Soul",
+        "weapon": "Beloved Zofia"
+      }
+    ]
+  },
+  {
+    "version": "4.8",
+    "date": "2020-08-06",
+    "refines": [
+      {
+        "unit": "Legion: Masked Maniac",
+        "weapon": "Sneering Axe"
+      },
+      {
+        "unit": "Cecilia: Etrurian General",
+        "weapon": "Tome of Order"
+      },
+      {
+        "unit": "Setsuna: Absent Archer",
+        "weapon": "Setsuna's Yumi"
+      },
+      {
+        "unit": "Shiro: Raw Talent",
+        "weapon": "Bright Naginata"
+      }
+    ]
+  },
+  {
+    "version": "4.9",
+    "date": "2020-09-07",
+    "refines": [
+      {
+        "unit": "Celica: Warrior Priestess",
+        "weapon": "Royal Sword"
+      },
+      {
+        "unit": "Hector: Brave Warrior",
+        "weapon": "Maltet"
+      },
+      {
+        "unit": "Ephraim: Sacred Twin Lord",
+        "weapon": "Garm"
+      },
+      {
+        "unit": "Veronica: Brave Princess",
+        "weapon": "Hliðskjálf"
+      }
+    ]
+  },
+  {
+    "version": "4.10",
+    "date": "2020-10-07",
+    "refines": [
+      {
+        "unit": "Effie: Army of One",
+        "weapon": "Effie's Lance"
+      },
+      {
+        "unit": "Rhajat: Black Magician",
+        "weapon": "Obsessive Curse"
+      },
+      {
+        "unit": "Sigurd: Holy Knight",
+        "weapon": "Divine Tyrfing"
+      },
+      {
+        "unit": "Seliph: Heir of Light",
+        "weapon": "Divine Tyrfing"
+      },
+      {
+        "unit": "Arvis: Emperor of Flame",
+        "weapon": "Valflame"
+      },
+      {
+        "unit": "Saias: Bishop of Flame",
+        "weapon": "Wargod's Tome"
+      }
+    ]
+  },
+  {
+    "version": "4.11",
+    "date": "2020-11-05",
+    "refines": [
+      {
+        "unit": "Fae: Divine Dragon",
+        "weapon": "Eternal Breath"
+      },
+      {
+        "unit": "Elise: Budding Flower",
+        "weapon": "Elise's Staff"
+      },
+      {
+        "unit": "Valter: Dark Moonstone",
+        "weapon": "Cursed Lance"
+      },
+      {
+        "unit": "Micaiah: Priestess of Dawn",
+        "weapon": "Thani"
+      }
+    ]
+  },
+  {
+    "version": "5.0",
+    "date": "2020-12-08",
+    "refines": [
+      {
+        "unit": "Oliver: Admirer of Beauty",
+        "weapon": "Tome of Favors"
+      },
+      {
+        "unit": "Nowi: Eternal Youth",
+        "weapon": "Purifying Breath"
+      },
+      {
+        "unit": "Mist: Helpful Sister",
+        "weapon": "Elena's Staff"
+      },
+      {
+        "unit": "Chrom: Knight Exalt",
+        "weapon": "Sealed Falchion"
+      },
+      {
+        "unit": "Chrom: Exalted Prince",
+        "weapon": "Sealed Falchion"
+      },
+      {
+        "unit": "Lucina: Future Witness",
+        "weapon": "Sealed Falchion"
+      },
+      {
+        "unit": "Marth: Enigmatic Blade",
+        "weapon": "Sealed Falchion"
+      }
+    ]
+  },
+  {
+    "version": "5.1",
+    "date": "2021-01-07",
+    "refines": [
+      {
+        "unit": "Arden: Strong and Tough",
+        "weapon": "Arden's Blade"
+      },
+      {
+        "unit": "Genny: Endearing Ally",
+        "weapon": "Springtime Staff"
+      },
+      {
+        "unit": "Lewyn: Guiding Breeze",
+        "weapon": "Forseti"
+      },
+      {
+        "unit": "Hinoka: Blue Sky Warrior",
+        "weapon": "Warrior Princess"
+      }
+    ]
+  },
+  {
+    "version": "5.2",
+    "date": "2021-02-04",
+    "refines": [
+      {
+        "unit": "Nina: Eye Spy",
+        "weapon": "Spy-Song Bow"
+      },
+      {
+        "unit": "Joshua: Tempest King",
+        "weapon": "Audhulma"
+      },
+      {
+        "unit": "Reinhardt: Thunder's Sword",
+        "weapon": "Meisterschwert"
+      },
+      {
+        "unit": "Nino: Pale Flower",
+        "weapon": "Giga Excalibur"
+      }
+    ],
+    "remixes": [
+      {
+        "unit": "Fjorm: Princess of Ice",
+        "skills": [
+          "Ice Mirror II",
+          "Atk/Def Unity"
+        ]
+      },
+      {
+        "unit": "Ike: Vanguard Legend",
+        "skills": [
+          "Radiant Aether II",
+          "Joint Drive Res"
+        ]
+      }
+    ]
+  },
+  {
+    "version": "5.3",
+    "date": "2021-03-04",
+    "refines": [
+      {
+        "unit": "Ayra: Astra's Wielder",
+        "weapon": "Ayra's Blade"
+      },
+      {
+        "unit": "Nowi: Eternal Witch",
+        "weapon": "Grimoire"
+      },
+      {
+        "unit": "Lyon: Shadow Prince",
+        "weapon": "Naglfar"
+      },
+      {
+        "unit": "L'Arachel: Princess of Light",
+        "weapon": "Ivaldi"
+      },
+      {
+        "unit": "Ishtar: Thunder Goddess",
+        "weapon": "Mjölnir"
+      }
+    ]
+  },
+  {
+    "version": "5.4",
+    "date": "2021-04-05",
+    "refines": [
+      {
+        "unit": "Marisa: Crimson Flash",
+        "weapon": "Shamshir"
+      },
+      {
+        "unit": "Sumia: Maid of Flowers",
+        "weapon": "Flower Lance"
+      },
+      {
+        "unit": "Morgan: Lad from Afar",
+        "weapon": "Grima's Truth"
+      },
+      {
+        "unit": "Quan: Luminous Lancer",
+        "weapon": "Gáe Bolg"
+      },
+      {
+        "unit": "Hector: Just Here to Fight",
+        "weapon": "Berserk Armads"
+      }
+    ]
+  },
+  {
+    "version": "5.5",
+    "date": "2021-05-06",
+    "refines": [
+      {
+        "unit": "Ike: Young Mercenary",
+        "weapon": "Ragnell"
+      },
+      {
+        "unit": "Ike: Vanguard Legend",
+        "weapon": "Ragnell"
+      },
+      {
+        "unit": "Black Knight: Sinister General",
+        "weapon": "Alondite"
+      },
+      {
+        "unit": "Zelgius: Jet-Black General",
+        "weapon": "Alondite"
+      },
+      {
+        "unit": "Ryoma: Peerless Samurai",
+        "weapon": "Raijinto"
+      },
+      {
+        "unit": "Ryoma: Supreme Samurai",
+        "weapon": "Raijinto"
+      },
+      {
+        "unit": "Xander: Paragon Knight",
+        "weapon": "Siegfried"
+      },
+      {
+        "unit": "Camus: Sable Knight",
+        "weapon": "Gradivus"
+      },
+      {
+        "unit": "Hardin: Dark Emperor",
+        "weapon": "Gradivus"
+      }
+    ],
+    "remixes": [
+      {
+        "unit": "Gunnthrá: Voice of Dreams",
+        "skills": [
+          "Atk/Res Solo 4",
+          "Chilling Seal II"
+        ]
+      },
+      {
+        "unit": "Ryoma: Supreme Samurai",
+        "skills": [
+          "Bushido II",
+          "Atk/Spd Rein 3"
+        ]
+      }
+    ]
+  },
+  {
+    "version": "5.6",
+    "date": "2021-06-07",
+    "refines": [
+      {
+        "unit": "Karla: Sword Vassal",
+        "weapon": "Vassal's Blade"
+      },
+      {
+        "unit": "Sharena: Spring Princess",
+        "weapon": "Muninn's Egg"
+      },
+      {
+        "unit": "Takumi: Empty Vessel",
+        "weapon": "Skadi"
+      },
+      {
+        "unit": "Flora: Cold as Ice",
+        "weapon": "Hoarfrost Knife"
+      },
+      {
+        "unit": "Sothe: Zephyr",
+        "weapon": "Peshkatz"
+      }
+    ]
+  },
+  {
+    "version": "5.7",
+    "date": "2021-07-06",
+    "refines": [
+      {
+        "unit": "Gerome: Masked Rider",
+        "weapon": "Masking Axe"
+      },
+      {
+        "unit": "Fjorm: Princess of Ice",
+        "weapon": "Leiptr"
+      },
+      {
+        "unit": "Catria: Spring Whitewing",
+        "weapon": "Huginn's Egg"
+      },
+      {
+        "unit": "Dorcas: Serene Warrior",
+        "weapon": "Stout Tomahawk"
+      },
+      {
+        "unit": "Gunnthrá: Voice of Dreams",
+        "weapon": "Blizzard"
+      },
+      {
+        "unit": "Robin: Fell Reincarnation",
+        "weapon": "Expiration"
+      },
+      {
+        "unit": "Robin: Fell Vessel",
+        "weapon": "Expiration"
+      }
+    ],
+    "remixes": [
+      {
+        "unit": "Lyn: Lady of the Wind",
+        "skills": [
+          "Laws of Sacae II",
+          "Joint Drive Spd"
+        ]
+      },
+      {
+        "unit": "Robin: Fell Vessel",
+        "skills": [
+          "Dragonskin II",
+          "Spd/Res Rein 3"
+        ]
+      }
+    ]
+  },
+  {
+    "version": "5.8",
+    "date": "2021-08-04",
+    "refines": [
+      {
+        "unit": "Finn: Lance of Legend",
+        "weapon": "Loyalty Spear"
+      },
+      {
+        "unit": "Maribelle: Dire Damsel",
+        "weapon": "Punishment Staff"
+      },
+      {
+        "unit": "Ares: Black Knight",
+        "weapon": "Dark Mystletainn"
+      },
+      {
+        "unit": "Eldigan: Lionheart",
+        "weapon": "Dark Mystletainn"
+      },
+      {
+        "unit": "Laegjarn: Sheathed Steel",
+        "weapon": "Níu"
+      },
+      {
+        "unit": "Sanaki: Apostle in White",
+        "weapon": "Nifl Frostflowers"
+      }
+    ],
+    "remixes": [
+      {
+        "unit": "Fjorm: Princess of Ice",
+        "skills": [
+          "Mirror Stance 3"
+        ]
+      }
+    ]
+  },
+  {
+    "version": "5.9",
+    "date": "2021-09-06",
+    "refines": [
+      {
+        "unit": "Kana: Dragon Spawn",
+        "weapon": "Dusk Dragonstone"
+      },
+      {
+        "unit": "Alm: Imperial Ascent",
+        "weapon": "Dracofalchion"
+      },
+      {
+        "unit": "Ephraim: Legendary Lord",
+        "weapon": "Flame Siegmund"
+      },
+      {
+        "unit": "Ephraim: Restoration Lord",
+        "weapon": "Flame Siegmund"
+      },
+      {
+        "unit": "Eliwood: Marquess Pherae",
+        "weapon": "Ninis's Ice Lance"
+      },
+      {
+        "unit": "Lyn: Lady of the Wind",
+        "weapon": "Swift Mulagir"
+      },
+      {
+        "unit": "Micaiah: Queen of Dawn",
+        "weapon": "Light of Dawn"
+      },
+      {
+        "unit": "Camilla: Light of Nohr",
+        "weapon": "Sanngriðr"
+      }
+    ],
+    "remixes": [
+      {
+        "unit": "Ephraim: Legendary Lord",
+        "skills": [
+          "Atk/Def Solo 4",
+          "Solar Brace II"
+        ]
+      },
+      {
+        "unit": "Hector: Marquess of Ostia",
+        "skills": [
+          "Crafty Fighter 3",
+          "Ostia's Pulse II"
+        ]
+      }
+    ]
+  },
+  {
+    "version": "5.10",
+    "date": "2021-10-06",
+    "refines": [
+      {
+        "unit": "Soleil: Adorable Adorer",
+        "weapon": "Soleil's Shine"
+      },
+      {
+        "unit": "Laevatein: Searing Steel",
+        "weapon": "Laevatein"
+      },
+      {
+        "unit": "Owain: Chosen One",
+        "weapon": "Missiletainn"
+      },
+      {
+        "unit": "Julius: Scion of Darkness",
+        "weapon": "Loptous"
+      },
+      {
+        "unit": "Tharja: Obsessive Bride",
+        "weapon": "Múspell Fireposy"
+      }
+    ]
+  },
+  {
+    "version": "5.11",
+    "date": "2021-11-04",
+    "refines": [
+      {
+        "unit": "Linus: Mad Dog",
+        "weapon": "Fanged Basilikos"
+      },
+      {
+        "unit": "Kaze: Easygoing Ninja",
+        "weapon": "Kaze's Needle"
+      },
+      {
+        "unit": "Marth: Hero-King",
+        "weapon": "Exalted Falchion"
+      },
+      {
+        "unit": "Tana: Noble and Nimble",
+        "weapon": "Fruit of Iðunn"
+      },
+      {
+        "unit": "Kliff: Curious Spirit",
+        "weapon": "Sagittae"
+      },
+      {
+        "unit": "Hector: Marquess of Ostia",
+        "weapon": "Thunder Armads"
+      },
+      {
+        "unit": "Helbindi: Savage Scourge",
+        "weapon": "Býleistr"
+      },
+      {
+        "unit": "Tiki: Legendary Dragon",
+        "weapon": "Divine Mist"
+      }
+    ],
+    "remixes": [
+      {
+        "unit": "Marth: Hero-King",
+        "skills": [
+          "Shining Emblem",
+          "Binding Shield II"
+        ]
+      },
+      {
+        "unit": "Tiki: Legendary Dragon",
+        "skills": [
+          "Slick Fighter 3",
+          "With Everyone! II"
+        ]
+      }
+    ]
+  },
+  {
+    "version": "6.0",
+    "date": "2021-12-06",
+    "refines": [
+      {
+        "unit": "Libra: Fetching Friar",
+        "weapon": "Inviolable Axe"
+      },
+      {
+        "unit": "Tiki: Beachside Scion",
+        "weapon": "Summer's Breath"
+      },
+      {
+        "unit": "Nailah: Unflinching Eye",
+        "weapon": "Wolf Queen Fang"
+      },
+      {
+        "unit": "Walhart: The Conqueror",
+        "weapon": "Wolf Berg"
+      },
+      {
+        "unit": "Loki: The Trickster",
+        "weapon": "Thökk"
+      }
+    ]
+  },
+  {
+    "version": "6.1",
+    "date": "2022-01-06",
+    "refines": [
+      {
+        "unit": "Canas: Wisdom Seeker",
+        "weapon": "Ancient Codex"
+      },
+      {
+        "unit": "Silas: Loyal Knight",
+        "weapon": "Sworn Lance"
+      },
+      {
+        "unit": "Eirika: Graceful Resolve",
+        "weapon": "Storm Sieglinde"
+      },
+      {
+        "unit": "Myrrh: Spooky Monster",
+        "weapon": "Spirit Breath"
+      },
+      {
+        "unit": "Lucina: Glorious Archer",
+        "weapon": "Thögn"
+      },
+      {
+        "unit": "Corrin: Dream Prince",
+        "weapon": "Draconic Rage"
+      },
+      {
+        "unit": "Corrin: Dream Princess",
+        "weapon": "Draconic Rage"
+      }
+    ],
+    "remixes": [
+      {
+        "unit": "Eirika: Graceful Resolve",
+        "skills": [
+          "Atk/Spd Solo 4",
+          "Lunar Brace II"
+        ]
+      },
+      {
+        "unit": "Lucina: Glorious Archer",
+        "skills": [
+          "Future Vision II",
+          "Swift Sparrow 3"
+        ]
+      }
+    ]
+  },
+  {
+    "version": "6.2",
+    "date": "2022-02-07",
+    "refines": [
+      {
+        "unit": "Lugh: Anima Child",
+        "weapon": "Tome of Reason"
+      },
+      {
+        "unit": "Jamke: Prince of Verdane",
+        "weapon": "Bow of Verdane"
+      },
+      {
+        "unit": "Legault: The Hurricane",
+        "weapon": "Hurricane Dagger"
+      },
+      {
+        "unit": "Hríd: Icy Blade",
+        "weapon": "Gjöll"
+      },
+      {
+        "unit": "Camilla: Flower of Fantasy",
+        "weapon": "Book of Dreams"
+      },
+      {
+        "unit": "Ephraim: Sparkling Gallantly",
+        "weapon": "Festive Siegmund"
+      },
+      {
+        "unit": "Eir: Merciful Death",
+        "weapon": "Lyfjaberg"
+      }
+    ],
+    "remixes": [
+      {
+        "unit": "Hríd: Icy Blade",
+        "skills": [
+          "Freezing Seal II",
+          "Atk/Def Menace"
+        ]
+      },
+      {
+        "unit": "Eir: Merciful Death",
+        "skills": [
+          "Atk/Res Unity",
+          "Sparkling Boost+"
+        ]
+      }
+    ]
+  },
+  {
+    "version": "6.3",
+    "date": "2022-03-07",
+    "refines": [
+      {
+        "unit": "Shigure: Uplifting Artist",
+        "weapon": "Azure Lance"
+      },
+      {
+        "unit": "Sue: Doe of the Plains",
+        "weapon": "Quick Mulagir"
+      },
+      {
+        "unit": "Mikoto: Caring Mother",
+        "weapon": "Doting Staff"
+      },
+      {
+        "unit": "Gunnthrá: Year's First Dream",
+        "weapon": "Hikami"
+      },
+      {
+        "unit": "Garon: King of Nohr",
+        "weapon": "Breath of Blight"
+      },
+      {
+        "unit": "Azura: Vallite Songstress",
+        "weapon": "Prayer Wheel"
+      }
+    ],
+    "remixes": [
+      {
+        "unit": "Azura: Vallite Songstress",
+        "skills": [
+          "Gray Waves II",
+          "Atk/Spd Push 4"
+        ]
+      }
+    ]
+  },
+  {
+    "version": "6.4",
+    "date": "2022-04-06",
+    "refines": [
+      {
+        "unit": "Aversa: Dark One",
+        "weapon": "Aversa's Night"
+      },
+      {
+        "unit": "Tibarn: Lord of the Air",
+        "weapon": "Hawk King Claw"
+      },
+      {
+        "unit": "Ylgr: Fresh Snowfall",
+        "weapon": "Sylgr"
+      },
+      {
+        "unit": "Selkie: Free Spirit",
+        "weapon": "Foxkit Fang"
+      },
+      {
+        "unit": "Veronica: Spring Princess",
+        "weapon": "Veðrfölnir's Egg"
+      }
+    ]
+  },
+  {
+    "version": "6.5",
+    "date": "2022-05-09",
+    "refines": [
+      {
+        "unit": "Thea: Stormy Flier",
+        "weapon": "Icy Maltet"
+      },
+      {
+        "unit": "Gharnef: Dark Pontifex",
+        "weapon": "Imhullu"
+      },
+      {
+        "unit": "Idunn: Dark Priestess",
+        "weapon": "Demonic Breath"
+      },
+      {
+        "unit": "Felicia: Off the Menu",
+        "weapon": "Eldhrímnir"
+      },
+      {
+        "unit": "Kaden: Kitsune Braggart",
+        "weapon": "Kitsune Fang"
+      },
+      {
+        "unit": "Duma: God of Strength",
+        "weapon": "Fell Breath"
+      }
+    ],
+    "remixes": [
+      {
+        "unit": "Duma: God of Strength",
+        "skills": [
+          "Fury 4",
+          "Upheaval+"
+        ]
+      }
+    ]
+  },
+  {
+    "version": "6.6",
+    "date": "2022-06-07",
+    "refines": [
+      {
+        "unit": "Flora: Signature Dish",
+        "weapon": "Sæhrímnir"
+      },
+      {
+        "unit": "Berkut: Purgatorial Prince",
+        "weapon": "Kriemhild"
+      },
+      {
+        "unit": "Naesala: Sky's Shadow",
+        "weapon": "Raven King Beak"
+      },
+      {
+        "unit": "Ranulf: Friend of Nations",
+        "weapon": "Covert Cat Fang"
+      },
+      {
+        "unit": "Velouria: Wolf Cub",
+        "weapon": "Wolfpup Fang"
+      }
+    ]
+  },
+  {
+    "version": "6.7",
+    "date": "2022-07-05",
+    "refines": [
+      {
+        "unit": "Kjelle: Fair Fighter",
+        "weapon": "Heartbeat Lance"
+      },
+      {
+        "unit": "Roy: Blazing Lion",
+        "weapon": "Dragonbind"
+      },
+      {
+        "unit": "Mareeta: The Blade's Pawn",
+        "weapon": "Shadow Sword"
+      },
+      {
+        "unit": "Panne: Proud Taguel",
+        "weapon": "Taguel Fang"
+      },
+      {
+        "unit": "Mordecai: Kindhearted Tiger",
+        "weapon": "Sabertooth Fang"
+      },
+      {
+        "unit": "Fjorm: Bride of Rime",
+        "weapon": "Gjallarbrú"
+      }
+    ],
+    "remixes": [
+      {
+        "unit": "Roy: Blazing Lion",
+        "skills": [
+          "Spurn 3",
+          "Human Virtue II"
+        ]
+      }
+    ]
+  },
+  {
+    "version": "6.8",
+    "date": "2022-08-08",
+    "refines": [
+      {
+        "unit": "Rutger: Lone Swordsman",
+        "weapon": "Wanderer Blade"
+      },
+      {
+        "unit": "Keaton: Lupine Collector",
+        "weapon": "Wolfskin Fang"
+      },
+      {
+        "unit": "Laegjarn: Burning Sun",
+        "weapon": "Worldsea Wave"
+      },
+      {
+        "unit": "Naga: Dragon Divinity",
+        "weapon": "Divine Breath"
+      },
+      {
+        "unit": "Hilda: Idle Maiden",
+        "weapon": "Freikugel"
+      },
+      {
+        "unit": "Alm: Saint-King",
+        "weapon": "Luna Arc"
+      },
+      {
+        "unit": "Caineghis: Gallia's Lion King",
+        "weapon": "Lion King Fang"
+      }
+    ],
+    "remixes": [
+      {
+        "unit": "Alm: Saint-King",
+        "skills": [
+          "Lunar Flash II",
+          "Time's Pulse 3"
+        ]
+      },
+      {
+        "unit": "Naga: Dragon Divinity",
+        "skills": [
+          "Dive-Bomb 3",
+          "Divine Fang+"
+        ]
+      }
+    ]
+  },
+  {
+    "version": "6.9",
+    "date": "2022-09-06",
+    "refines": [
+      {
+        "unit": "Haar: Black Tempest",
+        "weapon": "Tempest's Claw"
+      },
+      {
+        "unit": "Sothis: Girl on the Throne",
+        "weapon": "Sublime Surge"
+      },
+      {
+        "unit": "Lysithea: Earnest Seeker",
+        "weapon": "Dark Spikes T"
+      },
+      {
+        "unit": "Dimitri: King of Faerghus",
+        "weapon": "Moon Gradivus"
+      },
+      {
+        "unit": "Julia: Crusader of Light",
+        "weapon": "Virtuous Naga"
+      },
+      {
+        "unit": "Edelgard: Adrestian Emperor",
+        "weapon": "Flower Hauteclere"
+      },
+      {
+        "unit": "Claude: Almyra's King",
+        "weapon": "Wind Parthia"
+      }
+    ],
+    "remixes": [
+      {
+        "unit": "Julia: Crusader of Light",
+        "skills": [
+          "Light and Dark II",
+          "Atk/Res Menace"
+        ]
+      },
+      {
+        "unit": "Sothis: Girl on the Throne",
+        "skills": [
+          "Sirius+",
+          "Null C-Disrupt 3"
+        ]
+      }
+    ]
+  },
+  {
+    "version": "6.10",
+    "date": "2022-10-05",
+    "refines": [
+      {
+        "unit": "Lethe: Gallia's Valkyrie",
+        "weapon": "Brazen Cat Fang"
+      },
+      {
+        "unit": "Delthea: Tatarrah's Puppet",
+        "weapon": "Death"
+      },
+      {
+        "unit": "Lyn: Lady of the Beach",
+        "weapon": "Deep-Blue Bow"
+      },
+      {
+        "unit": "Yarne: Timid Taguel",
+        "weapon": "Bunny Fang"
+      },
+      {
+        "unit": "Tiki: Torpid Dragon",
+        "weapon": "Razing Breath"
+      }
+    ]
+  },
+  {
+    "version": "6.11",
+    "date": "2022-11-07",
+    "refines": [
+      {
+        "unit": "Cynthia: Hero Chaser",
+        "weapon": "Lance of Heroics"
+      },
+      {
+        "unit": "Python: Apathetic Archer",
+        "weapon": "Snide Bow"
+      },
+      {
+        "unit": "Hector: Dressed-Up Duo",
+        "weapon": "Conjurer Curios"
+      },
+      {
+        "unit": "Eliwood: Blazing Knight",
+        "weapon": "Ardent Durandal"
+      },
+      {
+        "unit": "Petra: Princess of Brigid",
+        "weapon": "Hunting Blade"
+      },
+      {
+        "unit": "Yune: Chaos Goddess",
+        "weapon": "Chaos Manifest"
+      },
+      {
+        "unit": "Corrin: Wailing Soul",
+        "weapon": "Savage Breath"
+      }
+    ],
+    "remixes": [
+      {
+        "unit": "Eliwood: Blazing Knight",
+        "skills": [
+          "Flow Refresh 3",
+          "Vision of Arcadia II"
+        ]
+      },
+      {
+        "unit": "Yune: Chaos Goddess",
+        "skills": [
+          "Atk/Res Unity",
+          "Chaos Named+"
+        ]
+      }
+    ]
+  },
+  {
+    "version": "7.0",
+    "date": "2022-12-05",
+    "refines": [
+      {
+        "unit": "Hubert: Sinister Servant",
+        "weapon": "Retainer's Report"
+      },
+      {
+        "unit": "Nah: Little Miss",
+        "weapon": "Oracle's Breath"
+      },
+      {
+        "unit": "Ephraim: Dynastic Duo",
+        "weapon": "Reginleif"
+      },
+      {
+        "unit": "Marth: Royal Altean Duo",
+        "weapon": "Tanngrisnir"
+      },
+      {
+        "unit": "Kronya: Gleaming Blade",
+        "weapon": "Athame"
+      }
+    ]
+  },
+  {
+    "version": "7.1",
+    "date": "2023-01-10",
+    "refines": [
+      {
+        "unit": "Altina: Dawn's Trueblade",
+        "weapon": "Ragnell·Alondite"
+      },
+      {
+        "unit": "Altina: Cross-Time Duo",
+        "weapon": "Ragnell·Alondite"
+      },
+      {
+        "unit": "Sirius: Mysterious Knight",
+        "weapon": "Sable Lance"
+      },
+      {
+        "unit": "Death Knight: The Reaper",
+        "weapon": "Scythe of Sariel"
+      },
+      {
+        "unit": "Sothis: Silver Specter",
+        "weapon": "Snow's Grace"
+      },
+      {
+        "unit": "Leif: Unifier of Thracia",
+        "weapon": "Meisterbogen"
+      },
+      {
+        "unit": "Claude: The Schemer",
+        "weapon": "Cunning Bow"
+      }
+    ],
+    "remixes": [
+      {
+        "unit": "Leif: Unifier of Thracia",
+        "skills": [
+          "Njörun's Zeal II",
+          "Joint Drive Atk"
+        ]
+      },
+      {
+        "unit": "Altina: Dawn's Trueblade",
+        "skills": [
+          "Ashera's Chosen+",
+          "Atk/Def Hold"
+        ]
+      }
+    ]
+  },
+  {
+    "version": "7.2",
+    "date": "2023-02-06",
+    "refines": [
+      {
+        "unit": "Sigrun: Loyal Protector",
+        "weapon": "Command Lance"
+      },
+      {
+        "unit": "Norne: The Volunteer",
+        "weapon": "Volunteer Bow"
+      },
+      {
+        "unit": "Catria: Mild Middle Sister",
+        "weapon": "Astra Blade"
+      },
+      {
+        "unit": "Dimitri: The Protector",
+        "weapon": "Noble Lance"
+      },
+      {
+        "unit": "Peony: Sweet Dream",
+        "weapon": "Flower of Joy"
+      },
+      {
+        "unit": "Thrasir: Omnicidal Witch",
+        "weapon": "Ífingr"
+      },
+      {
+        "unit": "Lethe: New Year's Claw",
+        "weapon": "Guardian Fang"
+      }
+    ],
+    "remixes": [
+      {
+        "unit": "Thrasir: Omnicidal Witch",
+        "skills": [
+          "Atk/Spd Ideal 4",
+          "Killing Intent+"
+        ]
+      },
+      {
+        "unit": "Peony: Sweet Dream",
+        "skills": [
+          "Gentle Dream+",
+          "Cross Spur Res"
+        ]
+      }
+    ]
+  },
+  {
+    "version": "7.3",
+    "date": "2023-03-06",
+    "refines": [
+      {
+        "unit": "Byleth: Tested Professor",
+        "weapon": "Creator Sword"
+      },
+      {
+        "unit": "Byleth: Proven Professor",
+        "weapon": "Creator Sword"
+      },
+      {
+        "unit": "Astram: Midia's Hero",
+        "weapon": "Mercurius"
+      },
+      {
+        "unit": "Forsyth: Loyal Lieutenant",
+        "weapon": "Sol Lance"
+      },
+      {
+        "unit": "Celica: Queen of Valentia",
+        "weapon": "Saintly Seraphim"
+      },
+      {
+        "unit": "Mila: Goddess of Love",
+        "weapon": "Nurturing Breath"
+      },
+      {
+        "unit": "Selkie: New Year's Spirit",
+        "weapon": "New Foxkit Fang"
+      }
+    ],
+    "remixes": [
+      {
+        "unit": "Celica: Queen of Valentia",
+        "skills": [
+          "Soul of Zofia II",
+          "Atk/Spd Menace"
+        ]
+      },
+      {
+        "unit": "Mila: Goddess of Love",
+        "skills": [
+          "Dragon Wall 3",
+          "Mila's Turnwheel II"
+        ]
+      }
+    ]
+  },
+  {
+    "version": "7.4",
+    "date": "2023-04-06",
+    "refines": [
+      {
+        "unit": "Bantu: Tiki's Guardian",
+        "weapon": "Wizened Breath"
+      },
+      {
+        "unit": "Conrad: Masked Knight",
+        "weapon": "Masked Lance"
+      },
+      {
+        "unit": "Silque: Adherent of Mila",
+        "weapon": "Staff of Lilies"
+      },
+      {
+        "unit": "Alfonse: Askran Duo",
+        "weapon": "Imbued Koma"
+      },
+      {
+        "unit": "Edelgard: The Future",
+        "weapon": "Victorious Axe"
+      }
+    ]
+  },
+  {
+    "version": "7.5",
+    "date": "2023-05-08",
+    "refines": [
+      {
+        "unit": "Eyvel: Mistress of Fiana",
+        "weapon": "Freeblade's Edge"
+      },
+      {
+        "unit": "Ewan: Eager Student",
+        "weapon": "Pupil's Tome"
+      },
+      {
+        "unit": "Valbar: Open and Honest",
+        "weapon": "Valbar's Lance"
+      },
+      {
+        "unit": "Cormag: Aloof Lanceman",
+        "weapon": "Revenger Lance"
+      },
+      {
+        "unit": "Líf: Lethal Swordsman",
+        "weapon": "Sökkvabekkr"
+      },
+      {
+        "unit": "Edelgard: Flame Emperor",
+        "weapon": "Aymr"
+      },
+      {
+        "unit": "Alm: Lovebird Duo",
+        "weapon": "Scepter of Love"
+      }
+    ],
+    "remixes": [
+      {
+        "unit": "Líf: Lethal Swordsman",
+        "skills": [
+          "Deadly Balance+",
+          "Even Tempest 3"
+        ]
+      },
+      {
+        "unit": "Edelgard: Flame Emperor",
+        "skills": [
+          "Atk/Res Ideal 4",
+          "Raging Storm II"
+        ]
+      }
+    ]
+  },
+  {
+    "version": "7.6",
+    "date": "2023-06-07",
+    "refines": [
+      {
+        "unit": "Tanya: Dagdar's Kid",
+        "weapon": "Violdrake Bow"
+      },
+      {
+        "unit": "Igrene: Nabata Protector",
+        "weapon": "Guardian's Bow"
+      },
+      {
+        "unit": "Rudolf: Emperor of Rigel",
+        "weapon": "Thorn Lance"
+      },
+      {
+        "unit": "Brunnya: Devoted General",
+        "weapon": "Fimbulvetr"
+      },
+      {
+        "unit": "Nagi: Dragon Avatar",
+        "weapon": "Ethereal Breath"
+      }
+    ]
+  },
+  {
+    "version": "7.7",
+    "date": "2023-07-06",
+    "refines": [
+      {
+        "unit": "Gerik: Desert Tiger",
+        "weapon": "Desert-Tiger Axe"
+      },
+      {
+        "unit": "Ross: His Father's Son",
+        "weapon": "Father's-Son Axe"
+      },
+      {
+        "unit": "Kempf: Conniving General",
+        "weapon": "Venin Edge"
+      },
+      {
+        "unit": "Idunn: Dragonkin Duo",
+        "weapon": "Zephyr Breath"
+      },
+      {
+        "unit": "Perceval: Knightly Ideal",
+        "weapon": "Prized Lance"
+      },
+      {
+        "unit": "Chrom: Crowned Exalt",
+        "weapon": "Randgríðr"
+      },
+      {
+        "unit": "Bramimond: The Enigma",
+        "weapon": "Void Tome"
+      }
+    ],
+    "remixes": [
+      {
+        "unit": "Chrom: Crowned Exalt",
+        "skills": [
+          "To Change Fate! II",
+          "Blue Feud 3"
+        ]
+      },
+      {
+        "unit": "Bramimond: The Enigma",
+        "skills": [
+          "Atk/Res Tempo 3",
+          "Impenetrable Void"
+        ]
+      }
+    ]
+  },
+  {
+    "version": "7.8",
+    "date": "2023-08-07",
+    "refines": [
+      {
+        "unit": "Travant: King of Thracia",
+        "weapon": "Thracia Kinglance"
+      },
+      {
+        "unit": "Echidna: Unyielding Idealist",
+        "weapon": "Western Axe"
+      },
+      {
+        "unit": "Seliph: Scion of Light",
+        "weapon": "Virtuous Tyrfing"
+      },
+      {
+        "unit": "Mareeta: Sword of Stars",
+        "weapon": "Mareeta's Sword"
+      },
+      {
+        "unit": "Est: Springtime Flier",
+        "weapon": "Eagle's Egg"
+      },
+      {
+        "unit": "Ced: Hero on the Wind",
+        "weapon": "Winds of Silesse"
+      },
+      {
+        "unit": "Freyja: Lady of Nightmare",
+        "weapon": "Nightmare Horn"
+      }
+    ],
+    "remixes": [
+      {
+        "unit": "Seliph: Scion of Light",
+        "skills": [
+          "Distant Ferocity",
+          "Holy War's End II"
+        ]
+      },
+      {
+        "unit": "Freyja: Lady of Nightmare",
+        "skills": [
+          "Binding Necklace+",
+          "Spd Smoke 4"
+        ]
+      }
+    ]
+  },
+  {
+    "version": "7.9",
+    "date": "2023-09-06",
+    "refines": [
+      {
+        "unit": "Mirabilis: Daydream",
+        "weapon": "Flower of Ease"
+      },
+      {
+        "unit": "Itsuki: Finding a Path",
+        "weapon": "Mirage Falchion"
+      },
+      {
+        "unit": "Marth: Prince of Light",
+        "weapon": "Genesis Falchion"
+      },
+      {
+        "unit": "Eirika: Pledged Restorer",
+        "weapon": "Binding Reginleif"
+      },
+      {
+        "unit": "Hel: Death Sovereign",
+        "weapon": "Hel's Reaper"
+      },
+      {
+        "unit": "Gatekeeper: Nothing to Report",
+        "weapon": "Charging Horn"
+      },
+      {
+        "unit": "Marianne: Serene Adherent",
+        "weapon": "Phantasm Tome"
+      }
+    ],
+    "remixes": [
+      {
+        "unit": "Mirabilis: Daydream",
+        "skills": [
+          "Whimsical Dream+",
+          "Chill Def/Res 3"
+        ]
+      },
+      {
+        "unit": "Hel: Death Sovereign",
+        "skills": [
+          "Distant Pressure",
+          "Inevitable Death+"
+        ]
+      }
+    ]
+  },
+  {
+    "version": "7.10",
+    "date": "2023-10-03",
+    "refines": [
+      {
+        "unit": "Heath: Wandering Knight",
+        "weapon": "Hyperion Lance"
+      },
+      {
+        "unit": "Chad: Lycian Wildcat",
+        "weapon": "Wildcat Dagger"
+      },
+      {
+        "unit": "Larcei: Keen Kin",
+        "weapon": "Larcei's Edge"
+      },
+      {
+        "unit": "Tsubasa: Madcap Idol",
+        "weapon": "Mirage Feather"
+      },
+      {
+        "unit": "Fir: Student of Spring",
+        "weapon": "Bun-Bun Baton"
+      }
+    ]
+  },
+  {
+    "version": "7.11",
+    "date": "2023-11-06",
+    "refines": [
+      {
+        "unit": "Marth: Legacied Hero",
+        "weapon": "Brilliant Rapier"
+      },
+      {
+        "unit": "Flame Emperor: Bringer of War",
+        "weapon": "Flame Battleaxe"
+      },
+      {
+        "unit": "Plumeria: Lewd Dream",
+        "weapon": "Flower of Plenty"
+      },
+      {
+        "unit": "Dimitri: Savior King",
+        "weapon": "Areadbhar"
+      },
+      {
+        "unit": "Altena: Luminous Rider",
+        "weapon": "Earthly Gáe Bolg"
+      },
+      {
+        "unit": "Osian: Scolded Soldier",
+        "weapon": "Vouge"
+      },
+      {
+        "unit": "Mamori: Microwavin' Idol",
+        "weapon": "Mirage Axe"
+      }
+    ],
+    "remixes": [
+      {
+        "unit": "Plumeria: Lewd Dream",
+        "skills": [
+          "Sweet Dreams+",
+          "Atk/Res Hold"
+        ]
+      },
+      {
+        "unit": "Dimitri: Savior King",
+        "skills": [
+          "Atk/Spd Clash 4",
+          "Atrocity II"
+        ]
+      }
+    ]
+  },
+  {
+    "version": "8.0",
+    "date": "2023-12-06",
+    "refines": [
+      {
+        "unit": "Rath: Wolf of Sacae",
+        "weapon": "Sacaen-Wolf Bow"
+      },
+      {
+        "unit": "Shannan: Wielder of Astra",
+        "weapon": "Balmung"
+      },
+      {
+        "unit": "Iago: Nohr's Tactician",
+        "weapon": "Iago's Tome"
+      },
+      {
+        "unit": "Palla: Sisterly Trio",
+        "weapon": "Whitedown Spear"
+      },
+      {
+        "unit": "Eleonora: Shooting Starlet",
+        "weapon": "Mirage Longbow"
+      }
+    ]
+  },
+  {
+    "version": "8.1",
+    "date": "2024-01-09",
+    "refines": [
+      {
+        "unit": "Ferdinand: Noblest of Nobles",
+        "weapon": "Stoutheart Lance"
+      },
+      {
+        "unit": "Lilina: Firelight Leader",
+        "weapon": "Studied Forblaze"
+      },
+      {
+        "unit": "Kiria: Cool Façade",
+        "weapon": "Mirage Rod"
+      },
+      {
+        "unit": "Minerva: Princess-Knight",
+        "weapon": "Dragoon Axe"
+      },
+      {
+        "unit": "Merric: Changing Winds",
+        "weapon": "Winds of Change"
+      },
+      {
+        "unit": "Leila: Rose amid Fangs",
+        "weapon": "Constant Dagger"
+      },
+      {
+        "unit": "Corrin: Child of Dusk",
+        "weapon": "Primordial Breath"
+      }
+    ],
+    "remixes": [
+      {
+        "unit": "Corrin: Child of Dusk",
+        "skills": [
+          "Negating Fang II",
+          "Guard 4"
+        ]
+      },
+      {
+        "unit": "Lilina: Firelight Leader",
+        "skills": [
+          "Gifted Magic II",
+          "Sabotage A/R 3"
+        ]
+      }
+    ]
+  },
+  {
+    "version": "8.2",
+    "date": "2024-02-06",
+    "refines": [
+      {
+        "unit": "Fiora: Airborne Warrior",
+        "weapon": "Airborne Spear"
+      },
+      {
+        "unit": "Reginn: Bearing Hope",
+        "weapon": "Lyngheiðr"
+      },
+      {
+        "unit": "Caeda: Princess of Talys",
+        "weapon": "Feather Sword"
+      },
+      {
+        "unit": "Ashnard: Mad King",
+        "weapon": "Gurgurant"
+      },
+      {
+        "unit": "Rinkah: Scion of Flame",
+        "weapon": "Rinkah's Club"
+      },
+      {
+        "unit": "Triandra: Nightmare",
+        "weapon": "Flower of Sorrow"
+      },
+      {
+        "unit": "Bernadetta: Eternal Loner",
+        "weapon": "Persecution Bow"
+      }
+    ],
+    "remixes": [
+      {
+        "unit": "Reginn: Bearing Hope",
+        "skills": [
+          "Seiðr Shell+",
+          "Panic Smoke 4"
+        ]
+      },
+      {
+        "unit": "Triandra: Nightmare",
+        "skills": [
+          "Frightful Dream+",
+          "Firestorm Dance 3"
+        ]
+      }
+    ]
+  },
+  {
+    "version": "8.3",
+    "date": "2024-03-06",
+    "refines": [
+      {
+        "unit": "Midori: Reliable Chemist",
+        "weapon": "Lucky Bow"
+      },
+      {
+        "unit": "Seiros: Saint of Legend",
+        "weapon": "Aurora Breath"
+      },
+      {
+        "unit": "Corrin: Bloodbound Beast",
+        "weapon": "Brutal Breath"
+      },
+      {
+        "unit": "Dagr: Sun's Radiance",
+        "weapon": "Skinfaxi"
+      },
+      {
+        "unit": "Annette: Overachiever",
+        "weapon": "Crusher"
+      },
+      {
+        "unit": "Micaiah: Dawn Wind's Duo",
+        "weapon": "Joyful Vows"
+      },
+      {
+        "unit": "Gangrel: Plegia's Mad King",
+        "weapon": "Levin Dagger"
+      }
+    ],
+    "remixes": [
+      {
+        "unit": "Dagr: Sun's Radiance",
+        "skills": [
+          "Atk/Spd Hexblade",
+          "Sun-Twin Wing+"
+        ]
+      },
+      {
+        "unit": "Seiros: Saint of Legend",
+        "skills": [
+          "Atk/Res Scowl 4",
+          "Wings of Light+"
+        ]
+      }
+    ]
+  },
+  {
+    "version": "8.4",
+    "date": "2024-04-04",
+    "refines": [
+      {
+        "unit": "Lysithea: Child Prodigy",
+        "weapon": "Hades Ω"
+      },
+      {
+        "unit": "Julia: Heart Usurped",
+        "weapon": "Dark Scripture"
+      },
+      {
+        "unit": "Jorge: Traveling Peddler",
+        "weapon": "Daniel-Made Bow"
+      },
+      {
+        "unit": "Lilith: Astral Daughter",
+        "weapon": "Astral Breath"
+      },
+      {
+        "unit": "Nailah: Blessed Queen",
+        "weapon": "Bride's Fang"
+      }
+    ]
+  },
+  {
+    "version": "8.5",
+    "date": "2024-05-07",
+    "refines": [
+      {
+        "unit": "Say'ri: Chon'sin's Blade",
+        "weapon": "Amatsu"
+      },
+      {
+        "unit": "Sigurd: Fated Holy Knight",
+        "weapon": "Hallowed Tyrfing"
+      },
+      {
+        "unit": "Kris: Unsung Hero",
+        "weapon": "Spear of Shadow"
+      },
+      {
+        "unit": "Petrine: Icy Flame-Lancer",
+        "weapon": "Flame Lance"
+      },
+      {
+        "unit": "Lyon: Demon King",
+        "weapon": "Blood Tome"
+      },
+      {
+        "unit": "Byleth: The Fódlan Star",
+        "weapon": "Professorial Text"
+      },
+      {
+        "unit": "Mia: Harmonic Blades",
+        "weapon": "Summer Strikers"
+      }
+    ],
+    "remixes": [
+      {
+        "unit": "Sigurd: Fated Holy Knight",
+        "skills": [
+          "Holy-Knight II",
+          "Seal Def 4"
+        ]
+      },
+      {
+        "unit": "Byleth: The Fódlan Star",
+        "skills": [
+          "Sublime Heaven II",
+          "Atk/Spd Oath 4"
+        ]
+      }
+    ]
+  },
+  {
+    "version": "8.6",
+    "date": "2024-06-06",
+    "refines": [
+      {
+        "unit": "Julian: Tender Thief",
+        "weapon": "Thief's Honesty"
+      },
+      {
+        "unit": "Ike: Zeal Unleashed",
+        "weapon": "Chaos Ragnell"
+      },
+      {
+        "unit": "Nemesis: King of Liberation",
+        "weapon": "Dark Creator S"
+      },
+      {
+        "unit": "Anna: Secret Seller",
+        "weapon": "Apotheosis Spear"
+      },
+      {
+        "unit": "Selena: Sandbar Fluorspar",
+        "weapon": "Exotic Fruit Juice"
+      }
+    ]
+  },
+  {
+    "version": "8.7",
+    "date": "2024-07-04",
+    "refines": [
+      {
+        "unit": "Galle: Azure Rider",
+        "weapon": "Wyvern Lance"
+      },
+      {
+        "unit": "Mustafa: Plegian Champion",
+        "weapon": "Plegian War Axe"
+      },
+      {
+        "unit": "Kris: Unknown Hero",
+        "weapon": "Blade of Shadow"
+      },
+      {
+        "unit": "Ingrid: Solstice Knight",
+        "weapon": "Starpoint Lance"
+      },
+      {
+        "unit": "Nótt: Moon's Elegance",
+        "weapon": "Hrímfaxi"
+      },
+      {
+        "unit": "Shinon: Scathing Archer",
+        "weapon": "Double Bow"
+      },
+      {
+        "unit": "Ashera: Order Goddess",
+        "weapon": "Order's Sentence"
+      }
+    ],
+    "remixes": [
+      {
+        "unit": "Nótt: Moon's Elegance",
+        "skills": [
+          "Distant Dart",
+          "Moon-Twin Wing+"
+        ]
+      },
+      {
+        "unit": "Ashera: Order Goddess",
+        "skills": [
+          "Lull Spd/Res 4",
+          "Order's Restraint+"
+        ]
+      }
+    ]
+  },
+  {
+    "version": "8.8",
+    "date": "2024-08-06",
+    "refines": [
+      {
+        "unit": "Gatrie: Armored Amour",
+        "weapon": "Mercenary Lance"
+      },
+      {
+        "unit": "Caellach: Tiger Eye",
+        "weapon": "Tiger-Eye Axe"
+      },
+      {
+        "unit": "Byleth: Fell Star's Duo",
+        "weapon": "Sun's Percussors"
+      },
+      {
+        "unit": "Seteth: Seiros Adherent",
+        "weapon": "Spear of Assal"
+      },
+      {
+        "unit": "Ullr: The Bowmaster",
+        "weapon": "Holy Yewfelle"
+      },
+      {
+        "unit": "Dieck: Wounded Tiger",
+        "weapon": "Tiger-Roar Axe"
+      },
+      {
+        "unit": "Claude: King of Unification",
+        "weapon": "Failnaught"
+      }
+    ],
+    "remixes": [
+      {
+        "unit": "Claude: King of Unification",
+        "skills": [
+          "Fallen Star II",
+          "Guidance 4"
+        ]
+      },
+      {
+        "unit": "Ullr: The Bowmaster",
+        "skills": [
+          "Yngvi Ascendant+",
+          "Atk/Spd Oath 4"
+        ]
+      }
+    ]
+  },
+  {
+    "version": "8.9",
+    "date": "2024-09-05",
+    "refines": [
+      {
+        "unit": "Seliph: Enduring Legacy",
+        "weapon": "Holytide Tyrfing"
+      },
+      {
+        "unit": "Chrom: Fated Honor",
+        "weapon": "Geirdriful"
+      },
+      {
+        "unit": "Byleth: The Fódlan Light",
+        "weapon": "Professorial Guide"
+      },
+      {
+        "unit": "Eitri: Youthful Sage",
+        "weapon": "Grim Brokkr"
+      },
+      {
+        "unit": "Tiki: Fated Divinity",
+        "weapon": "Remote Breath"
+      },
+      {
+        "unit": "Keaton: Resolved Wolfskin",
+        "weapon": "Resolved Fang"
+      },
+      {
+        "unit": "Byleth: Sublime Light",
+        "weapon": "Inner Wellspring"
+      }
+    ],
+    "remixes": [
+      {
+        "unit": "Eitri: Youthful Sage",
+        "skills": [
+          "Divine Rec. II",
+          "Deadly Miasma"
+        ]
+      },
+      {
+        "unit": "Byleth: The Fódlan Light",
+        "skills": [
+          "Atk/Spd Finish 4",
+          "Goddess Bearer II"
+        ]
+      }
+    ]
+  },
+  {
+    "version": "8.10",
+    "date": "2024-10-03",
+    "refines": [
+      {
+        "unit": "Melady: Crimson Rider",
+        "weapon": "Crimson Lance"
+      },
+      {
+        "unit": "Ilyana: Hungering Mage",
+        "weapon": "Craver's Tome"
+      },
+      {
+        "unit": "Veld: Manfroy's Rock",
+        "weapon": "Petrify"
+      },
+      {
+        "unit": "Veronica: Harmonic Pirates",
+        "weapon": "Gate-Anchor Axe"
+      },
+      {
+        "unit": "Flayn: Playing Innocent",
+        "weapon": "Caduceus Staff"
+      }
+    ]
+  },
+  {
+    "version": "8.11",
+    "date": "2024-11-05",
+    "refines": [
+      {
+        "unit": "Díthorba: Cutting Knight",
+        "weapon": "Heavenly Icicle"
+      },
+      {
+        "unit": "Guinivere: Princess of Bern",
+        "weapon": "Aureola"
+      },
+      {
+        "unit": "Jill: Fiery Dracoknight",
+        "weapon": "Talregan Axe"
+      },
+      {
+        "unit": "Ótr: Kingsbrother",
+        "weapon": "Auto-Lofnheiðr"
+      },
+      {
+        "unit": "Thórr: War God",
+        "weapon": "War-God Mjölnir"
+      },
+      {
+        "unit": "Shamir: Archer Apart",
+        "weapon": "Survivalist Bow"
+      },
+      {
+        "unit": "Tibarn: Shipless Pirate",
+        "weapon": "Sky-Pirate Claw"
+      }
+    ],
+    "remixes": [
+      {
+        "unit": "Thórr: War God",
+        "skills": [
+          "Guard Bearing 4",
+          "Worldbreaker+"
+        ]
+      },
+      {
+        "unit": "Ótr: Kingsbrother",
+        "skills": [
+          "Brutal Shell+",
+          "Atk/Def Excel"
+        ]
+      }
+    ]
+  },
+  {
+    "version": "9.0",
+    "date": "2024-12-05",
+    "refines": [
+      {
+        "unit": "Merlinus: Pherae's Clerk",
+        "weapon": "Convoy Dagger"
+      },
+      {
+        "unit": "Catherine: Thunder Knight",
+        "weapon": "Thunderbrand"
+      },
+      {
+        "unit": "Solon: Church Shadow",
+        "weapon": "Banshee Θ"
+      },
+      {
+        "unit": "Duessel: Obsidian",
+        "weapon": "Obsidian Lance"
+      },
+      {
+        "unit": "Robin: Fall Vessel",
+        "weapon": "Moonless Breath"
+      }
+    ]
+  },
+  {
+    "version": "9.1",
+    "date": "2025-01-06",
+    "refines": [
+      {
+        "unit": "Sonia: Inhuman Beauty",
+        "weapon": "Fimbulvetr Morn"
+      },
+      {
+        "unit": "Ronan: Villager of Iz",
+        "weapon": "Indignant Bow"
+      },
+      {
+        "unit": "Selena: Fluorspar",
+        "weapon": "Tome of Storms"
+      },
+      {
+        "unit": "Fae: Childlike Dragon",
+        "weapon": "Dazzling Breath"
+      },
+      {
+        "unit": "Lex: Young Blade",
+        "weapon": "Goddess Axe"
+      },
+      {
+        "unit": "Xane: Autumn Trickster",
+        "weapon": "Jokers Wild"
+      },
+      {
+        "unit": "Micaiah: Radiant Queen",
+        "weapon": "New Dawn"
+      }
+    ],
+    "remixes": [
+      {
+        "unit": "Micaiah: Radiant Queen",
+        "skills": [
+          "Prescience II",
+          "Time's Pulse 4"
+        ]
+      },
+      {
+        "unit": "Fae: Childlike Dragon",
+        "skills": [
+          "Life Unending II",
+          "Dragon's Scales"
+        ]
+      }
+    ]
+  },
+  {
+    "version": "9.2",
+    "date": "2025-02-06",
+    "refines": [
+      {
+        "unit": "Annand: Knight-Defender",
+        "weapon": "Aerial Longsword"
+      },
+      {
+        "unit": "Knoll: Darkness Watcher",
+        "weapon": "Dark Monograph"
+      },
+      {
+        "unit": "Tiki: Harmonic Hope",
+        "weapon": "Frostfire Breath"
+      },
+      {
+        "unit": "Xander: Gallant King",
+        "weapon": "Ebon Bölverk"
+      },
+      {
+        "unit": "Asbel: Windswept Youth",
+        "weapon": "Grafcalibur"
+      },
+      {
+        "unit": "Innes: Frelian Moonlight",
+        "weapon": "Bow of Frelia"
+      },
+      {
+        "unit": "Ash: Retainer to Askr",
+        "weapon": "Horn of Opening"
+      }
+    ],
+    "remixes": [
+      {
+        "unit": "Xander: Gallant King",
+        "skills": [
+          "Atk/Spd Excel",
+          "Chivalry II"
+        ]
+      },
+      {
+        "unit": "Ash: Retainer to Askr",
+        "skills": [
+          "A/D Spiked Wall",
+          "Open Retainer+"
+        ]
+      }
+    ]
+  },
+  {
+    "version": "9.3",
+    "date": "2025-03-06",
+    "refines": [
+      {
+        "unit": "Azelle: Youthful Flame",
+        "weapon": "Sparking Tome"
+      },
+      {
+        "unit": "Ingrid: Galatea's Heir",
+        "weapon": "Lúin"
+      },
+      {
+        "unit": "Orson: Passion's Folly",
+        "weapon": "Bereft Lance"
+      },
+      {
+        "unit": "Caeda: Beloved Queen",
+        "weapon": "Wing-Lifted Spear"
+      },
+      {
+        "unit": "Laevatein: Ninja of Múspell",
+        "weapon": "Twin Star Axe"
+      },
+      {
+        "unit": "Sara: Lady of Loptr",
+        "weapon": "Kia Staff"
+      },
+      {
+        "unit": "Elimine: Scouring Saint",
+        "weapon": "Staff of the Saint"
+      }
+    ],
+    "remixes": [
+      {
+        "unit": "Caeda: Beloved Queen",
+        "skills": [
+          "Faithful Loyalty II",
+          "A/S Rein Snap"
+        ]
+      },
+      {
+        "unit": "Elimine: Scouring Saint",
+        "skills": [
+          "Spd/Res Discord",
+          "Holy Ground+"
+        ]
+      }
+    ]
+  },
+  {
+    "version": "9.4",
+    "date": "2025-04-03",
+    "refines": [
+      {
+        "unit": "Miranda: Willful Princess",
+        "weapon": "Tome of Fury"
+      },
+      {
+        "unit": "Fernand: Traitorous Knight",
+        "weapon": "Proud Spear"
+      },
+      {
+        "unit": "Dedue: Dimitri's Vassal",
+        "weapon": "Taciturn Axe"
+      },
+      {
+        "unit": "Erinys: Earnest Knight",
+        "weapon": "Silesse Frost"
+      },
+      {
+        "unit": "Lyn: Ninja-Friend Duo",
+        "weapon": "Tailwind Shuriken"
+      }
+    ]
+  },
+  {
+    "version": "9.5",
+    "date": "2025-05-07",
+    "refines": [
+      {
+        "unit": "Arete: Requiem's Beauty",
+        "weapon": "Tome of Grief"
+      },
+      {
+        "unit": "Louise: Lady of Violets",
+        "weapon": "Noble Bow"
+      },
+      {
+        "unit": "Morgan: Fated Darkness",
+        "weapon": "Tome of Despair"
+      },
+      {
+        "unit": "Marianne: Adopted Daughter",
+        "weapon": "Icy Fimbulvetr"
+      },
+      {
+        "unit": "Deirdre: Fated Saint",
+        "weapon": "Spirit Forest Writ"
+      },
+      {
+        "unit": "Myrrh: Guardian Dragon",
+        "weapon": "Godly Breath"
+      },
+      {
+        "unit": "Bernadetta: Frosty Shut-In",
+        "weapon": "Hrist"
+      }
+    ],
+    "remixes": [
+      {
+        "unit": "Deirdre: Fated Saint",
+        "skills": [
+          "Balance Circlet II",
+          "Atk/Res Discord"
+        ]
+      },
+      {
+        "unit": "Myrrh: Guardian Dragon",
+        "skills": [
+          "Dragon's Scales",
+          "Darkling Guard II"
+        ]
+      }
+    ]
+  },
+  {
+    "version": "9.6",
+    "date": "2025-06-05",
+    "refines": [
+      {
+        "unit": "Erk: Studious Mage",
+        "weapon": "General-to-Be"
+      },
+      {
+        "unit": "Pelleas: Ashnard's Orphan",
+        "weapon": "Vision of Daein"
+      },
+      {
+        "unit": "Palla: Kind Eldest Sister",
+        "weapon": "Ladyblade"
+      },
+      {
+        "unit": "Velouria: Renewed Wolfpup",
+        "weapon": "Renewed Fang"
+      },
+      {
+        "unit": "Edelgard: Hegemon Husk",
+        "weapon": "Twin-Crest Power"
+      }
+    ]
+  },
+  {
+    "version": "9.7",
+    "date": "2025-07-07",
+    "refines": [
+      {
+        "unit": "Aelfric: Custodian Monk",
+        "weapon": "Cardinal's Tome"
+      },
+      {
+        "unit": "Luthier: Odd Wayfarer",
+        "weapon": "Recluse's Tome"
+      },
+      {
+        "unit": "Nanna: Beloved Princess",
+        "weapon": "Lands Sword"
+      },
+      {
+        "unit": "Kaden: Refreshed Kitsune",
+        "weapon": "Refreshed Fang"
+      },
+      {
+        "unit": "Embla: God of Closure",
+        "weapon": "Enclosing Claw"
+      },
+      {
+        "unit": "Dimitri: Savage Boar",
+        "weapon": "Vengeful Lance"
+      },
+      {
+        "unit": "Pent: Mage General",
+        "weapon": "Tome of Reglay"
+      }
+    ],
+    "remixes": [
+      {
+        "unit": "Nanna: Beloved Princess",
+        "skills": [
+          "Hoðr's Zeal II",
+          "Even Atk Wave N"
+        ]
+      },
+      {
+        "unit": "Embla: God of Closure",
+        "skills": [
+          "Bestial Assault",
+          "Severance+"
+        ]
+      }
+    ]
+  },
+  {
+    "version": "9.8",
+    "date": "2025-08-06",
+    "refines": [
+      {
+        "unit": "Sedgar: Coyote's Dutiful",
+        "weapon": "Howling Bow"
+      },
+      {
+        "unit": "Nyx: Rulebreaker Mage",
+        "weapon": "Ginnungagap"
+      },
+      {
+        "unit": "Farina: The Great Wing",
+        "weapon": "Hotshot Lance"
+      },
+      {
+        "unit": "Katarina: Torchlit Wanderer",
+        "weapon": "Fell Flambeau"
+      },
+      {
+        "unit": "Morgan: Devoted Darkness",
+        "weapon": "Axe of Despair"
+      }
+    ]
+  },
+  {
+    "version": "9.9",
+    "date": "2025-09-04",
+    "refines": [
+      {
+        "unit": "Bertram: Dread Cavalier",
+        "weapon": "Clouded Blade"
+      },
+      {
+        "unit": "Robin: Exalt's Deliverer",
+        "weapon": "Deliverer's Brand"
+      },
+      {
+        "unit": "Veronica: Princess Rising",
+        "weapon": "Enclosing Dark"
+      },
+      {
+        "unit": "Gullveig: Seer Beyond Time",
+        "weapon": "The Cycle's Turn"
+      },
+      {
+        "unit": "Soren: Radiant Confidant",
+        "weapon": "Arch-Sage Tome"
+      },
+      {
+        "unit": "Corrin: Silent Bloodline",
+        "weapon": "Vallastone"
+      },
+      {
+        "unit": "Askr: God of Openness",
+        "weapon": "Illuminating Horn"
+      }
+    ],
+    "remixes": [
+      {
+        "unit": "Askr: God of Openness",
+        "skills": [
+          "A/D Spiked Wall",
+          "Opened Domain+"
+        ]
+      },
+      {
+        "unit": "Veronica: Princess Rising",
+        "skills": [
+          "Enclosure II",
+          "S/R Far Resound"
+        ]
+      }
+    ]
+  },
+  {
+    "version": "9.10",
+    "date": "2025-10-06",
+    "refines": [
+      {
+        "unit": "Tatiana: Devoted Saint",
+        "weapon": "Saintship Tome"
+      },
+      {
+        "unit": "Yen'fay: Blade Legend",
+        "weapon": "Carnage Amatsu"
+      },
+      {
+        "unit": "Líf: Undying Ties Duo",
+        "weapon": "Þjálfi"
+      },
+      {
+        "unit": "Charlotte: Wily Warrior",
+        "weapon": "Fair-Fury Axe"
+      },
+      {
+        "unit": "Ninian: Ice-Dragon Oracle",
+        "weapon": "Faithful Breath"
+      },
+      {
+        "unit": "Yuri: Ashen Valiant",
+        "weapon": "Honorable Blade"
+      },
+      {
+        "unit": "Arval: Cycle Keeper",
+        "weapon": "Rite of Souls"
+      }
+    ],
+    "remixes": [
+      {
+        "unit": "Arval: Cycle Keeper",
+        "skills": [
+          "Duality+",
+          "Atk/Res Havoc"
+        ]
+      },
+      {
+        "unit": "Ninian: Ice-Dragon Oracle",
+        "skills": [
+          "Dragon's Dance II",
+          "A/R Cantrip 3"
+        ]
+      }
+    ]
+  },
+  {
+    "version": "9.11",
+    "date": "2025-11-05",
+    "refines": [
+      {
+        "unit": "Benny: Sensitive Soul",
+        "weapon": "Soulful Lance"
+      },
+      {
+        "unit": "Constance: Fallen Noble",
+        "weapon": "Agnea's Arrow"
+      },
+      {
+        "unit": "Kyza: Tiger of Fortune",
+        "weapon": "Polished Fang"
+      },
+      {
+        "unit": "Zeke: Past Unknown",
+        "weapon": "Holy Gradivus"
+      },
+      {
+        "unit": "Shez: Sharpest Blades",
+        "weapon": "Asura Blades"
+      },
+      {
+        "unit": "Gustav: Majestic Love",
+        "weapon": "Loyalist Axe"
+      },
+      {
+        "unit": "Medeus: Earth-Dragon King",
+        "weapon": "Shadow Breath"
+      }
+    ],
+    "remixes": [
+      {
+        "unit": "Medeus: Earth-Dragon King",
+        "skills": [
+          "Assured Rebirth+",
+          "Firm Canto Curb"
+        ]
+      },
+      {
+        "unit": "Shez: Sharpest Blades",
+        "skills": [
+          "Swift Slice II",
+          "Seal Spd/Def 3"
+        ]
+      }
+    ]
+  },
+  {
+    "version": "10.0",
+    "date": "2025-12-05",
+    "refines": [
+      {
+        "unit": "Malice: Deft Sellsword",
+        "weapon": "Spendy Scimitar"
+      },
+      {
+        "unit": "Hapi: Drawn-Out Sigh",
+        "weapon": "Demonic Tome"
+      },
+      {
+        "unit": "Riev: Blood Beryl",
+        "weapon": "Argent Aura"
+      },
+      {
+        "unit": "Orochi: Merry Diviner",
+        "weapon": "Tiger Spirit"
+      },
+      {
+        "unit": "Myrrh: Spring Harmony",
+        "weapon": "Lilac-Jade Breath"
+      }
+    ]
+  },
+  {
+    "version": "10.1",
+    "date": "2026-01-05",
+    "refines": [
+      {
+        "unit": "Balthus: King of Grappling",
+        "weapon": "Grappler's Axe"
+      },
+      {
+        "unit": "Gonzalez: Kindly Bandit",
+        "weapon": "Altruist's Axe"
+      },
+      {
+        "unit": "Severa: Bitter Blossom",
+        "weapon": "Gullinkambi Egg"
+      },
+      {
+        "unit": "Nifl: God of Ice",
+        "weapon": "Frostbite Breath"
+      },
+      {
+        "unit": "Seiðr: Goddess of Hope",
+        "weapon": "Seiðr"
+      },
+      {
+        "unit": "Wolf: Coyote's Loyal",
+        "weapon": "Keen Coyote Bow"
+      },
+      {
+        "unit": "Fomortiis: Demon King",
+        "weapon": "Ravager"
+      }
+    ],
+    "remixes": [
+      {
+        "unit": "Fomortiis: Demon King",
+        "skills": [
+          "Nightmare+",
+          "Assault Fighter"
+        ]
+      },
+      {
+        "unit": "Seiðr: Goddess of Hope",
+        "skills": [
+          "Def/Res Shackle",
+          "Future-Focused+"
+        ]
+      }
+    ]
+  },
+  {
+    "version": "10.2",
+    "date": "2026-02-04",
+    "refines": [
+      {
+        "unit": "Salem: Dark Sage",
+        "weapon": "Dark Faith"
+      },
+      {
+        "unit": "Vyland: Coyote's Justice",
+        "weapon": "Catalyst Axe"
+      },
+      {
+        "unit": "Volke: Man of Mysteries",
+        "weapon": "Fireman's Hook"
+      },
+      {
+        "unit": "Yuri: Underground Lord",
+        "weapon": "Abyssal Blade"
+      },
+      {
+        "unit": "Múspell: Flame God",
+        "weapon": "Flamelick Breath"
+      },
+      {
+        "unit": "Tana: Frelian Starlight",
+        "weapon": "Lance of Frelia"
+      },
+      {
+        "unit": "Nerþuz: God of the Land",
+        "weapon": "Horn of the Land"
+      }
+    ],
+    "remixes": [
+      {
+        "unit": "Nerþuz: God of the Land",
+        "skills": [
+          "Fruit of Life+",
+          "Dark Beast Force"
+        ]
+      },
+      {
+        "unit": "Yuri: Underground Lord",
+        "skills": [
+          "Atk/Spd Hexedge",
+          "Dromi II"
+        ]
+      }
+    ]
+  },
+  {
+    "version": "10.3",
+    "date": "2026-03-05",
+    "refines": [
+      {
+        "unit": "Roshea: Coyote's Faithful",
+        "weapon": "Rearguard Lance"
+      },
+      {
+        "unit": "Flavia: Feroxi East-Khan",
+        "weapon": "Lioness Blade"
+      },
+      {
+        "unit": "Hinoka: Thundering Wings",
+        "weapon": "Fujin-Raijin Yumi"
+      },
+      {
+        "unit": "Boyd: Future Great",
+        "weapon": "Large War Axe"
+      },
+      {
+        "unit": "Astrid: Resolute Damsel",
+        "weapon": "Damiell Bow"
+      },
+      {
+        "unit": "Robin: Exalt's Other Half",
+        "weapon": "Master's Tactics"
+      },
+      {
+        "unit": "L'Arachel: Seeker of Justice",
+        "weapon": "Staff of Rausten"
+      }
+    ],
+    "remixes": [
+      {
+        "unit": "Hinoka: Thundering Wings",
+        "skills": [
+          "Speedtaker 4",
+          "Rallying Cry II"
+        ]
+      },
+      {
+        "unit": "Robin: Exalt's Other Half",
+        "skills": [
+          "The Plan: Part II",
+          "A/R Lull Finish"
+        ]
+      }
+    ]
+  },
+  {
+    "version": "10.4",
+    "date": "2026-04-06",
+    "refines": [
+      {
+        "unit": "Tanith: Bright Blade",
+        "weapon": "Sonic Sword"
+      },
+      {
+        "unit": "Priam: Radiant Hero",
+        "weapon": "Ancient Ragnell"
+      },
+      {
+        "unit": "Hilda: Queen of Friege",
+        "weapon": "Fiery Bolganone"
+      },
+      {
+        "unit": "Lyon: Grado's Gaze",
+        "weapon": "Tome of Grado"
+      },
+      {
+        "unit": "Fjorm: Ice Ascendant",
+        "weapon": "Nifl's Bite"
+      }
+    ]
+  },
+  {
+    "version": "10.5",
+    "date": "2026-05-07",
+    "refines": [
+      {
+        "unit": "Marcia: Petulant Knight",
+        "weapon": "Petulant Lance"
+      },
+      {
+        "unit": "Rennac: Rich \"Merchant\"",
+        "weapon": "Thief's Dagger"
+      },
+      {
+        "unit": "Niime: Mountain Hermit",
+        "weapon": "Darkness Tome"
+      },
+      {
+        "unit": "Eirika: Twin Refulgence",
+        "weapon": "Blade of Renais"
+      },
+      {
+        "unit": "Muarim: Raw Instinct",
+        "weapon": "Wild Tiger Fang"
+      },
+      {
+        "unit": "Freyr: Dream-King",
+        "weapon": "Dream Horn"
+      },
+      {
+        "unit": "Gotoh: White Sage",
+        "weapon": "Brilliant Starlight"
+      }
+    ],
+    "remixes": [
+      {
+        "unit": "Gotoh: White Sage",
+        "skills": [
+          "Gift of Magic+",
+          "Preempt: Ploy"
+        ]
+      },
+      {
+        "unit": "Freyr: Dream-King",
+        "skills": [
+          "Def/Res Fortune",
+          "Dream Deliverer+"
+        ]
+      }
+    ]
+  },
+  {
+    "version": "10.6",
+    "date": "2026-06-04",
+    "refines": [
+      {
+        "unit": "Miriel: Rapier Intellect",
+        "weapon": "Clever Notations"
+      },
+      {
+        "unit": "Neimi: Tearful Archer",
+        "weapon": "Rapid-Crier Bow"
+      },
+      {
+        "unit": "Catria: Azure Wing Pair",
+        "weapon": "Wedding-Bell Axe"
+      },
+      {
+        "unit": "Limstella: Living Construct",
+        "weapon": "Morph Fimbulvetr"
+      },
+      {
+        "unit": "Laegjarn: Flame Ascendant",
+        "weapon": "Flame of Múspell"
+      }
+    ]
+  },
+  {
+    "version": "10.7",
+    "date": "2026-07-06",
+    "refines": [
+      {
+        "unit": "Basilio: Feroxi West-Khan",
+        "weapon": "Hero's Greataxe"
+      },
+      {
+        "unit": "Brigand Boss: Known Criminal",
+        "weapon": "Axe of Troubles"
+      },
+      {
+        "unit": "Shanna: Bridal Novice",
+        "weapon": "Rose-Quartz Bow"
+      },
+      {
+        "unit": "Hugh: Worldly Mage",
+        "weapon": "Sell-Spell Tome"
+      },
+      {
+        "unit": "Heiðr: Innocent Goddess",
+        "weapon": "Heiðr"
+      },
+      {
+        "unit": "Joshua: Resolute Tempest",
+        "weapon": "Blade of Jehanna"
+      },
+      {
+        "unit": "Guinivere: Queen of Bern",
+        "weapon": "Radiant Aureola"
+      }
+    ],
+    "remixes": [
+      {
+        "unit": "Guinivere: Queen of Bern",
+        "skills": [
+          "Spd/Res Unrest",
+          "New Way II"
+        ]
+      },
+      {
+        "unit": "Heiðr: Innocent Goddess",
+        "skills": [
+          "Gold Serpent+",
+          "Atk/Spd Favor"
+        ]
+      }
+    ]
+  },
+  {
+    "version": "10.8",
+    "date": "2026-08-06",
+    "refines": [
+      {
+        "unit": "Colm: Capable Thief",
+        "weapon": "Lark Dagger"
+      },
+      {
+        "unit": "Mareeta: Astra Awakened",
+        "weapon": "Ascending Blade"
+      },
+      {
+        "unit": "Ashe: Fabled Sea Knight",
+        "weapon": "Divine Sea Spear"
+      },
+      {
+        "unit": "Jeralt: Blade Breaker",
+        "weapon": "Breaker Lance"
+      },
+      {
+        "unit": "Tine: Rumbling Thunder",
+        "weapon": "Thunderer Tome"
+      }
+    ]
+  },
+  {
+    "version": "10.9",
+    "date": "2026-09-08",
+    "refines": [
+      {
+        "unit": "Elincia: Undaunted Queen",
+        "weapon": "Absolute Amiti"
+      },
+      {
+        "unit": "Felix: Sword Savant",
+        "weapon": "New Levin Sword"
+      },
+      {
+        "unit": "Bernadetta: Sheltered Loner",
+        "weapon": "The Inexhaustible"
+      },
+      {
+        "unit": "Veyle: Gentle Dragon",
+        "weapon": "Obscurité"
+      },
+      {
+        "unit": "Alfonse: Heir to Openness",
+        "weapon": "Majestic Glitnir"
+      },
+      {
+        "unit": "Mordecai: Gentle Firetender",
+        "weapon": "Fiery Fang"
+      },
+      {
+        "unit": "Robin: Exalt's Right Hand",
+        "weapon": "Exalt's Tactics"
+      }
+    ],
+    "remixes": [
+      {
+        "unit": "Veyle: Gentle Dragon",
+        "skills": [
+          "Atk/Res Unrest",
+          "Fell Protection+"
+        ]
+      },
+      {
+        "unit": "Elincia: Undaunted Queen",
+        "skills": [
+          "Heavenly Soar",
+          "Heart of Crimea II"
+        ]
+      }
+    ]
+  },
+  {
+    "version": "10.10",
+    "date": "2026-10-06",
+    "refines": [
+      {
+        "unit": "Galzus: Dark Blade of Od",
+        "weapon": "Isaach's Brand"
+      },
+      {
+        "unit": "Cath: Master Thief",
+        "weapon": "Master Dagger"
+      },
+      {
+        "unit": "Holst: Hero of Leicester",
+        "weapon": "Warrior's Sword"
+      },
+      {
+        "unit": "Ike: Of Radiance",
+        "weapon": "Emblem Ragnell"
+      },
+      {
+        "unit": "Idunn: Divine Demon",
+        "weapon": "Dew Dragonstone"
+      },
+      {
+        "unit": "Alear: Awoken Divinity",
+        "weapon": "Dragon's Fist"
+      },
+      {
+        "unit": "Hilda: Deer's Two-Piece",
+        "weapon": "Sunshade Staff"
+      }
+    ],
+    "remixes": [
+      {
+        "unit": "Alear: Awoken Divinity",
+        "skills": [
+          "Dragon Blast II",
+          "Swift Specter"
+        ]
+      },
+      {
+        "unit": "Ike: Of Radiance",
+        "skills": [
+          "Great Aether E",
+          "Patience"
+        ]
+      }
+    ]
+  },
+  {
+    "version": "10.11",
+    "date": "2026-11-05",
+    "refines": [
+      {
+        "unit": "Karin: Driven Knight",
+        "weapon": "Learner's Lance"
+      },
+      {
+        "unit": "Cervantes: Invincible General",
+        "weapon": "Hirsute Lance"
+      },
+      {
+        "unit": "Arthur: Furious Mage",
+        "weapon": "Storm Doctrine"
+      },
+      {
+        "unit": "Lilith: Silent Broodling",
+        "weapon": "Silent Power"
+      },
+      {
+        "unit": "Ratatoskr: Mending Hand",
+        "weapon": "World-Tree Tail"
+      },
+      {
+        "unit": "Gullveig: Golden Seer",
+        "weapon": "Quietus Gullveig"
+      },
+      {
+        "unit": "Freyja: Fleeting Summer",
+        "weapon": "Brightmare Horn"
+      }
+    ],
+    "remixes": [
+      {
+        "unit": "Ratatoskr: Mending Hand",
+        "skills": [
+          "Azure Impetus",
+          "Mending Heart+"
+        ]
+      },
+      {
+        "unit": "Gullveig: Golden Seer",
+        "skills": [
+          "Time Is Light+",
+          "Atk/Spd Liberate"
+        ]
+      }
+    ]
+  },
+  {
+    "version": "11.0",
+    "date": "2026-12-07",
+    "refines": [
+      {
+        "unit": "Matthis: Brother to Lena",
+        "weapon": "Caring Lance"
+      },
+      {
+        "unit": "Freyr: Estival Dreams",
+        "weapon": "Raydream Horn"
+      },
+      {
+        "unit": "Ishtar: Echoing Thunder",
+        "weapon": "Thunder's Mjölnir"
+      },
+      {
+        "unit": "Gustav: Sovereign Slain",
+        "weapon": "Headsman Glitnir"
+      },
+      {
+        "unit": "August: Astute Tactician",
+        "weapon": "Diplomacy Staff"
+      }
+    ]
+  }
+]
