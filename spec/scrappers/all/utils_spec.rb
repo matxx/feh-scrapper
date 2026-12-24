@@ -1,8 +1,8 @@
 # frozen_string_literal: true
 
-require 'scrappers/fandoms/utils'
+require 'scrappers/all/utils'
 
-RSpec.describe Scrappers::Fandoms::Utils do
+RSpec.describe Scrappers::All::Utils do
   subject(:host) { Object.new.extend(described_class) }
 
   describe '#escape_url_part' do

@@ -16,23 +16,17 @@ require 'scrappers/fandoms/mythic_heroes'
 require 'scrappers/fandoms/resplendent_heroes'
 require 'scrappers/fandoms/seals'
 require 'scrappers/fandoms/skills'
-require 'scrappers/fandoms/skills_weapons'
 require 'scrappers/fandoms/summon_pool'
 require 'scrappers/fandoms/unit_skills'
 require 'scrappers/fandoms/unit_stats'
 require 'scrappers/fandoms/units'
-require 'scrappers/fandoms/units_fodder'
 require 'scrappers/fandoms/utils'
 require 'scrappers/fandoms/version_updates'
 require 'scrappers/fandoms/weapon_upgrades'
 
 module Scrappers
-  # for all Fandom objects, the source of the data depends on the type of its key
-  # - string : the data comes from Fandom
-  # - symbol : the data has been injected by this repo
-  # ex :
-  # - `unit['Properties']` comes from fandom (and is a string with comma-separated values ; ex: 'aided,aide')
-  # - `unit[:properties]` has been added by this repo (and is an array of strings ; ex: ['aided', 'aide'])
+  # only scraps the data from the wiki (the units & skills are built, filled & exported by `Scrappers::All`)
+  # the keys of the scrapped hashes are the names of the fields of the cargo tables (strings)
   class Fandom < Base
     include Scrappers::Fandoms::BannerFocuses
     include Scrappers::Fandoms::ChosenHeroes
@@ -47,25 +41,20 @@ module Scrappers
     include Scrappers::Fandoms::ResplendentHeroes
     include Scrappers::Fandoms::Seals
     include Scrappers::Fandoms::Skills
-    include Scrappers::Fandoms::SkillsWeapons
     include Scrappers::Fandoms::SummonPool
     include Scrappers::Fandoms::UnitSkills
     include Scrappers::Fandoms::UnitStats
     include Scrappers::Fandoms::Units
-    include Scrappers::Fandoms::UnitsFodder
     include Scrappers::Fandoms::Utils
     include Scrappers::Fandoms::VersionUpdates
     include Scrappers::Fandoms::WeaponUpgrades
 
-    attr_reader :client, :now, :errors, :logger, :constants, :s3
+    attr_reader :client, :now, :errors, :logger
 
     BATCH_SIZE = 500
 
-    INVALID_WEAPONS_RESTRICTIONS = { can_use: [] }.freeze
-
-    def initialize(level: Logger::ERROR, s3: nil)
+    def initialize(level: Logger::ERROR)
       @now = Time.now
-      @s3 = s3
 
       @client = MediawikiApi::Client.new 'https://feheroes.fandom.com/api.php'
       username = ENV.fetch('WIKIBOT_USERNAME', '')
@@ -83,9 +72,8 @@ module Scrappers
       super
     end
 
-    # resets everything (scrapped & filled data), except the responses of the wiki
-    # so the next `handle_everything` re-scraps from the wiki responses (without any request)
-    # and re-fills data from scratch
+    # resets the scrapped data, except the responses of the wiki
+    # so the next `scrap_everything` re-scraps from the wiki responses (without any request)
     # (to query the wiki again, call `reset_wiki_cache!` before)
     def reset!
       boot
@@ -99,14 +87,6 @@ module Scrappers
       else
         @wiki_cache = nil
       end
-    end
-
-    def handle_everything
-      log_and_launch(:scrap_everything)
-      log_and_launch(:fill_everything)
-      # log_and_launch(:export_everything)
-
-      nil
     end
 
     def scrap_everything
@@ -131,53 +111,8 @@ module Scrappers
       log_and_launch(:scrap_version_updates)
       log_and_launch(:scrap_weapon_upgrades)
 
-      log_and_launch(:compute_all_seals)
-
+      # must be scrapped after units & skills
       log_and_launch(:scrap_all_images)
-
-      nil
-    end
-
-    def fill_everything
-      log_and_launch(:fill_units_with_availabilities)
-
-      log_and_launch(:fill_skills_with_base_id)
-      log_and_launch(:fill_skills_with_genealogy)
-      log_and_launch(:fill_skills_with_availabilities)
-      log_and_launch(:fill_skills_with_prefodder)
-
-      log_and_launch(:fill_skills_with_release_dates)
-
-      log_and_launch(:fill_seals_with_genealogy)
-
-      log_and_launch(:fill_units_with_duo_duel_scores)
-      log_and_launch(:fill_units_with_chosen_duel_scores)
-      log_and_launch(:fill_units_with_legendary_duel_scores)
-      log_and_launch(:fill_units_with_skills)
-      log_and_launch(:fill_units_with_stats)
-      log_and_launch(:fill_units_with_themes)
-      log_and_launch(:fill_units_with_versions)
-
-      log_and_launch(:fill_skills_with_images)
-      log_and_launch(:fill_seals_with_images)
-      log_and_launch(:fill_units_with_images)
-
-      log_and_launch(:fill_units_with_scores)
-
-      nil
-    end
-
-    def export_everything
-      log_and_launch(:export_accents)
-      log_and_launch(:export_banners)
-      log_and_launch(:export_distributions)
-      log_and_launch(:export_units)
-      log_and_launch(:export_skills)
-      log_and_launch(:export_skills_units)
-      # log_and_launch(:export_seals)
-
-      # must be exported after skills
-      log_and_launch(:export_constants)
 
       nil
     end
@@ -186,52 +121,10 @@ module Scrappers
       "<#{self.class} @now=#{now}>"
     end
 
-    def export_accents
-      export_files(
-        'accents.json' => :accents_table,
-      )
-    end
-
-    def export_constants
-      res =
-        constants.transform_values do |v|
-          case v
-          when Set
-            v.to_a.sort
-          when Array
-            v.sort
-          else
-            v
-          end
-        end
-
-      export_files(
-        'constants.json' => res,
-      )
-    end
-
     private
 
     def boot
       @errors = empty_errors
-      @constants = {
-        skills_max_tier: 0,
-        skills_max_sp: 0,
-        skills_max_cd: 0,
-        skills_max_might: 0,
-        skills_max_range: 0,
-
-        # seals_max_tier: 0,
-        # seals_max_sp: 0,
-
-        units_genders: Set.new,
-        games: Set.new,
-        keywords: Set.new,
-      }
-
-      reset_cached_seals!
-      reset_cached_skills!
-      reset_cached_units!
     end
 
     # the images & divine codes are not reset (not altered by the fill methods)
@@ -324,14 +217,6 @@ module Scrappers
         sleep 5 # try to avoid rate limits
       end
       pages
-    end
-
-    def sanitize_name(str)
-      return if str.nil?
-
-      str
-        .gsub('&quot;', '"')
-        .gsub('&amp;', '&')
     end
   end
 end

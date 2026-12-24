@@ -52,8 +52,8 @@ def reload(scrapper)
     # concerns cannot be reloaded (MultipleIncludedBlocks) and are not re-included
     # if already included => remove it so a brand new module gets created & included
     # (it must be loaded before `units.rb`, which comes first alphabetically)
-    concern = 'lib/scrappers/fandoms/units/abbreviated_names.rb'
-    Scrappers::Fandoms::Units.send(:remove_const, :AbbreviatedNames)
+    concern = 'lib/scrappers/all/units/abbreviated_names.rb'
+    Scrappers::All::Units.send(:remove_const, :AbbreviatedNames)
     load(concern)
     Dir['lib/scrappers/**/*.rb'].each do |file|
       load(file) unless file == concern

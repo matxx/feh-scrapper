@@ -1,15 +1,15 @@
 # frozen_string_literal: true
 
-require 'scrappers/fandoms/skills_weapons'
+require 'scrappers/all/skills/weapons'
 
-# Minimal stand-in for Scrappers::Fandom, which is the only class that
-# actually includes SkillsWeapons. It only needs to provide what the
+# Minimal stand-in for Scrappers::All::Skills, which is the only class that
+# actually includes Skills::Weapons. It only needs to provide what the
 # module relies on from its host: `errors` and `self.class::SKILL_CAT_WEAPON`.
 class SkillsWeaponsHost
   SKILL_CAT_WEAPON = 'weapon'
   SKILL_CAT_SPECIAL = 'special'
 
-  include Scrappers::Fandoms::SkillsWeapons
+  include Scrappers::All::Skills::Weapons
 
   attr_reader :errors
 
@@ -18,7 +18,7 @@ class SkillsWeaponsHost
   end
 end
 
-RSpec.describe Scrappers::Fandoms::SkillsWeapons do
+RSpec.describe Scrappers::All::Skills::Weapons do
   subject(:host) { SkillsWeaponsHost.new }
 
   describe '#sanitize_weapon_restriction' do

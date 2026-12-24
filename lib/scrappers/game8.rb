@@ -48,10 +48,10 @@ module Scrappers
       boot
     end
 
-    def handle_everything
+    def scrap_everything
       log_and_launch(:list_existing_files)
-      log_and_launch(:fetch_everything)
-      log_and_launch(:export_everything)
+      log_and_launch(:scrap_pages)
+      log_and_launch(:scrap_items)
 
       nil
     end
@@ -78,7 +78,8 @@ module Scrappers
       super
     end
 
-    def fetch_everything
+    # fetches the index pages & the page of each unit/skill (skipped when already on s3)
+    def scrap_pages
       page_ids.each do |kind, page_id|
         file_name = "#{page_id}.#{kind}"
         html_path = "#{data_html_path}/index/#{file_name}.html"
@@ -201,7 +202,8 @@ module Scrappers
         end
     end
 
-    def export_everything
+    # extracts the data of each unit/skill page (skipped when already on s3) into `all_units` & `all_skills`
+    def scrap_items
       data_by_page_id = {}
 
       page_ids.each do |kind, page_id|

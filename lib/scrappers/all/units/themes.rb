@@ -1,8 +1,10 @@
 # frozen_string_literal: true
 
+require 'scrappers/all/collection'
+
 module Scrappers
-  module Fandoms
-    module Units
+  class All < Base
+    class Units < Collection
       module Themes
         THEME_NEW_YEAR = :new_year
         THEME_DESERT = :desert
@@ -29,22 +31,22 @@ module Scrappers
         # https://feheroes.fandom.com/wiki/Module:SpecialHeroList#L-8
         def fill_units_with_themes
           all_units.each do |unit|
-            unit[:int_id] = unit['IntID'].to_i
+            f_unit = fandom_unit(unit)
             next (unit[:theme] = THEME_NEW_YEAR) if unit[:int_id] == self.class::INT_ID_NY_CORRIN_M
 
             next if !unit[:properties].include?('special') && !unit[:properties].include?('tempest')
 
-            if unit['ReleaseDate'].blank?
-              errors[:units_without_release_date] << unit['WikiName'] unless unit['Properties']&.include?('enemy')
+            if f_unit['ReleaseDate'].blank?
+              errors[:units_without_release_date] << unit[:wikiname] unless f_unit['Properties']&.include?('enemy')
               next
             end
 
             unit[:theme] = nil
             next if self.class::INT_IDS_OF_FOCUS_ONLY_UNITS.include?(unit[:int_id])
-            next if unit[:properties].include?('tempest') && unit['ReleaseDate'] < '2018-01'
+            next if unit[:properties].include?('tempest') && f_unit['ReleaseDate'] < '2018-01'
             next if self.class::INT_IDS_OF_TT_UNITS_WITHOUT_THEME.include?(unit[:int_id])
 
-            year, month, day = unit['ReleaseDate'].split('-').map(&:to_i)
+            year, month, day = f_unit['ReleaseDate'].split('-').map(&:to_i)
 
             unit[:theme] =
               # recurring

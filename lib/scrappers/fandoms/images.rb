@@ -57,101 +57,21 @@ module Scrappers
           .product(['', ' 02', ' 03'])
           .flat_map { |element, suffix| "File:Mythic Effect #{element}#{suffix}.png" }
 
-        # skill icons
+        # skill & seal icons
+        # (the seals available as skills have the same icon as the skill)
         pages_to_retrieve += all_skills.map { |skill| skill_icon(skill) }
-
-        # seal icons
-        pages_to_retrieve += all_seals.map { |skill| skill_icon(skill) }
 
         retrieve_images(pages_to_retrieve.uniq)
 
         nil
       end
 
-      def fill_units_with_images
-        all_units.each do |unit|
-          unit[:image_url_for_portrait] = all_images_by_pagename[unit_img_thumbnail(unit)]
-
-          unit[:image_url_for_art_a] = all_images_by_pagename[unit_img_art_a(unit)]
-          unit[:image_url_for_art_b] = all_images_by_pagename[unit_img_art_b(unit)]
-          unit[:image_url_for_art_c] = all_images_by_pagename[unit_img_art_c(unit)]
-          unit[:image_url_for_art_d] = all_images_by_pagename[unit_img_art_d(unit)]
-          if unit[:properties].include?('resplendent')
-            unit[:image_url_for_art_resp_a] = all_images_by_pagename[unit_img_art_resp_a(unit)]
-            unit[:image_url_for_art_resp_b] = all_images_by_pagename[unit_img_art_resp_b(unit)]
-            unit[:image_url_for_art_resp_c] = all_images_by_pagename[unit_img_art_resp_c(unit)]
-            unit[:image_url_for_art_resp_d] = all_images_by_pagename[unit_img_art_resp_d(unit)]
-          end
-
-          if unit[:properties].include?('chosen')
-            title = image_url_for_icon_chosen(unit)
-            unit[:image_url_for_icon_chosen] = all_images_by_pagename[title]
-          end
-          if unit[:properties].include?('legendary')
-            title = image_url_for_icon_legendary(unit)
-            unit[:image_url_for_icon_legendary] = all_images_by_pagename[title]
-          end
-          if unit[:properties].include?('mythic')
-            title = image_url_for_icon_mythic(unit)
-            unit[:image_url_for_icon_mythic] = all_images_by_pagename[title]
-          end
-        end
-
-        nil
+      # nil when the image does not exist
+      def image_url(title)
+        all_images_by_pagename[title]
       end
 
-      def fill_skills_with_images
-        all_skills.each do |skill|
-          skill[:image_url] = all_images_by_pagename[skill_icon(skill)]
-        end
-
-        nil
-      end
-
-      def fill_seals_with_images
-        all_seals.each do |seal|
-          seal[:image_url] = all_images_by_pagename[skill_icon(seal)]
-        end
-
-        nil
-      end
-
-      private
-
-      def retrieve_images(pages_to_retrieve, limit = MAX_TITLES_SIZE)
-        total = pages_to_retrieve.size
-        offset = 0
-        loop do
-          titles = pages_to_retrieve[offset..offset + limit - 1]
-          break if titles.nil? || titles.empty?
-
-          response =
-            begin
-              logger.warn %{-- querying images (total: #{total}, with limit: #{limit}, offset: #{offset})}
-              client.query(
-                format: :json,
-                prop: :imageinfo,
-                iiprop: :url,
-                titles:,
-              )
-            rescue MediawikiApi::ApiError, MediawikiApi::HttpError => e
-              raise e unless retry_wiki_error?(e)
-
-              retry
-            end
-
-          response.data['pages'].each_value do |data|
-            next if data['imageinfo'].nil?
-
-            all_images_by_pagename[data['title']] =
-              data['imageinfo'][0]['url'].gsub(%r{https://static\.}, 'https://vignette.')
-          end
-
-          offset += limit
-        end
-
-        nil
-      end
+      # titles of the images on the wiki
 
       def unit_img_thumbnail(unit)
         "File:#{unit['WikiName']} Face FC.webp"
@@ -189,19 +109,19 @@ module Scrappers
         "File:#{unit['WikiName']} Resplendent BtlFace D.webp"
       end
 
-      def image_url_for_icon_chosen(unit)
+      def unit_img_icon_chosen(unit)
         chosen = all_chosen_heroes_by_pagename[unit['Page']]
         element = chosen['ChosenEffect']
         "File:Chosen Effect #{element}.png"
       end
 
-      def image_url_for_icon_legendary(unit)
+      def unit_img_icon_legendary(unit)
         legend = all_legendary_heroes_by_pagename[unit['Page']]
         element = legend['LegendaryEffect']
         "File:Legendary Effect #{element}.png"
       end
 
-      def image_url_for_icon_mythic(unit)
+      def unit_img_icon_mythic(unit)
         mythic = all_mythic_heroes_by_pagename[unit['Page']]
         element = mythic['MythicEffect']
         suffix =
@@ -217,6 +137,43 @@ module Scrappers
 
       def skill_icon(skill)
         "File:#{skill['Icon']}"
+      end
+
+      private
+
+      def retrieve_images(pages_to_retrieve, limit = MAX_TITLES_SIZE)
+        total = pages_to_retrieve.size
+        offset = 0
+        loop do
+          titles = pages_to_retrieve[offset..offset + limit - 1]
+          break if titles.nil? || titles.empty?
+
+          response =
+            begin
+              logger.warn %{-- querying images (total: #{total}, with limit: #{limit}, offset: #{offset})}
+              client.query(
+                format: :json,
+                prop: :imageinfo,
+                iiprop: :url,
+                titles:,
+              )
+            rescue MediawikiApi::ApiError, MediawikiApi::HttpError => e
+              raise e unless retry_wiki_error?(e)
+
+              retry
+            end
+
+          response.data['pages'].each_value do |data|
+            next if data['imageinfo'].nil?
+
+            all_images_by_pagename[data['title']] =
+              data['imageinfo'][0]['url'].gsub(%r{https://static\.}, 'https://vignette.')
+          end
+
+          offset += limit
+        end
+
+        nil
       end
     end
   end

@@ -1,10 +1,12 @@
 # frozen_string_literal: true
 
+require 'scrappers/all/collection'
+
 require 'active_support/concern'
 
 module Scrappers
-  module Fandoms
-    module Units
+  class All < Base
+    class Units < Collection
       module AbbreviatedNames
         extend ActiveSupport::Concern
 
@@ -75,14 +77,15 @@ module Scrappers
           def abbreviated_name(unit)
             return self.class::ABBREVIATED_NAME[unit[:int_id]] if self.class::ABBREVIATED_NAME.key?(unit[:int_id])
 
-            name = unit['Name']
+            f_unit = fandom_unit(unit)
+            name = f_unit['Name']
             name = self.class::NAME_ABBREVIATIONS[name] || name
 
             # suffixes
 
-            if self.class::NAMES_OF_CHARACTERS_WITH_BOTH_GENDERS.include?(unit['Name'])
-              name = "#{name}(M)" if unit['Gender'].start_with?('M')
-              name = "#{name}(F)" if unit['Gender'].start_with?('F')
+            if self.class::NAMES_OF_CHARACTERS_WITH_BOTH_GENDERS.include?(f_unit['Name'])
+              name = "#{name}(M)" if f_unit['Gender'].start_with?('M')
+              name = "#{name}(F)" if f_unit['Gender'].start_with?('F')
             end
 
             name = "#{name}(A)" if self.class::INT_IDS_OF_ADULTS.include?(unit[:int_id])
@@ -128,8 +131,8 @@ module Scrappers
             when self.class::THEME_KIDS
               return "Y!#{name}"
             when self.class::THEME_WEDDING
-              return "Gr!#{name}" if unit['Gender'].start_with?('M')
-              return "Br!#{name}" if unit['Gender'].start_with?('F')
+              return "Gr!#{name}" if f_unit['Gender'].start_with?('M')
+              return "Br!#{name}" if f_unit['Gender'].start_with?('F')
 
               return "We!#{name}"
             when self.class::THEME_SUMMER
@@ -160,11 +163,11 @@ module Scrappers
             when self.class::THEME_S12
               return "S12!#{name}"
             when self.class::THEME_NATIONS
-              return "FT!#{name}" if unit['ReleaseDate']&.start_with?('2022') # Fire Tribe
-              return "WT!#{name}" if unit['ReleaseDate']&.start_with?('2023') # Wind Tribe
-              return "IT!#{name}" if unit['ReleaseDate']&.start_with?('2024') # Ice Tribe
-              return "Fe!#{name}" if unit['ReleaseDate']&.start_with?('2025') # Ferox
-              return "Sa!#{name}" if unit['ReleaseDate']&.start_with?('2026') # Sacae
+              return "FT!#{name}" if f_unit['ReleaseDate']&.start_with?('2022') # Fire Tribe
+              return "WT!#{name}" if f_unit['ReleaseDate']&.start_with?('2023') # Wind Tribe
+              return "IT!#{name}" if f_unit['ReleaseDate']&.start_with?('2024') # Ice Tribe
+              return "Fe!#{name}" if f_unit['ReleaseDate']&.start_with?('2025') # Ferox
+              return "Sa!#{name}" if f_unit['ReleaseDate']&.start_with?('2026') # Sacae
             end
 
             return "D!#{name}" if unit[:properties].include?('duo')
