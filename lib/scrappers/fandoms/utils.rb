@@ -121,6 +121,11 @@ module Scrappers
       def sort_by_id(items)
         items.sort_by { |item| item[:id].to_s }
       end
+
+      # (a missing ID must not make the sort raise)
+      def sort_by_unit_id_then_skill_id(items)
+        items.sort_by { |item| [item[:unit_id].to_s, item[:skill_id].to_s] }
+      end
     end
   end
 end

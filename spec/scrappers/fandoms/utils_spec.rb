@@ -61,4 +61,23 @@ RSpec.describe Scrappers::Fandoms::Utils do
       expect(host.sort_by_id(items).map { |item| item[:id] }).to eq(['SID_A', 'SID_B'])
     end
   end
+
+  describe '#sort_by_unit_id_then_skill_id' do
+    it 'sorts by unit ID, then by skill ID' do
+      items = [
+        { unit_id: 'PID_B', skill_id: 'SID_A' },
+        { unit_id: 'PID_A', skill_id: 'SID_B' },
+        { unit_id: 'PID_A', skill_id: 'SID_A' },
+      ]
+
+      expect(host.sort_by_unit_id_then_skill_id(items).map { |item| item.values_at(:unit_id, :skill_id) })
+        .to eq([['PID_A', 'SID_A'], ['PID_A', 'SID_B'], ['PID_B', 'SID_A']])
+    end
+
+    it 'does not raise when an ID is missing' do
+      items = [{ unit_id: 'PID_A', skill_id: 'SID_A' }, { unit_id: 'PID_A' }]
+
+      expect(host.sort_by_unit_id_then_skill_id(items)).to eq([{ unit_id: 'PID_A' }, items.first])
+    end
+  end
 end

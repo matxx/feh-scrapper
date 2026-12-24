@@ -192,7 +192,7 @@ module Scrappers
 
       def export_skills_units
         export_files(
-          'skills_units.json' => -> { units_skills_as_json.sort_by { |us| [us[:unit_id], us[:skill_id]] } },
+          'skills_units.json' => -> { sort_by_unit_id_then_skill_id(units_skills_as_json) },
         )
       end
 
@@ -235,32 +235,41 @@ module Scrappers
 
       def duo_unit_skill_as_json(hero)
         owner = all_units_by_pagename[hero['Page']]
-        return (errors[:duo_skill_without_owner_forth] << hero['Page']) if owner.nil?
+        if owner
+          return custom_unit_skill_desc_as_json(
+            owner['TagID'],
+            custom_id(self.class::SKILL_CAT_DUO, owner),
+          )
+        end
 
-        custom_unit_skill_desc_as_json(
-          owner['TagID'],
-          custom_id(self.class::SKILL_CAT_DUO, owner),
-        )
+        errors[:duo_skill_without_owner_forth] << hero['Page']
+        nil
       end
 
       def harmonized_unit_skill_as_json(hero)
         owner = all_units_by_pagename[hero['Page']]
-        return (errors[:harmonized_skill_without_owner_forth] << hero['Page']) if owner.nil?
+        if owner
+          return custom_unit_skill_desc_as_json(
+            owner['TagID'],
+            custom_id(self.class::SKILL_CAT_HARMONIZED, owner),
+          )
+        end
 
-        custom_unit_skill_desc_as_json(
-          owner['TagID'],
-          custom_id(self.class::SKILL_CAT_HARMONIZED, owner),
-        )
+        errors[:harmonized_skill_without_owner_forth] << hero['Page']
+        nil
       end
 
       def emblem_unit_skill_as_json(hero)
         owner = all_units_by_pagename[hero['Page']]
-        return (errors[:emblem_skill_without_owner_forth] << hero['Page']) if owner.nil?
+        if owner
+          return custom_unit_skill_desc_as_json(
+            owner['TagID'],
+            custom_id(self.class::SKILL_CAT_EMBLEM, owner),
+          )
+        end
 
-        custom_unit_skill_desc_as_json(
-          owner['TagID'],
-          custom_id(self.class::SKILL_CAT_EMBLEM, owner),
-        )
+        errors[:emblem_skill_without_owner_forth] << hero['Page']
+        nil
       end
 
       def custom_unit_skill_desc_as_json(unit_id, skill_id)
