@@ -242,11 +242,12 @@ module Scrappers
         nil
       end
 
+      # skills.json is sorted by the name of the skills (then by ID), the other files by ID
       def export_skills
         export_files(
-          'skills.json' => :skills_as_json,
-          'skills-descriptions.json' => :skill_descriptions_as_json,
-          'skills-availabilities.json' => :skill_availabilities_as_json,
+          'skills.json' => -> { sort_by_name_then_id(skills_as_json, :name) },
+          'skills-descriptions.json' => -> { sort_by_id(skill_descriptions_as_json) },
+          'skills-availabilities.json' => -> { sort_by_id(skill_availabilities_as_json) },
         )
       end
 

@@ -333,13 +333,14 @@ module Scrappers
         nil
       end
 
+      # units.json is sorted by the full name of the units (then by ID), the other files by ID
       def export_units
         export_files(
-          'units.json' => :units_as_json,
-          'units-arts.json' => :units_arts_as_json,
-          'units-availabilities.json' => :unit_availabilities_as_json,
-          'units-stats.json' => :unit_stats_as_json,
-          'units-stats-ranks.json' => :unit_stats_ranks_as_json,
+          'units.json' => -> { sort_by_name_then_id(units_as_json, :full_name) },
+          'units-arts.json' => -> { sort_by_id(units_arts_as_json) },
+          'units-availabilities.json' => -> { sort_by_id(unit_availabilities_as_json) },
+          'units-stats.json' => -> { sort_by_id(unit_stats_as_json) },
+          'units-stats-ranks.json' => -> { sort_by_id(unit_stats_ranks_as_json) },
         )
       end
 

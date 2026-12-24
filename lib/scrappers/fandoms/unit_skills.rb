@@ -192,7 +192,7 @@ module Scrappers
 
       def export_skills_units
         export_files(
-          'skills_units.json' => :units_skills_as_json,
+          'skills_units.json' => -> { units_skills_as_json.sort_by { |us| [us[:unit_id], us[:skill_id]] } },
         )
       end
 

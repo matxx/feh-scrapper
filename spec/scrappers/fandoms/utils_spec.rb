@@ -23,4 +23,42 @@ RSpec.describe Scrappers::Fandoms::Utils do
       expect(host.escape_url_part(nil)).to be_nil
     end
   end
+
+  describe '#name_sort_key' do
+    it 'transliterates and lowercases' do
+      expect(host.name_sort_key('Líf: Wings of Despair')).to eq('lif: wings of despair')
+      expect(host.name_sort_key("Father's Seiðr")).to eq("father's seidr")
+    end
+
+    it 'returns an empty string for nil' do
+      expect(host.name_sort_key(nil)).to eq('')
+    end
+  end
+
+  describe '#sort_by_name_then_id' do
+    it 'sorts by name, then by ID' do
+      items = [
+        { id: 'A', name: 'Zelgius' },
+        { id: 'C', name: 'Lif' },
+        { id: 'B', name: 'líf' },
+        { id: 'D', name: 'Alm' },
+      ]
+
+      expect(host.sort_by_name_then_id(items, :name).map { |item| item[:id] }).to eq(['D', 'B', 'C', 'A'])
+    end
+
+    it 'puts the items without a name first' do
+      items = [{ id: 'B', name: 'Alm' }, { id: 'A' }]
+
+      expect(host.sort_by_name_then_id(items, :name).map { |item| item[:id] }).to eq(['A', 'B'])
+    end
+  end
+
+  describe '#sort_by_id' do
+    it 'sorts by ID' do
+      items = [{ id: 'SID_B' }, { id: 'SID_A' }]
+
+      expect(host.sort_by_id(items).map { |item| item[:id] }).to eq(['SID_A', 'SID_B'])
+    end
+  end
 end
