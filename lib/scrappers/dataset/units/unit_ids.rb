@@ -1,8 +1,10 @@
 # frozen_string_literal: true
 
+require 'scrappers/dataset/collection'
+
 module Scrappers
-  module Fandoms
-    module Units
+  class Dataset < Base
+    class Units < Collection
       module UnitIds
         INT_ID_ANNIVERSARY_MARTH = 1235
 

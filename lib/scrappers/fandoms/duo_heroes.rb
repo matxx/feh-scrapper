@@ -36,17 +36,6 @@ module Scrappers
 
         nil
       end
-
-      def fill_units_with_duo_duel_scores
-        all_duo_heroes.each do |hero|
-          unit = all_units_by_pagename[hero['Page']]
-          next (errors[:unknown_duo_hero] << hero['Page']) if unit.nil?
-
-          unit[:duel_score] = hero['Duel'].to_i
-        end
-
-        nil
-      end
     end
   end
 end

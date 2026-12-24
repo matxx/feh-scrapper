@@ -36,20 +36,6 @@ module Scrappers
 
         errors[:chosen_heroes_with_same_pagename] = chosen_heroes_with_same_pagename.keys
       end
-
-      def fill_units_with_chosen_duel_scores
-        all_chosen_heroes.each do |hero|
-          unit = all_units_by_pagename[hero['Page']]
-          next (errors[:unknown_chosen_hero] << hero['Page']) if unit.nil?
-
-          score = hero['Clash'].to_i
-          next if score.zero?
-
-          unit[:clash_score] = score
-        end
-
-        nil
-      end
     end
   end
 end

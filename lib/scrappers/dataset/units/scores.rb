@@ -1,8 +1,10 @@
 # frozen_string_literal: true
 
+require 'scrappers/dataset/collection'
+
 module Scrappers
-  module Fandoms
-    module Units
+  class Dataset < Base
+    class Units < Collection
       module Scores
         RARITY_1 = 1
         RARITY_2 = 2
@@ -50,9 +52,10 @@ module Scrappers
           team_base_score = 150
 
           all_units.each do |unit|
+            f_unit = fandom_unit(unit)
             total_skill_sp = unit[:skills_max_sp]
             if total_skill_sp.nil?
-              errors[:units_without_skills2] << unit['WikiName'] unless unit['Properties']&.include?('enemy')
+              errors[:units_without_skills2] << unit[:wikiname] unless f_unit['Properties']&.include?('enemy')
               next
             end
 
@@ -62,7 +65,7 @@ module Scrappers
 
             # "Duel" A skills
             duel_skill_score =
-              if unit['MoveType'] == self.class::MOVE_A
+              if f_unit['MoveType'] == Skills::MOVE_A
                 nil
               elsif unit[:properties].include?('legendary') || unit[:properties].include?('mythic')
                 DUEL_SKILL_SCORE_MIN
@@ -85,7 +88,7 @@ module Scrappers
               (total_skill_sp / 100).floor +
               (total_bst / 5).floor
 
-            logger.debug "-- #{unit['WikiName']}"
+            logger.debug "-- #{unit[:wikiname]}"
             logger.debug "rarity_base_value: #{rarity_base_value}"
             logger.debug "rarity_level_factor: #{rarity_level_factor}"
             logger.debug "level: #{level}"

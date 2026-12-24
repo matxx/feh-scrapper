@@ -9,15 +9,14 @@ require 'scrappers/fandom'
 
 x = Scrappers::Fandom.new
 # x = Scrappers::Fandom.new(level: Logger::DEBUG)
-x.log_and_launch(:handle_everything)
-x.log_and_launch(:export_everything)
+x.log_and_launch(:scrap_everything)
 
 # after code update
 
 Dir['lib/scrappers/**/*.rb'].each { |file| load(file) }
 # x = Scrappers::Fandom.new(level: Logger::DEBUG)
 x.log_and_launch(:reset!)
-x.log_and_launch(:handle_everything)
+x.log_and_launch(:scrap_everything)
 
 # misc
 
@@ -39,11 +38,7 @@ load 'scrappers/fandom/divine_codes.rb'
 x.reset_divine_codes!
 x.scrap_divine_codes
 
-load 'scrappers/fandom/units.rb'
-x.fill_units_with_availabilities
-x.errors.keys
-x.errors[:units_in_special_pool_without_property_special].size
-ap x.errors[:units_in_special_pool_without_property_special][0..10]
+# (the fill methods are in `Scrappers::Dataset`, cf. labs/scrappers/dataset.rb)
 
 x.reset!
 
@@ -62,8 +57,6 @@ x.scrap_unit_skills
 x.all_skills.size
 x.all_unit_skills.size
 
-x.fill_skills_with_genealogy
-x.fill_skills_with_availabilities
 
 ap x.all_units_by_wikiname['Dagr Sunny Bloom']
 ap x.all_skills_by_wikiname['Reposition Gait']

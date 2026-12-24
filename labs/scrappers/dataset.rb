@@ -5,7 +5,7 @@ require 'awesome_print'
 lib = File.expand_path('lib', __dir__)
 $LOAD_PATH.unshift(lib) unless $LOAD_PATH.include?(lib)
 
-require 'scrappers/all'
+require 'scrappers/dataset'
 
 def time_execution(title)
   started_at = Time.now
@@ -24,14 +24,14 @@ end
 
 def launch
   time_execution('Updated') do
-    # a = Scrappers::All.new
-    # a = Scrappers::All.new(game8: { force_extraction: true })
-    # a = Scrappers::All.new(level: Logger::UNKNOWN)
-    # a = Scrappers::All.new(level: Logger::FATAL)
-    # a = Scrappers::All.new(level: Logger::ERROR)
-    # a = Scrappers::All.new(level: Logger::WARN)
-    a = Scrappers::All.new(level: Logger::INFO)
-    # a = Scrappers::All.new(level: Logger::DEBUG)
+    # a = Scrappers::Dataset.new
+    # a = Scrappers::Dataset.new(game8: { force_extraction: true })
+    # a = Scrappers::Dataset.new(level: Logger::UNKNOWN)
+    # a = Scrappers::Dataset.new(level: Logger::FATAL)
+    # a = Scrappers::Dataset.new(level: Logger::ERROR)
+    # a = Scrappers::Dataset.new(level: Logger::WARN)
+    a = Scrappers::Dataset.new(level: Logger::INFO)
+    # a = Scrappers::Dataset.new(level: Logger::DEBUG)
     a.game8.log_and_launch(:reset_index_files)
     # a.game8.log_and_launch(:reset_html_files)
     # a.game8.log_and_launch(:reset_json_files)
@@ -52,14 +52,14 @@ def reload(scrapper)
     # concerns cannot be reloaded (MultipleIncludedBlocks) and are not re-included
     # if already included => remove it so a brand new module gets created & included
     # (it must be loaded before `units.rb`, which comes first alphabetically)
-    concern = 'lib/scrappers/fandoms/units/abbreviated_names.rb'
-    Scrappers::Fandoms::Units.send(:remove_const, :AbbreviatedNames)
+    concern = 'lib/scrappers/dataset/units/abbreviated_names.rb'
+    Scrappers::Dataset::Units.send(:remove_const, :AbbreviatedNames)
     load(concern)
     Dir['lib/scrappers/**/*.rb'].each do |file|
       load(file) unless file == concern
     end
 
-    # scrapper = Scrappers::All.new
+    # scrapper = Scrappers::Dataset.new
     scrapper.reset!
     scrapper.handle_everything
   end

@@ -41,20 +41,6 @@ module Scrappers
 
         errors[:legendary_heroes_with_same_pagename] = legendary_heroes_with_same_pagename.keys
       end
-
-      def fill_units_with_legendary_duel_scores
-        all_legendary_heroes.each do |hero|
-          unit = all_units_by_pagename[hero['Page']]
-          next (errors[:unknown_legendary_hero] << hero['Page']) if unit.nil?
-
-          score = hero['Duel'].to_i
-          next if score.zero?
-
-          unit[:duel_score] = score
-        end
-
-        nil
-      end
     end
   end
 end
