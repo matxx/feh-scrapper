@@ -25,7 +25,7 @@ require 'scrappers/fandoms/version_updates'
 require 'scrappers/fandoms/weapon_upgrades'
 
 module Scrappers
-  # only scraps the data from the wiki (the units & skills are built, filled & exported by `Scrappers::All`)
+  # only scraps the data from the wiki (the units & skills are built, filled & exported by `Scrappers::Dataset`)
   # the keys of the scrapped hashes are the names of the fields of the cargo tables (strings)
   class Fandom < Base
     include Scrappers::Fandoms::BannerFocuses

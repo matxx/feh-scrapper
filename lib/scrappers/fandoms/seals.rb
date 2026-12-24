@@ -10,7 +10,7 @@ module Scrappers
       end
 
       # https://feheroes.fandom.com/wiki/Special:CargoTables/SacredSealCosts
-      # (the seals are added to the skills in `Scrappers::All::Skills`)
+      # (the seals are added to the skills in `Scrappers::Dataset::Skills`)
       def scrap_sacred_seal_costs
         return if all_sacred_seal_costs
 

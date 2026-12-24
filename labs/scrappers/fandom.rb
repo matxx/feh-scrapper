@@ -38,7 +38,7 @@ load 'scrappers/fandom/divine_codes.rb'
 x.reset_divine_codes!
 x.scrap_divine_codes
 
-# (the fill methods are in `Scrappers::All`, cf. labs/scrappers/all.rb)
+# (the fill methods are in `Scrappers::Dataset`, cf. labs/scrappers/dataset.rb)
 
 x.reset!
 
