@@ -31,7 +31,7 @@ module Scrappers
         # https://feheroes.fandom.com/wiki/Module:SpecialHeroList#L-8
         def fill_units_with_themes
           all_units.each do |unit|
-            f_unit = fandom_unit(unit)
+            f_unit = asset_unit(unit)
             next (unit[:theme] = THEME_NEW_YEAR) if unit[:int_id] == self.class::INT_ID_NY_CORRIN_M
 
             next if !unit[:properties].include?('special') && !unit[:properties].include?('tempest')

@@ -7,7 +7,7 @@ module Scrappers
     class Units < Collection
       module DuelScores
         def fill_units_with_duo_duel_scores
-          fandom.all_duo_heroes.each do |hero|
+          feh_assets.all_duo_heroes.each do |hero|
             unit = all_units_by_pagename[hero['Page']]
             next (errors[:unknown_duo_hero] << hero['Page']) if unit.nil?
 
@@ -18,7 +18,7 @@ module Scrappers
         end
 
         def fill_units_with_chosen_duel_scores
-          fandom.all_chosen_heroes.each do |hero|
+          feh_assets.all_chosen_heroes.each do |hero|
             unit = all_units_by_pagename[hero['Page']]
             next (errors[:unknown_chosen_hero] << hero['Page']) if unit.nil?
 
@@ -32,7 +32,7 @@ module Scrappers
         end
 
         def fill_units_with_legendary_duel_scores
-          fandom.all_legendary_heroes.each do |hero|
+          feh_assets.all_legendary_heroes.each do |hero|
             unit = all_units_by_pagename[hero['Page']]
             next (errors[:unknown_legendary_hero] << hero['Page']) if unit.nil?
 

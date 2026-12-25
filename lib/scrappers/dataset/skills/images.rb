@@ -8,7 +8,7 @@ module Scrappers
       module Images
         def fill_skills_with_images
           all_skills.each do |skill|
-            skill[:image_url] = fandom.image_url(fandom.skill_icon(fandom_skill(skill)))
+            skill[:image_url] = fandom.image_url(fandom.skill_icon(asset_skill(skill)))
           end
 
           nil
@@ -16,7 +16,7 @@ module Scrappers
 
         def fill_seals_with_images
           all_seals.each do |seal|
-            seal[:image_url] = fandom.image_url(fandom.skill_icon(fandom_skill(seal)))
+            seal[:image_url] = fandom.image_url(fandom.skill_icon(asset_skill(seal)))
           end
 
           nil

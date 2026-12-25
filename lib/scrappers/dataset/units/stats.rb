@@ -12,7 +12,7 @@ module Scrappers
 
         # https://feheroes.fandom.com/wiki/Stat_growth
         def fill_units_with_stats
-          fandom.all_unit_stats.each do |unit_stat|
+          feh_assets.all_unit_stats.each do |unit_stat|
             unit = all_units_by_wikiname[unit_stat['WikiName']]
             next (errors[:unit_stats_without_unit] << unit_stat['WikiName']) if unit.nil?
 

@@ -4,50 +4,29 @@ require 'mediawiki_api'
 
 require 'scrappers/base'
 require 'scrappers/fandoms/banner_focuses'
-require 'scrappers/fandoms/chosen_heroes'
 require 'scrappers/fandoms/distributions'
 require 'scrappers/fandoms/divine_codes'
-require 'scrappers/fandoms/duo_heroes'
-require 'scrappers/fandoms/emblem_heroes'
-require 'scrappers/fandoms/harmonized_heroes'
 require 'scrappers/fandoms/images'
-require 'scrappers/fandoms/legendary_heroes'
-require 'scrappers/fandoms/mythic_heroes'
-require 'scrappers/fandoms/resplendent_heroes'
-require 'scrappers/fandoms/seals'
 require 'scrappers/fandoms/skills'
 require 'scrappers/fandoms/summon_pool'
-require 'scrappers/fandoms/unit_skills'
-require 'scrappers/fandoms/unit_stats'
 require 'scrappers/fandoms/units'
 require 'scrappers/fandoms/utils'
 require 'scrappers/fandoms/version_updates'
-require 'scrappers/fandoms/weapon_upgrades'
 
 module Scrappers
   # only scraps the data from the wiki (the units & skills are built, filled & exported by `Scrappers::Dataset`)
+  # for the units & skills, only what feh-assets-json does not have is scrapped (cf. `Scrappers::FehAssets`)
   # the keys of the scrapped hashes are the names of the fields of the cargo tables (strings)
   class Fandom < Base
     include Scrappers::Fandoms::BannerFocuses
-    include Scrappers::Fandoms::ChosenHeroes
     include Scrappers::Fandoms::Distributions
     include Scrappers::Fandoms::DivineCodes
-    include Scrappers::Fandoms::DuoHeroes
-    include Scrappers::Fandoms::EmblemHeroes
-    include Scrappers::Fandoms::HarmonizedHeroes
     include Scrappers::Fandoms::Images
-    include Scrappers::Fandoms::LegendaryHeroes
-    include Scrappers::Fandoms::MythicHeroes
-    include Scrappers::Fandoms::ResplendentHeroes
-    include Scrappers::Fandoms::Seals
     include Scrappers::Fandoms::Skills
     include Scrappers::Fandoms::SummonPool
-    include Scrappers::Fandoms::UnitSkills
-    include Scrappers::Fandoms::UnitStats
     include Scrappers::Fandoms::Units
     include Scrappers::Fandoms::Utils
     include Scrappers::Fandoms::VersionUpdates
-    include Scrappers::Fandoms::WeaponUpgrades
 
     attr_reader :client, :now, :errors, :logger
 
@@ -91,17 +70,7 @@ module Scrappers
 
     def scrap_everything
       log_and_launch(:scrap_units)
-      log_and_launch(:scrap_unit_stats)
-      log_and_launch(:scrap_unit_skills)
       log_and_launch(:scrap_skills)
-      log_and_launch(:scrap_sacred_seal_costs)
-      log_and_launch(:scrap_duo_heroes)
-      # log_and_launch(:scrap_resplendent_heroes) # available in unit properties
-      log_and_launch(:scrap_chosen_heroes)
-      log_and_launch(:scrap_emblem_heroes)
-      log_and_launch(:scrap_harmonized_heroes)
-      log_and_launch(:scrap_legendary_heroes)
-      log_and_launch(:scrap_mythic_heroes)
       log_and_launch(:scrap_generic_summon_pool)
       log_and_launch(:scrap_special_summon_pool)
       log_and_launch(:scrap_divine_codes)
@@ -109,7 +78,6 @@ module Scrappers
       log_and_launch(:scrap_summoning_events)
       log_and_launch(:scrap_distributions)
       log_and_launch(:scrap_version_updates)
-      log_and_launch(:scrap_weapon_upgrades)
 
       # must be scrapped after units & skills
       log_and_launch(:scrap_all_images)
@@ -130,21 +98,10 @@ module Scrappers
     # the images & divine codes are not reset (not altered by the fill methods)
     def reset_all_scrapped_data!
       reset_all_banners!
-      reset_all_chosen_heroes!
       reset_all_distributions!
-      reset_all_duo_heroes!
-      reset_all_emblem_heroes!
-      reset_all_harmonized_heroes!
-      reset_all_legendary_heroes!
-      reset_all_mythic_heroes!
-      reset_all_resplendent_heroes!
-      reset_all_sacred_seal_costs!
       reset_all_skills!
-      reset_all_unit_skills!
-      reset_all_unit_stats!
       reset_all_units!
       reset_all_version_updates!
-      reset_all_weapon_upgrades!
       reset_generic_summon_pool!
       reset_special_summon_pool!
     end

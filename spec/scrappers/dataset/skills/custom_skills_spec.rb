@@ -12,8 +12,8 @@ RSpec.describe Scrappers::Dataset::Skills do
       Scrappers::Dataset,
       errors:,
       units: instance_double(Scrappers::Dataset::Units, all_units_by_pagename: {}),
-      fandom: instance_double(
-        Scrappers::Fandom,
+      feh_assets: instance_double(
+        Scrappers::FehAssets,
         all_duo_heroes: [hero],
         all_harmonized_heroes: [hero],
         all_emblem_heroes: [hero],

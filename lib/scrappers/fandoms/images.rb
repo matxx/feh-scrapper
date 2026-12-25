@@ -44,18 +44,18 @@ module Scrappers
         # chosen unit icons
         pages_to_retrieve +=
           ['Fire', 'Water', 'Wind', 'Earth']
-          .map { |element| "File:Chosen Effect #{element}.png" }
+          .map { |element| img_icon_chosen(element) }
 
         # legendary unit icons
         pages_to_retrieve +=
           ['Fire', 'Water', 'Wind', 'Earth']
-          .map { |element| "File:Legendary Effect #{element}.png" }
+          .map { |element| img_icon_legendary(element) }
 
         # mythic unit icons
         pages_to_retrieve +=
           ['Light', 'Dark', 'Astra', 'Anima']
           .product(['', ' 02', ' 03'])
-          .flat_map { |element, suffix| "File:Mythic Effect #{element}#{suffix}.png" }
+          .map { |element, suffix| img_icon_mythic(element, suffix) }
 
         # skill & seal icons
         # (the seals available as skills have the same icon as the skill)
@@ -109,29 +109,16 @@ module Scrappers
         "File:#{unit['WikiName']} Resplendent BtlFace D.webp"
       end
 
-      def unit_img_icon_chosen(unit)
-        chosen = all_chosen_heroes_by_pagename[unit['Page']]
-        element = chosen['ChosenEffect']
+      def img_icon_chosen(element)
         "File:Chosen Effect #{element}.png"
       end
 
-      def unit_img_icon_legendary(unit)
-        legend = all_legendary_heroes_by_pagename[unit['Page']]
-        element = legend['LegendaryEffect']
+      def img_icon_legendary(element)
         "File:Legendary Effect #{element}.png"
       end
 
-      def unit_img_icon_mythic(unit)
-        mythic = all_mythic_heroes_by_pagename[unit['Page']]
-        element = mythic['MythicEffect']
-        suffix =
-          if mythic['MythicEffect3'] != 'None'
-            ' 03'
-          elsif mythic['MythicEffect2'] != 'None'
-            ' 02'
-          else
-            ''
-          end
+      # suffix: '', ' 02' or ' 03'
+      def img_icon_mythic(element, suffix)
         "File:Mythic Effect #{element}#{suffix}.png"
       end
 

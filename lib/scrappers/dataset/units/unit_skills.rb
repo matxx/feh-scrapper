@@ -49,9 +49,9 @@ module Scrappers
 
         def fill_units_with_skills
           all_units.each do |unit|
-            unit[:all_unit_skills] = fandom.all_unit_skills_by_unit_wikiname[unit[:wikiname]].dup
+            unit[:all_unit_skills] = feh_assets.all_unit_skills_by_unit_wikiname[unit[:wikiname]].dup
             if unit[:all_unit_skills].nil?
-              errors[:units_without_skills] << unit[:wikiname] unless fandom_unit(unit)['Properties']&.include?('enemy')
+              errors[:units_without_skills] << unit[:wikiname] unless asset_unit(unit)['Properties']&.include?('enemy')
               next
             end
 
@@ -73,7 +73,7 @@ module Scrappers
             unit[:original_skills_max_sp_by_slot] = unit[:skills_by_slot].transform_values do |unit_skills|
               unit_skills.map do |unit_skill|
                 skill = skills.get_skill_from_wikiname(unit_skill['skill'])
-                skills.fandom_skill(skill)['SP'].to_i
+                skills.asset_skill(skill)['SP'].to_i
               end.max
             end
 

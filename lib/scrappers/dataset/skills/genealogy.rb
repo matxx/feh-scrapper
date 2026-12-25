@@ -8,7 +8,7 @@ module Scrappers
       module Genealogy
         def fill_skills_with_base_id
           all_skills.each do |skill|
-            f_skill = fandom_skill(skill)
+            f_skill = asset_skill(skill)
             next if f_skill['RefinePath'].blank?
             next (errors[:skill_without_tag_id] << skill[:wikiname]) if skill[:id].nil?
 
@@ -44,7 +44,7 @@ module Scrappers
 
         def fill_with_genealogy(items, items_by_wikiname, prefix)
           items.each do |item|
-            required = fandom_skill(item)['Required']
+            required = asset_skill(item)['Required']
             next if required.blank?
 
             item[:downgrades_wikinames] = required.split(';')
@@ -59,7 +59,7 @@ module Scrappers
           # this loop needs all the downgrades/upgrades to be filled,
           # so it can not be combined with previous loop
           items.each do |item|
-            next if fandom_skill(item)['Required'].present?
+            next if asset_skill(item)['Required'].present?
 
             rec_fill_tier(item, 1, items_by_wikiname, prefix)
           end
@@ -75,7 +75,7 @@ module Scrappers
           item[:upgrades_wikinames].each do |wikiname|
             upgrade = items_by_wikiname[wikiname]
             if upgrade.nil?
-              errors[:"#{prefix}_upgrades_not_found"] << [fandom_skill(item)['Name'], tier, wikiname]
+              errors[:"#{prefix}_upgrades_not_found"] << [asset_skill(item)['Name'], tier, wikiname]
               next
             end
 

@@ -42,9 +42,6 @@ end
 
 a = launch
 
-# 3.2.2 :024 > a.fandom.errors[:skills_with_same_name]
-#  => ["Falchion", "Missiletainn", "Rallying Cry", "Umbra Burst"]
-
 # after code update
 
 def reload(scrapper)
@@ -80,10 +77,10 @@ ap a.errors[:unit_approximations].to_h
 a.errors[:fandom_unit_not_found].reject { |x| x['WikiName'].include?('ENEMY') }.size
 
 a.errors[:fandom_unit_not_found].size
-a.fandom.all_units.size
+a.feh_assets.all_units.size
 
 a.errors[:fandom_skill_not_found].size
-a.fandom.all_skills.size
+a.feh_assets.all_skills.size
 
 a.errors[:game8_unit_not_found].size
 a.errors[:game8_unit_not_found].map { |x| x['Page'] }
@@ -91,26 +88,27 @@ a.errors[:game8_unit_not_found].map { |x| x['Page'] }
 a.errors[:game8_skill_not_found].size
 a.errors[:game8_skill_not_found].map { |x| x['Name'] }
 
-a.fandom.all_skills.select { |x| x['Scategory'] == 'sacredseal' }.count
+a.feh_assets.all_skills.select { |x| x['Scategory'] == 'sacredseal' }.count
 # => 292
 
 a.game8.all_skills.select { |x| x['category'] == 'skills_s' && !x['game8_name'].include?('Squad') }.size
 # => 243
-a.fandom.all_skills.select { |x| x['Scategory'] == 'sacredseal' && !x['Name'].include?('Squad') }.size
+a.feh_assets.all_skills.select { |x| x['Scategory'] == 'sacredseal' && !x['Name'].include?('Squad') }.size
 # => 56
 
 # some tests on refines
 
-xs = a.fandom.all_skills.select { |s| s['Scategory'] == 'weapon' }.group_by { |s| s['SP'] }
+xs = a.feh_assets.all_skills.select { |s| s['Scategory'] == 'weapon' }.group_by { |s| s['SP'] }
 xs['350'].reject { |s| s['RefinePath'].present? }.count
 # => 0
 # all 350 SP weapons are refines
 # (only 1 skill other than refine has 350 SP : Ostian Counter)
-ys = a.fandom.all_skills.select { |s| s['Scategory'] == 'weapon' && s['RefinePath'].present? }.group_by { |s| s['SP'] }
+refines = a.feh_assets.all_skills.select { |s| s['Scategory'] == 'weapon' && s['RefinePath'].present? }
+ys = refines.group_by { |s| s['SP'] }
 ys.keys
 # => ["350", "400"]
 # all refines are either 350 or 400 SP
-zs = a.fandom.all_skills.group_by { |s| s['TagID'] }
+zs = a.feh_assets.all_skills.group_by { |s| s['TagID'] }
 zs.transform_values(&:size).select { |_, v| v > 1 }
 # => {"" => 25}
 # all skills have unique TagID

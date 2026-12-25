@@ -5,9 +5,11 @@ require 'time'
 
 require 'scrappers/base'
 require 'scrappers/fandom'
+require 'scrappers/feh_assets'
 require 'scrappers/game8'
 require 'scrappers/pages'
 require 'scrappers/s3'
+require 'scrappers/updates'
 
 require 'scrappers/dataset/banners'
 require 'scrappers/dataset/distributions'
@@ -16,7 +18,8 @@ require 'scrappers/dataset/skills'
 require 'scrappers/dataset/units'
 
 module Scrappers
-  # - scraps the data from all the websites (fandom, game8, official pages) & the previous export (s3)
+  # - scraps the data of the game (feh-assets-json), of all the websites (fandom, game8, official pages)
+  #   & of the previous export (s3)
   # - builds the list of units & skills from the scrapped data
   # - fills them with extra data (`fill_*` methods)
   # - exports everything
@@ -35,6 +38,8 @@ module Scrappers
     )
     attr_accessor(
       :fandom,
+      :feh_assets,
+      :updates,
       :game8,
       :pages,
       :s3,
@@ -47,6 +52,8 @@ module Scrappers
 
       @s3     = Scrappers::S3.new(level:)
       @fandom = Scrappers::Fandom.new(level:)
+      @updates = Scrappers::Updates.new
+      @feh_assets = Scrappers::FehAssets.new(level:, fandom:, updates:)
       @game8  = Scrappers::Game8.new(level:, **game8)
       @pages  = Scrappers::Pages.new(level:)
 
@@ -61,6 +68,8 @@ module Scrappers
     def reset!
       boot
       fandom.reset!
+      updates.reset!
+      feh_assets.reset!
       game8.reset!
       pages.reset!
       s3.reset!
@@ -82,6 +91,8 @@ module Scrappers
       pages.log_and_launch(:scrap_everything)
       game8.log_and_launch(:scrap_everything)
       fandom.log_and_launch(:scrap_everything)
+      # must be scrapped after fandom (names of the units & skills)
+      feh_assets.log_and_launch(:scrap_everything)
 
       nil
     end
@@ -103,6 +114,8 @@ module Scrappers
       skills.log_and_launch(:fill_skills_with_prefodder)
 
       skills.log_and_launch(:fill_skills_with_release_dates)
+      skills.log_and_launch(:fill_skills_with_updates)
+      units.log_and_launch(:fill_units_with_updates)
 
       skills.log_and_launch(:fill_seals_with_genealogy)
 
@@ -161,11 +174,11 @@ module Scrappers
     def check_counts
       cnt1 = constants[:units_count]
       cnt2 = pages.all_guides.size
-      errors[:mismatch_in_units_count] << { fandom: cnt1, page: cnt2 } unless cnt1 == cnt2
+      errors[:mismatch_in_units_count] << { feh_assets: cnt1, page: cnt2 } unless cnt1 == cnt2
 
       cnt1 = units.all_units.count { |unit| unit[:properties].include?('resplendent') }
       cnt2 = pages.all_respls.size
-      errors[:mismatch_in_respls_count] << { fandom: cnt1, page: cnt2 } unless cnt1 == cnt2
+      errors[:mismatch_in_respls_count] << { feh_assets: cnt1, page: cnt2 } unless cnt1 == cnt2
 
       nil
     end
@@ -238,6 +251,7 @@ module Scrappers
         pages: pages.errors,
         game8: game8.errors,
         fandom: fandom.errors,
+        feh_assets: feh_assets.errors,
       }
     end
   end

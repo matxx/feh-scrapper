@@ -77,7 +77,7 @@ module Scrappers
           def abbreviated_name(unit)
             return self.class::ABBREVIATED_NAME[unit[:int_id]] if self.class::ABBREVIATED_NAME.key?(unit[:int_id])
 
-            f_unit = fandom_unit(unit)
+            f_unit = asset_unit(unit)
             name = f_unit['Name']
             name = self.class::NAME_ABBREVIATIONS[name] || name
 

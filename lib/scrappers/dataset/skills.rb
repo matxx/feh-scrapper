@@ -18,7 +18,7 @@ require 'scrappers/dataset/skills/weapons'
 module Scrappers
   class Dataset < Base
     # a skill is a hash with :id (TagID), :wikiname & :category, plus the data from the `fill_*` methods
-    # (the fandom data being retrieved with `fandom_skill`)
+    # (the data from feh-assets-json being retrieved with `asset_skill`)
     #
     # the sacred seals are skills too (category "sacredseal", ID prefixed with "S"), but they
     # are kept apart (`all_seals`) since a seal can have the same WikiName as a skill
@@ -52,7 +52,7 @@ module Scrappers
       end
 
       def build
-        f_seals, f_skills = fandom.all_skills.partition { |f_skill| f_skill['Scategory'] == SKILL_CAT_SACRED_SEAL }
+        f_seals, f_skills = feh_assets.all_skills.partition { |f_skill| f_skill['Scategory'] == SKILL_CAT_SACRED_SEAL }
 
         @all_skills = f_skills.map { |f_skill| new_skill(f_skill) }
         @all_skills_by_wikiname = all_skills.index_by { |skill| skill[:wikiname] }
@@ -63,8 +63,8 @@ module Scrappers
         nil
       end
 
-      def fandom_skill(skill)
-        fandom.all_skills_by_wikiname[skill[:wikiname]]
+      def asset_skill(skill)
+        feh_assets.all_skills_by_wikiname[skill[:wikiname]]
       end
 
       # handling disambiguations (ex: Atlas, Kvasir, Naga, Thief, Seiðr)
@@ -80,7 +80,7 @@ module Scrappers
 
       # must be called after `fill_skills_with_availabilities` (cf. `:owner_details`)
       def relevant_skill?(skill)
-        f_skill = fandom_skill(skill)
+        f_skill = asset_skill(skill)
 
         # do not export captain skills
         return false if skill[:category] == SKILL_CAT_CAPTAIN
@@ -90,6 +90,9 @@ module Scrappers
         # some skills from ennemies OCs (ex: "Bitter Winter") can appear
         # as long as the OC is not yet released as playable unit
         return false if skill[:owner_details]&.all? { |desc| desc['WikiName'].include?('ENEMY') }
+        # do not export character-specific skills of enemies & Kiran (not in the units of feh-assets-json)
+        # (the refines are always flagged as "Exclusive")
+        return false if f_skill['Exclusive'] == '1' && f_skill['RefinePath'].blank? && skill[:owner_details].nil?
         # do not export Kiran's weapons
         return false if skill[:owner_details]&.all? { |desc| desc['WikiName'].include?('Kiran') }
         # only export refines with effect
@@ -103,12 +106,12 @@ module Scrappers
       end
 
       def relevant_skills_without_refine
-        relevant_skills.select { |skill| fandom_skill(skill)['RefinePath'].blank? }
+        relevant_skills.select { |skill| asset_skill(skill)['RefinePath'].blank? }
       end
 
       def relevant_seal?(seal)
         # do not export enemy only seals
-        return false if fandom_skill(seal)['Properties']&.include?('enemy_only')
+        return false if asset_skill(seal)['Properties']&.include?('enemy_only')
 
         true
       end
@@ -143,7 +146,7 @@ module Scrappers
           .reject { |f_skill| f_skill['RefinePath'].present? }
           .index_by { |f_skill| f_skill['Name'] }
 
-        f_seals_from_costs = fandom.all_sacred_seal_costs.filter_map do |row|
+        f_seals_from_costs = feh_assets.all_sacred_seal_costs.filter_map do |row|
           name = row['Skill']
           next if f_seals_by_name[name]
 

@@ -1,0 +1,105 @@
+# frozen_string_literal: true
+
+require 'tmpdir'
+require 'scrappers/fandom'
+require 'scrappers/feh_assets'
+require 'scrappers/updates'
+
+RSpec.describe Scrappers::FehAssets do
+  subject(:feh_assets) { described_class.new(fandom:, updates:, level: Logger::FATAL) }
+
+  let(:fandom) do
+    instance_double(
+      Scrappers::Fandom,
+      all_units_by_tag_id: { 'PID_A' => f_unit },
+      all_units_by_int_id: { '1' => f_unit },
+      all_skills_by_tag_id: { 'SID_剣' => { 'WikiName' => 'Sword', 'GroupName' => 'Sword', 'Icon' => 'Sword.png' } },
+    )
+  end
+  let(:updates) { instance_double(Scrappers::Updates, remix_date: nil) }
+  let(:f_unit) do
+    {
+      'Page' => 'Ann: Hero', 'WikiName' => 'Ann Hero', 'TagID' => 'PID_A', 'IntID' => '1', 'Gender' => 'Female',
+      'Origin' => 'Game', 'ReleaseDate' => '2026-12-08', 'Properties' => 'ghb,duo,resplendent',
+    }
+  end
+  let(:person) do
+    stats = { 'hp' => 17, 'atk' => 7, 'spd' => 10, 'def' => 8, 'res' => 2 }
+    {
+      'id_tag' => 'PID_A', 'id_num' => 1, 'version_num' => 1100, 'series' => 16, 'sort_value' => 200,
+      'weapon_type' => 0, 'move_type' => 1, 'refresher' => true, 'permanent_hero' => true,
+      'legendary' => { 'kind' => 1, 'element' => 5, 'bst' => 0, 'ae_extra' => true, 'ae_reinforcement' => false },
+      'dragonflowers' => { 'max_count' => 5 }, 'base_stats' => stats, 'growth_rates' => stats,
+      'skills' => [['SID_剣', *([nil] * 14)], *Array.new(4) { [nil] * 15 }],
+    }
+  end
+  let(:skill) do
+    {
+      'id_tag' => 'SID_剣', 'name_id' => 'MSID_剣', 'desc_id' => 'MSID_H_剣', 'category' => 0, 'range' => 1,
+      'prerequisites' => [nil, nil], 'exclusive' => false, 'sp_cost' => 50, 'mov_equip' => 15, 'wep_equip' => 1,
+      'might' => 6, 'mov_effective' => 2, 'wep_effective' => 0b111100000000000000000000,
+    }
+  end
+
+  around do |example|
+    Dir.mktmpdir do |dir|
+      @dir = dir
+      example.run
+    end
+  end
+
+  before do
+    stub_const('ENV', ENV.to_h.merge('FEH_ASSETS_JSON_PATH' => @dir))
+    write('Common/SRPG/Person', [person, person.merge('id_tag' => 'PID_無し', 'id_num' => 0)])
+    write('Common/SRPG/Skill', [skill])
+    write('Common/SRPG/WeaponRefine', [])
+    write('Common/SRPG/SkillAccessory', [])
+    write('Common/SubscriptionCostume', [])
+    write(
+      'USEN/Message/Data',
+      { 'MPID_A' => 'Ann', 'MPID_HONOR_A' => 'Hero', 'MSID_剣' => 'Sword', 'MSID_H_剣' => "Line 1\nline 2.\n\n【K】\nDef." }
+        .map { |key, value| { key:, value: } },
+    )
+  end
+
+  def write(dir, content)
+    path = File.join(@dir, 'files/assets', dir)
+    FileUtils.mkdir_p(path)
+    File.write(File.join(path, 'v1100a.json'), content.to_json)
+  end
+
+  it 'builds the units known by the wiki, the properties of the wiki known by the game being ignored' do
+    feh_assets.scrap_everything
+
+    expect(feh_assets.all_units.size).to eq(1)
+    expect(feh_assets.all_units.first).to include(
+      'Page' => 'Ann: Hero', 'Name' => 'Ann', 'Title' => 'Hero', 'Gender' => 'Female',
+      'WeaponType' => 'Red Sword', 'MoveType' => 'Armored', 'Book' => 11, 'MaxDragonflowers' => 5,
+      'Properties' => 'ghb,mythic,refresher,story',
+    )
+    expect(feh_assets.all_unit_stats.first).to include('Lv1HP5' => '18', 'HPGR3' => '17')
+    expect(feh_assets.all_mythic_heroes_by_pagename['Ann: Hero']).to include(
+      'MythicEffect' => 'Light', 'MythicEffect2' => 'Light', 'MythicEffect3' => 'None',
+    )
+  end
+
+  it 'builds the skills' do
+    feh_assets.scrap_everything
+
+    expect(feh_assets.all_skills.first).to include(
+      'WikiName' => 'Sword', 'Icon' => 'Sword.png', 'CanUseWeapon' => 'Red Sword',
+      'WeaponEffectiveness' => 'beast,armored',
+      'Description' => 'Line 1 line 2.<br><br>【K】<br>Def.',
+    )
+    expect(feh_assets.all_unit_skills.first).to include(
+      'WikiName' => 'Ann Hero', 'skill' => 'Sword', 'defaultRarity' => '1', 'unlockRarity' => '1',
+      'additionDate' => '2026-12-08',
+    )
+  end
+
+  it 'raises when the assets are missing (instead of exporting nothing)' do
+    FileUtils.rm_rf(File.join(@dir, 'files'))
+
+    expect { feh_assets.scrap_everything }.to raise_error(/no file found/)
+  end
+end
