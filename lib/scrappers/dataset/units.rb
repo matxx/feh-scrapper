@@ -219,6 +219,7 @@ module Scrappers
 
       def unit_book(unit)
         id = unit[:int_id]
+        return 11 if id >= 1438 # Veronica: Closing Miracle
         return 10 if id >= 1318 # Alfonse: Opening Miracle
         return 9 if id >= 1174 # Rune: Source of Wisdom
         return 8 if id >= 1029 # Ratatoskr: Mending Hand
