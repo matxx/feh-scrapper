@@ -255,20 +255,28 @@ module Scrappers
 
           items_by_wikiname = category == SKILL_CAT_SACRED_SEAL ? all_seals_by_wikiname : all_skills_by_wikiname
           if skill[:upgrades_wikinames]
-            res[:upgrade_ids] = skill[:upgrades_wikinames].map do |wikiname|
+            upgrade_ids = skill[:upgrades_wikinames].filter_map do |wikiname|
               upgrade = items_by_wikiname[wikiname]
-              next (errors[:skills_upgrades_without_skill] << [skill[:wikiname], wikiname]) if upgrade.nil?
+              if upgrade.nil?
+                errors[:skills_upgrades_without_skill] << [skill[:wikiname], wikiname]
+                next
+              end
 
               upgrade[:id]
-            end.compact
+            end
+            res[:upgrade_ids] = upgrade_ids.sort
           end
           if skill[:downgrades_wikinames]
-            res[:downgrade_ids] = skill[:downgrades_wikinames].map do |wikiname|
+            downgrade_ids = skill[:downgrades_wikinames].filter_map do |wikiname|
               downgrade = items_by_wikiname[wikiname]
-              next (errors[:skills_downgrades_without_skill] << [skill[:wikiname], wikiname]) if downgrade.nil?
+              if downgrade.nil?
+                errors[:skills_downgrades_without_skill] << [skill[:wikiname], wikiname]
+                next
+              end
 
               downgrade[:id]
-            end.compact
+            end
+            res[:downgrade_ids] = downgrade_ids.sort
           end
 
           res.compact
@@ -413,7 +421,8 @@ module Scrappers
           {
             id: skill[:id],
 
-            owner_ids:,
+            # (a missing ID must not make the sort raise)
+            owner_ids: owner_ids.sort_by(&:to_s),
             required_slots: skill[:prefodder]&.transform_values { |n| [1, n].max },
             is_in: obfuscate_keys(skill[:is_in]),
             self.class::OBFUSCATED_KEYS[:owner_lowest_rarity_when_obtained] =>
