@@ -69,6 +69,8 @@ module Scrappers
     # the line breaks after the lines which are complete sentences, at the start of a paragraph
     # (ex: "Grants Res+5.\nInflicts Atk-3."), except inside parentheses (ex: "(That turn only.\nDoes not stack.)")
     SENTENCE_LINE_BREAK = /\G((?:[^\n()]|\([^\n()]*\))+)(?<=\.|\.\)|\.")\n(?=[(A-Z])/
+    # the line break after a sentence ending on a short line, where the next word would have fitted (ex: "max 2).")
+    SHORT_LINE_BREAK = /^([^\n]{1,28})(?<=\.|\.\)|\.")\n(?=[(A-Z])/
     # the line break before the effect of a weapon (ex: "...after combat.\nEffect:【Dagger ７】")
     EFFECT_LINE_BREAK = /\n(?=Effect: ?【)/
     # the line breaks before & after a line framing a style in a description
@@ -82,6 +84,8 @@ module Scrappers
     LIST_NOTE_LINE_BREAK = /(<br>- .*\.)\n(?=\()/m
     # the game does not put spaces around the keywords (ex: "grants【Dodge】to unit"): a line wrapped there needs none
     KEYWORD_LINE_BREAK = /\n *(?=【)|(?<=】)\n */
+    # a line wrapped inside a list of stats (ex: "Atk/Spd/Def/\nRes+5")
+    SLASH_LINE_BREAK = %r{(?<=/)\n}
 
     ELEMENTS = [nil, 'Fire', 'Water', 'Wind', 'Earth', 'Light', 'Dark', 'Astra', 'Anima'].freeze
     MYTHIC_ELEMENTS = ['Light', 'Dark', 'Astra', 'Anima'].freeze
@@ -261,6 +265,7 @@ module Scrappers
     # except:
     # - after the name of a keyword, at the start of its definition: "【Canto (２)】<br>After an attack..."
     # - after the sentences alone on their line at the start of a paragraph: "Grants Res+5.<br>Inflicts Atk-3."
+    # - after a sentence ending on a short line: "...(once per turn, max 2).<br>(For 1 turn.)"
     # - before the effect of a weapon: "...after combat.<br>Effect:【Dagger ７】"
     # - around the lines framing a style: "...【Style】:<br>――― Wind Sword Style ―――<br>Unit can...<br>――――――<br>..."
     # - before the items of a list, and the note after them: "...are met:<br>- Foe...<br>- Unit...<br>(Once..."
@@ -277,11 +282,13 @@ module Scrappers
           paragraph
             .sub(/\A(【[^】]*】)\n/, '\\1<br>')
             .gsub(SENTENCE_LINE_BREAK, '\\1<br>')
+            .gsub(SHORT_LINE_BREAK, '\\1<br>')
             .gsub(EFFECT_LINE_BREAK, '<br>')
             .gsub(STYLE_FRAME_LINE_BREAK, '<br>')
             .gsub(LIST_ITEM_LINE_BREAK, '<br>')
             .sub(LIST_NOTE_LINE_BREAK, '\\1<br>')
             .gsub(KEYWORD_LINE_BREAK, '')
+            .gsub(SLASH_LINE_BREAK, '')
             .gsub(/\n */, ' ') # the wrapped lines of an item can be indented
         end
         .join('<br><br>')
