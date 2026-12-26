@@ -129,9 +129,7 @@ module Scrappers
           constants[:skills_max_might] = might if might && constants[:skills_max_might] < might
           constants[:skills_max_range] = range if range && constants[:skills_max_range] < range
 
-          # filled from the previous export (manually verified)
-          # (cf. `fill_skills_with_release_dates`)
-          # addition_date = skill[:addition_date]
+          # filled from the updates (cf. `fill_skills_with_updates`)
           release_date  = skill[:release_date]
           version       = skill[:version]
 

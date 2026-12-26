@@ -6,30 +6,9 @@ module Scrappers
   class Dataset < Base
     class Skills < Collection
       module ReleaseDates
-        # release dates filled manually in the export (more accurate than the release date of the skill owner)
+        # release dates from db/updates.json, which is filled from the update notifications
+        # (more accurate than the release date of the skill owner)
         RELEASE_DATE_VERIFIED_MANUALLY = 'manually'
-
-        # keep the release dates verified manually in the previous export (s3)
-        # must be launched after `fill_skills_with_availabilities` (cf. `relevant_skill?`)
-        def fill_skills_with_release_dates
-          all_skills.each do |skill|
-            next unless relevant_skill?(skill)
-
-            previous = s3&.all_skills_by_id&.dig(skill[:id])
-            next if previous.nil?
-            next unless previous['release_date_verified'] == RELEASE_DATE_VERIFIED_MANUALLY
-            next (errors[:skill_verified_without_release_date] << skill[:wikiname]) if previous['release_date'].blank?
-
-            skill[:release_date]  = previous['release_date']
-            skill[:addition_date] = previous['addition_date'].presence || previous['release_date']
-            # not taken from the previous export, it may not match the release date filled manually
-            skill[:version]       = version_for_date(previous['release_date'])
-            skill[:release_date_verified] = RELEASE_DATE_VERIFIED_MANUALLY
-            errors[:skill_without_version] << skill[:wikiname] if skill[:version].nil?
-          end
-
-          nil
-        end
 
         # the refines of the weapons, and the skills first released in a remix, get the date of their update
         # must be launched after `fill_skills_with_availabilities` (cf. `:owner_details`)

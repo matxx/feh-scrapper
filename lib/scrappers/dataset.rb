@@ -113,7 +113,6 @@ module Scrappers
       skills.log_and_launch(:fill_skills_with_availabilities)
       skills.log_and_launch(:fill_skills_with_prefodder)
 
-      skills.log_and_launch(:fill_skills_with_release_dates)
       skills.log_and_launch(:fill_skills_with_updates)
       units.log_and_launch(:fill_units_with_updates)
 
