@@ -69,6 +69,12 @@ module Scrappers
     # the line breaks before & after a line framing a style in a description
     # (ex: "――――― Wind Sword Style ―――――", "―――――――――――――")
     STYLE_FRAME_LINE_BREAK = /\n(?=――)|(?<=――)\n/
+    # the line break (& the indentation) before the item of a list, which follows the introduction or another item
+    # (not a wrapped subtraction, ex: "(X = 16,\n- foe's max Special cooldown count value × 2")
+    LIST_ITEM_LINE_BREAK = /(?<=[:.])\n *(?=- )/
+    # the line break between the last item of a list and the note about the whole list
+    # (ex: "- Foe initiates combat.\n(Once per combat)")
+    LIST_NOTE_LINE_BREAK = /(<br>- .*\.)\n(?=\()/m
 
     ELEMENTS = [nil, 'Fire', 'Water', 'Wind', 'Earth', 'Light', 'Dark', 'Astra', 'Anima'].freeze
     MYTHIC_ELEMENTS = ['Light', 'Dark', 'Astra', 'Anima'].freeze
@@ -248,6 +254,7 @@ module Scrappers
     # except:
     # - after the name of a keyword, at the start of its definition: "【Canto (２)】<br>After an attack..."
     # - around the lines framing a style: "...【Style】:<br>――― Wind Sword Style ―――<br>Unit can...<br>――――――<br>..."
+    # - before the items of a list, and the note after them: "...are met:<br>- Foe...<br>- Unit...<br>(Once..."
     def description(key)
       text = message(key)
       return if text.nil?
@@ -261,7 +268,9 @@ module Scrappers
           paragraph
             .sub(/\A(【[^】]*】)\n/, '\\1<br>')
             .gsub(STYLE_FRAME_LINE_BREAK, '<br>')
-            .gsub("\n", ' ')
+            .gsub(LIST_ITEM_LINE_BREAK, '<br>')
+            .sub(LIST_NOTE_LINE_BREAK, '\\1<br>')
+            .gsub(/\n */, ' ') # the wrapped lines of an item can be indented
         end
         .join('<br><br>')
     end

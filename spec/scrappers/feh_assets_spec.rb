@@ -135,4 +135,21 @@ RSpec.describe Scrappers::FehAssets do
       'Once per turn.<br>――――――――――<br>Grants Atk+5.<br><br>【Style】<br>Change Style.',
     )
   end
+
+  it 'keeps the line breaks of the lists in the descriptions' do
+    write(
+      'USEN/Message/Data',
+      [{
+        key: 'MSID_H_剣',
+        value: "If both conditions\nare met:\n  - Unit's Special is\n    ready.\n  - Foe initiates\ncombat.\n" \
+               "(Once per\ncombat.)\n\nInflicts Atk-X (X = 16,\n- foe's count × 2).\n(Does not stack.)",
+      }],
+    )
+    feh_assets.scrap_everything
+
+    expect(feh_assets.all_skills.first['Description']).to eq(
+      "If both conditions are met:<br>- Unit's Special is ready.<br>- Foe initiates combat.<br>(Once per combat.)" \
+      "<br><br>Inflicts Atk-X (X = 16, - foe's count × 2). (Does not stack.)",
+    )
+  end
 end
