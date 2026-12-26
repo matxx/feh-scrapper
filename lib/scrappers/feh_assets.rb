@@ -66,6 +66,11 @@ module Scrappers
       'Red Beast', 'Blue Beast', 'Green Beast', 'Colorless Beast',
     ].freeze
 
+    # the line breaks after the lines which are complete sentences, at the start of a paragraph
+    # (ex: "Grants Res+5.\nInflicts Atk-3."), except inside parentheses (ex: "(That turn only.\nDoes not stack.)")
+    SENTENCE_LINE_BREAK = /\G((?:[^\n()]|\([^\n()]*\))+)(?<=\.|\.\)|\.")\n(?=[(A-Z])/
+    # the line break before the effect of a weapon (ex: "...after combat.\nEffect:【Dagger ７】")
+    EFFECT_LINE_BREAK = /\n(?=Effect: ?【)/
     # the line breaks before & after a line framing a style in a description
     # (ex: "――――― Wind Sword Style ―――――", "―――――――――――――")
     STYLE_FRAME_LINE_BREAK = /\n(?=――)|(?<=――)\n/
@@ -255,6 +260,8 @@ module Scrappers
     # the wiki format of a description: paragraphs separated by "<br><br>", the line breaks are removed
     # except:
     # - after the name of a keyword, at the start of its definition: "【Canto (２)】<br>After an attack..."
+    # - after the sentences alone on their line at the start of a paragraph: "Grants Res+5.<br>Inflicts Atk-3."
+    # - before the effect of a weapon: "...after combat.<br>Effect:【Dagger ７】"
     # - around the lines framing a style: "...【Style】:<br>――― Wind Sword Style ―――<br>Unit can...<br>――――――<br>..."
     # - before the items of a list, and the note after them: "...are met:<br>- Foe...<br>- Unit...<br>(Once..."
     def description(key)
@@ -269,6 +276,8 @@ module Scrappers
         .map do |paragraph|
           paragraph
             .sub(/\A(【[^】]*】)\n/, '\\1<br>')
+            .gsub(SENTENCE_LINE_BREAK, '\\1<br>')
+            .gsub(EFFECT_LINE_BREAK, '<br>')
             .gsub(STYLE_FRAME_LINE_BREAK, '<br>')
             .gsub(LIST_ITEM_LINE_BREAK, '<br>')
             .sub(LIST_NOTE_LINE_BREAK, '\\1<br>')

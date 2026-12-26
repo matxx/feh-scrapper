@@ -167,4 +167,21 @@ RSpec.describe Scrappers::FehAssets do
       'Grants【Dodge】,【Bulwark】to unit and【Canto】(once).<br><br>【Dodge】<br>If【Canto】is active.',
     )
   end
+
+  it 'keeps the line breaks after the first sentences of a paragraph & before the effects in the descriptions' do
+    write(
+      'USEN/Message/Data',
+      [{
+        key: 'MSID_H_剣',
+        value: "Grants Res+5.\nInflicts Atk-3. (Max 8.)\nIf unit\nattacks, grants Atk+1.\nGrants\nSpd+1.\n" \
+               "Effect:【K】\n\nUnit can move. (That turn only.\nDoes not stack.)\n\n【K】\nGrants Def+1.\nGrants\nRes+1.",
+      }],
+    )
+    feh_assets.scrap_everything
+
+    expect(feh_assets.all_skills.first['Description']).to eq(
+      'Grants Res+5.<br>Inflicts Atk-3. (Max 8.)<br>If unit attacks, grants Atk+1. Grants Spd+1.<br>Effect:【K】' \
+      '<br><br>Unit can move. (That turn only. Does not stack.)<br><br>【K】<br>Grants Def+1.<br>Grants Res+1.',
+    )
+  end
 end
