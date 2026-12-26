@@ -97,6 +97,20 @@ RSpec.describe Scrappers::FehAssets do
     )
   end
 
+  it 'gives the refines unknown by the wiki another WikiName than their base weapon' do
+    base = skill.merge('id_tag' => 'SID_鉄の剣')
+    refines = [['SID_鉄の剣_一', 1], ['SID_鉄の剣_ATK', 101], ['SID_鉄の剣_RES', 104]].map do |tag, sort_id|
+      base.merge('id_tag' => tag, 'refine_base' => 'SID_鉄の剣', 'refine_sort_id' => sort_id)
+    end
+    write('Common/SRPG/Person', [person.merge('skills' => [['SID_鉄の剣']])])
+    write('Common/SRPG/Skill', [base, *refines])
+    feh_assets.scrap_everything
+
+    expect(feh_assets.all_skills.map { |x| x['WikiName'] }).to eq(['Sword', 'Sword SKILL1', 'Sword ATK', 'Sword RES'])
+    expect(feh_assets.all_skills_by_wikiname['Sword']['TagID']).to eq('SID_鉄の剣')
+    expect(feh_assets.errors).to be_empty
+  end
+
   it 'raises when the assets are missing (instead of exporting nothing)' do
     FileUtils.rm_rf(File.join(@dir, 'files'))
 

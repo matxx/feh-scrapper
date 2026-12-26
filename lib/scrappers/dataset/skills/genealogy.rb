@@ -50,6 +50,11 @@ module Scrappers
             item[:downgrades_wikinames] = required.split(';')
             item[:downgrades_wikinames].each do |downgrade_wikiname|
               downgrade = items_by_wikiname[downgrade_wikiname]
+              if downgrade.nil?
+                errors[:"#{prefix}_downgrades_not_found"] << [item[:wikiname], downgrade_wikiname]
+                next
+              end
+
               downgrade[:upgrades_wikinames] ||= Set.new
               downgrade[:upgrades_wikinames].add(item[:wikiname])
             end

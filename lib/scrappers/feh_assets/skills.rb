@@ -77,9 +77,18 @@ module Scrappers
         skill['refine_base'] && !REFINE_PATHS.key?(skill['refine_sort_id'])
       end
 
-      # WikiName of a skill (the name if the wiki does not know it yet)
+      # WikiName of a skill
+      # if the wiki does not know it yet: its name, plus its RefinePath for a refine (as on the wiki,
+      # ex: "Sword SKILL1"), since a refine has the same name as its base weapon
       def skill_wikiname(tag)
-        fandom.all_skills_by_tag_id[tag]&.dig('WikiName') || message(skills_by_tag[tag]&.dig('name_id')) || tag
+        wikiname = fandom.all_skills_by_tag_id[tag]&.dig('WikiName')
+        return wikiname if wikiname
+
+        skill = skills_by_tag[tag]
+        return tag if skill.nil?
+        return "#{skill_wikiname(skill['refine_base'])} #{refine_path(skill).upcase}" if skill['refine_base']
+
+        message(skill['name_id']) || tag
       end
 
       def skill_description(skill)
