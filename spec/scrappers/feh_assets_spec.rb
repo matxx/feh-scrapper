@@ -152,4 +152,19 @@ RSpec.describe Scrappers::FehAssets do
       "<br><br>Inflicts Atk-X (X = 16, - foe's count × 2). (Does not stack.)",
     )
   end
+
+  it 'does not add spaces around the keywords when a line is wrapped there' do
+    write(
+      'USEN/Message/Data',
+      [{
+        key: 'MSID_H_剣',
+        value: "$aGrants\n【Dodge】,\n【Bulwark】\nto unit\nand【Canto】\n(once).\n\n【Dodge】\nIf\n【Canto】\nis active.",
+      }],
+    )
+    feh_assets.scrap_everything
+
+    expect(feh_assets.all_skills.first['Description']).to eq(
+      'Grants【Dodge】,【Bulwark】to unit and【Canto】(once).<br><br>【Dodge】<br>If【Canto】is active.',
+    )
+  end
 end
