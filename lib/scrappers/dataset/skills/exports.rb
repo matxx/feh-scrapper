@@ -312,7 +312,7 @@ module Scrappers
         end
 
         def skill_description_as_json(skill)
-          full = sanitize_description(asset_skill(skill)['Description'])
+          full = asset_skill(skill)['Description'].presence
           return if full.nil?
 
           parts = full.split('<br><br>【')
@@ -320,12 +320,12 @@ module Scrappers
           base_keywords = parts[1..].map { |l| "【#{l}" }.presence
 
           if (upgrade = feh_assets.all_weapon_upgrades_by_wikiname[skill[:wikiname]])
-            base_desc = sanitize_description(upgrade['BaseDesc'])
+            base_desc = upgrade['BaseDesc']
             base_parts = base_desc.split('<br><br>【')
             base = base_parts[0].presence
             base_keywords = base_parts[1..].map { |l| "【#{l}" }.presence
 
-            upgrade_d = sanitize_description(upgrade['AddedDesc'])
+            upgrade_d = upgrade['AddedDesc']
             upgrade_parts = upgrade_d.split('<br><br>【')
             upgrade_desc = upgrade_parts[0].presence
             upgrade_desc_keywords = upgrade_parts[1..].map { |l| "【#{l}" }.presence
@@ -348,8 +348,7 @@ module Scrappers
           }.compact
         end
 
-        def custom_skill_desc_as_json(id, desc)
-          full = sanitize_description(desc)
+        def custom_skill_desc_as_json(id, full)
           parts = full.split('<br><br>【')
           base = parts[0].presence
           base_keywords = parts[1..].map { |l| "【#{l}" }.presence
@@ -374,23 +373,6 @@ module Scrappers
 
           missing = referenced_names - keyword_names
           errors[:skills_with_unmatched_keywords] << [name, missing] if missing.any?
-        end
-
-        def sanitize_description(desc)
-          return if desc.blank?
-
-          desc
-            .gsub('&quot;', '"')
-            .gsub('&lt;', '<')
-            .gsub('&gt;', '>')
-            .gsub('&amp;', '&')
-            # added my wiki staff to "format" the description...
-            # (Dragon Ice/Flame, Nimble/Sturdy Beast)
-            .gsub('<br>&nbsp;&nbsp;&nbsp;&nbsp;', ' ')
-            # must be after `&amp;` transformer
-            # used to make lists easier to see
-            # ex : https://feheroes.fandom.com/wiki/C_Time_Traveler
-            .gsub('&nbsp;', '')
         end
 
         def skill_availabilities_as_json
