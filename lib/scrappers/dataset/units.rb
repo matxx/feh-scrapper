@@ -308,6 +308,7 @@ module Scrappers
             :growth_rate_spd,
             :growth_rate_def,
             :growth_rate_res,
+            :bv_id,
             :level40_hp,
             :level40_atk,
             :level40_spd,

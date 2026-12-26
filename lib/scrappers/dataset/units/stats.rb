@@ -28,6 +28,8 @@ module Scrappers
             unit[:growth_rate_def] = unit_stat['DefGR3'].to_i
             unit[:growth_rate_res] = unit_stat['ResGR3'].to_i
 
+            unit[:bv_id] = unit_stat['BVID']
+
             growth_rates = [
               unit[:growth_rate_hp],
               unit[:growth_rate_atk],

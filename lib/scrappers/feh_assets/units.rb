@@ -134,6 +134,8 @@ module Scrappers
             'SpdGR3' => growth['spd'].to_s,
             'DefGR3' => growth['def'].to_s,
             'ResGR3' => growth['res'].to_s,
+            # base vector ID: it selects the growth vectors, so the levels where the stats increase
+            'BVID' => person['base_vector_id'],
           }
         end
       end

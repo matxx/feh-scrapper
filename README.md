@@ -21,8 +21,6 @@ Extract data from the game, Fandom and Game8 and export it as JSON files.
 
 ### Features
 
-1. export BVIDs (https://feheroes.fandom.com/wiki/Special:CargoTables/HeroBVIDs)
-
 1. automatic updates every night (https://jasonet.co/posts/scheduled-actions/)
 1. unit tests
 1. get all images from sprites
