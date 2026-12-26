@@ -223,6 +223,7 @@ module Scrappers
             weapon_type:,
 
             image_url: skill[:image_url],
+            icon_id: f_skill['IconID'],
 
             is_prf: true_or_nil(is_prf),
             is_arcane: true_or_nil(f_skill['Properties']&.include?('arcane')),
