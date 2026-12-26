@@ -37,6 +37,8 @@ module Scrappers
             'Scategory' => category,
             'UseRange' => skill['range'].positive? ? skill['range'].to_s : nil,
             'Icon' => w['Icon'],
+            # position of the icon on the sprite sheets of the game ("Skill_Passive<n>.png")
+            'IconID' => skill['icon_id'],
             'RefinePath' => refine_path(skill),
             'Description' => skill_description(skill),
             'Required' => skill['prerequisites'].compact.map { |t| skill_wikiname(t) }.join(';').presence,

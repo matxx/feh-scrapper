@@ -37,6 +37,7 @@ RSpec.describe Scrappers::FehAssets do
   let(:skill) do
     {
       'id_tag' => 'SID_剣', 'name_id' => 'MSID_剣', 'desc_id' => 'MSID_H_剣', 'category' => 0, 'range' => 1,
+      'icon_id' => 1,
       'prerequisites' => [nil, nil], 'exclusive' => false, 'sp_cost' => 50, 'mov_equip' => 15, 'wep_equip' => 1,
       'might' => 6, 'mov_effective' => 2, 'wep_effective' => 0b111100000000000000000000,
     }
@@ -88,7 +89,7 @@ RSpec.describe Scrappers::FehAssets do
     feh_assets.scrap_everything
 
     expect(feh_assets.all_skills.first).to include(
-      'WikiName' => 'Sword', 'Icon' => 'Sword.png', 'CanUseWeapon' => 'Red Sword',
+      'WikiName' => 'Sword', 'Icon' => 'Sword.png', 'IconID' => 1, 'CanUseWeapon' => 'Red Sword',
       'WeaponEffectiveness' => 'beast,armored',
       'Description' => 'Line 1 line 2.<br><br>【K】<br>Def.',
     )
