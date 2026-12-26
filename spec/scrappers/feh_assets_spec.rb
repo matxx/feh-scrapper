@@ -30,6 +30,7 @@ RSpec.describe Scrappers::FehAssets do
       'weapon_type' => 0, 'move_type' => 1, 'refresher' => true, 'permanent_hero' => true,
       'legendary' => { 'kind' => 1, 'element' => 5, 'bst' => 0, 'ae_extra' => true, 'ae_reinforcement' => false },
       'dragonflowers' => { 'max_count' => 5 }, 'base_stats' => stats, 'growth_rates' => stats,
+      'base_vector_id' => 83,
       'skills' => [['SID_剣', *([nil] * 14)], *Array.new(4) { [nil] * 15 }],
     }
   end
@@ -77,7 +78,7 @@ RSpec.describe Scrappers::FehAssets do
       'WeaponType' => 'Red Sword', 'MoveType' => 'Armored', 'Book' => 11, 'MaxDragonflowers' => 5,
       'Properties' => 'ghb,mythic,refresher,story',
     )
-    expect(feh_assets.all_unit_stats.first).to include('Lv1HP5' => '18', 'HPGR3' => '17')
+    expect(feh_assets.all_unit_stats.first).to include('Lv1HP5' => '18', 'HPGR3' => '17', 'BVID' => 83)
     expect(feh_assets.all_mythic_heroes_by_pagename['Ann: Hero']).to include(
       'MythicEffect' => 'Light', 'MythicEffect2' => 'Light', 'MythicEffect3' => 'None',
     )
