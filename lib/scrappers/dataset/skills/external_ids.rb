@@ -33,7 +33,7 @@ module Scrappers
 
         def fill_skills_with_game8_data
           relevant_skills.each do |skill|
-            name = fandom_skill(skill)['Name']
+            name = asset_skill(skill)['Name']
             next if GAME8_MISSING_SKILL_NAMES.include?(name) # TODO: need update
             next if name.include?('Falchion')
             next if skill[:owner_details]&.all? { |desc| desc['WikiName'].include?('ENEMY') }

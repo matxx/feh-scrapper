@@ -11,7 +11,7 @@ module Scrappers
     # then filled with extra data (`fill_*` methods), then exported
     #
     # an item only holds what is exported or needed by the `fill_*` methods (symbol keys)
-    # the scrapped data is retrieved from the original fandom hash when needed (cf. `fandom_unit` & `fandom_skill`)
+    # the scrapped data is retrieved from the original feh_assets hash when needed (cf. `asset_unit` & `asset_skill`)
     class Collection
       include Scrappers::Dataset::Utils
 
@@ -19,6 +19,8 @@ module Scrappers
 
       delegate(
         :fandom,
+        :feh_assets,
+        :updates,
         :game8,
         :pages,
         :s3,

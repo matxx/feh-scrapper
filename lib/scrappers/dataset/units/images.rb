@@ -8,7 +8,7 @@ module Scrappers
       module Images
         def fill_units_with_images
           all_units.each do |unit|
-            f_unit = fandom_unit(unit)
+            f_unit = asset_unit(unit)
 
             unit[:image_url_for_portrait] = fandom.image_url(fandom.unit_img_thumbnail(f_unit))
 
@@ -24,17 +24,28 @@ module Scrappers
             end
 
             if unit[:properties].include?('chosen')
-              unit[:image_url_for_icon_chosen] = fandom.image_url(fandom.unit_img_icon_chosen(f_unit))
+              unit[:image_url_for_icon_chosen] = fandom.image_url(fandom.img_icon_chosen(chosen_element(unit)))
             end
             if unit[:properties].include?('legendary')
-              unit[:image_url_for_icon_legendary] = fandom.image_url(fandom.unit_img_icon_legendary(f_unit))
+              unit[:image_url_for_icon_legendary] = fandom.image_url(fandom.img_icon_legendary(legendary_element(unit)))
             end
             if unit[:properties].include?('mythic')
-              unit[:image_url_for_icon_mythic] = fandom.image_url(fandom.unit_img_icon_mythic(f_unit))
+              title = fandom.img_icon_mythic(mythic_element(unit), mythic_suffix(unit))
+              unit[:image_url_for_icon_mythic] = fandom.image_url(title)
             end
           end
 
           nil
+        end
+
+        private
+
+        def mythic_suffix(unit)
+          mythic = feh_assets.all_mythic_heroes_by_pagename[unit[:page]]
+          return ' 03' if mythic['MythicEffect3'] != 'None'
+          return ' 02' if mythic['MythicEffect2'] != 'None'
+
+          ''
         end
       end
     end

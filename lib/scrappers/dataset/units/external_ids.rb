@@ -16,7 +16,7 @@ module Scrappers
           all_units.each do |unit|
             next if unit[:properties].include?('enemy')
 
-            f_unit = fandom_unit(unit)
+            f_unit = asset_unit(unit)
             name  = sanitize_fandom_name_for_guide(f_unit['Name'])
             title = sanitize_fandom_name_for_guide(f_unit['Title'])
             title = GUIDE_TITLE_SUBSTITUTIONS[title] || title
@@ -36,7 +36,7 @@ module Scrappers
             next if unit[:properties].include?('enemy')
             next unless unit[:properties].include?('resplendent')
 
-            f_unit = fandom_unit(unit)
+            f_unit = asset_unit(unit)
             p_unit = pages.all_respls_by_names[[f_unit['Name'], f_unit['Title']]]
             next (errors[:respl_unit_not_found] << [unit[:wikiname], f_unit['Name'], f_unit['Title']]) if p_unit.nil?
 

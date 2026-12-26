@@ -18,12 +18,13 @@ require 'scrappers/dataset/units/stats'
 require 'scrappers/dataset/units/themes'
 require 'scrappers/dataset/units/unit_ids'
 require 'scrappers/dataset/units/unit_skills'
+require 'scrappers/dataset/units/updates'
 require 'scrappers/dataset/units/versions'
 
 module Scrappers
   class Dataset < Base
     # a unit is a hash with :id (TagID), :wikiname, :page & :int_id, plus the data from the `fill_*` methods
-    # (the fandom data being retrieved with `fandom_unit`)
+    # (the data from feh-assets-json being retrieved with `asset_unit`)
     class Units < Collection
       # must be included first
       include Scrappers::Dataset::Units::UnitIds
@@ -37,6 +38,7 @@ module Scrappers
       include Scrappers::Dataset::Units::Stats
       include Scrappers::Dataset::Units::Themes
       include Scrappers::Dataset::Units::UnitSkills
+      include Scrappers::Dataset::Units::Updates
       include Scrappers::Dataset::Units::Versions
 
       attr_reader(
@@ -56,7 +58,7 @@ module Scrappers
       end
 
       def build
-        @all_units = fandom.all_units.map do |f_unit|
+        @all_units = feh_assets.all_units.map do |f_unit|
           {
             id: f_unit['TagID'],
             wikiname: f_unit['WikiName'],
@@ -67,16 +69,13 @@ module Scrappers
         end
 
         @all_units_by_wikiname = all_units.index_by { |unit| unit[:wikiname] }
-        @all_units_by_pagename =
-          all_units
-          .reject { |unit| fandom_enemy?(unit) }
-          .index_by { |unit| unit[:page] }
+        @all_units_by_pagename = all_units.index_by { |unit| unit[:page] }
 
         nil
       end
 
-      def fandom_unit(unit)
-        fandom.all_units_by_wikiname[unit[:wikiname]]
+      def asset_unit(unit)
+        feh_assets.all_units_by_wikiname[unit[:wikiname]]
       end
 
       def relevant_unit?(unit)
@@ -102,27 +101,32 @@ module Scrappers
 
       private
 
-      # same check as the raw fandom string (not `unit[:properties]`)
-      def fandom_enemy?(unit)
-        fandom_unit(unit)['Properties']&.include?('enemy')
+      def chosen_element(unit)
+        feh_assets.all_chosen_heroes_by_pagename[unit[:page]]['ChosenEffect']
+      end
+
+      def legendary_element(unit)
+        feh_assets.all_legendary_heroes_by_pagename[unit[:page]]['LegendaryEffect']
+      end
+
+      def mythic_element(unit)
+        feh_assets.all_mythic_heroes_by_pagename[unit[:page]]['MythicEffect']
       end
 
       def units_as_json
         relevant_units.map { |unit| unit_as_json(unit) }
       end
 
-      DRAGONFLOWERS_MULTIPLICATOR = 5
-
       def unit_as_json(unit)
-        f_unit = fandom_unit(unit)
+        f_unit = asset_unit(unit)
 
         element =
           if unit[:properties].include?('chosen')
-            fandom.all_chosen_heroes_by_pagename[unit[:page]]['ChosenEffect']
+            chosen_element(unit)
           elsif unit[:properties].include?('legendary')
-            fandom.all_legendary_heroes_by_pagename[unit[:page]]['LegendaryEffect']
+            legendary_element(unit)
           elsif unit[:properties].include?('mythic')
-            fandom.all_mythic_heroes_by_pagename[unit[:page]]['MythicEffect']
+            mythic_element(unit)
           end
 
         abbr_name = abbreviated_name(unit)
@@ -159,8 +163,8 @@ module Scrappers
           # char_sort: f_unit['CharSort'],
           id_int: unit[:int_id],
           origin: "#{f_unit['GameSort'].to_s.rjust(2, '0')}#{f_unit['CharSort'].to_s.rjust(10, '0')}",
-          book: unit_book(unit),
-          max_df: DRAGONFLOWERS_MULTIPLICATOR * max_dragonflowers(f_unit),
+          book: f_unit['Book'],
+          max_df: f_unit['MaxDragonflowers'],
 
           has_respl: true_or_nil(unit[:properties].include?('resplendent')),
 
@@ -215,22 +219,6 @@ module Scrappers
             :skills_max_sp,
           ),
         ).compact
-      end
-
-      def unit_book(unit)
-        id = unit[:int_id]
-        return 11 if id >= 1438 # Veronica: Closing Miracle
-        return 10 if id >= 1318 # Alfonse: Opening Miracle
-        return 9 if id >= 1174 # Rune: Source of Wisdom
-        return 8 if id >= 1029 # Ratatoskr: Mending Hand
-        return 7 if id >= 882 # Seiðr: Goddess of Hope
-        return 6 if id >= 738 # Ash: Retainer to Askr
-        return 5 if id >= 594 # Reginn: Bearing Hope
-        return 4 if id >= 454 # Peony: Sweet Dream
-        return 3 if id >= 317 # Eir: Merciful Death
-        return 2 if id >= 191 # Fjorm: Princess of Ice
-
-        1
       end
 
       def units_arts_as_json
@@ -347,31 +335,6 @@ module Scrappers
             :rank_bst,
           ),
         )
-      end
-
-      # B!Eirika & P!Hinoka have same version 5.8 but different max DF
-      # => diff between release dates (and not versions)
-      # https://feheroes.fandom.com/wiki/Module:MaxStatsTable#L-61
-      def max_dragonflowers(f_unit)
-        if f_unit['ReleaseDate'] < '2019-02-07' && f_unit['MoveType'] == Skills::MOVE_I
-          9
-        elsif f_unit['ReleaseDate'] < '2020-08-18' # CYL4
-          8
-        elsif f_unit['ReleaseDate'] < '2021-08-17' # CYL5
-          7
-        elsif f_unit['ReleaseDate'] < '2022-08-17' # CYL6
-          6
-        elsif f_unit['ReleaseDate'] < '2023-08-16' # CYL7
-          5
-        elsif f_unit['ReleaseDate'] < '2024-08-16' # CYL8
-          4
-        elsif f_unit['ReleaseDate'] < '2025-08-15' # CYL9
-          3
-        elsif f_unit['ReleaseDate'] < '2026-08-17' # CYL10
-          2
-        else
-          1
-        end
       end
 
       def sanitize_gender(gender)

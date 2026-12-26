@@ -52,7 +52,7 @@ module Scrappers
           team_base_score = 150
 
           all_units.each do |unit|
-            f_unit = fandom_unit(unit)
+            f_unit = asset_unit(unit)
             total_skill_sp = unit[:skills_max_sp]
             if total_skill_sp.nil?
               errors[:units_without_skills2] << unit[:wikiname] unless f_unit['Properties']&.include?('enemy')

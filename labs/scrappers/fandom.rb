@@ -51,17 +51,11 @@ _units_with_same_wikiname = x.all_units.group_by { |u| u['Page'] }.select { |_, 
 load 'scrappers/fandom/skills.rb'
 x.reset_all_skills!
 x.scrap_skills
-x.reset_all_unit_skills!
-x.scrap_unit_skills
 
 x.all_skills.size
-x.all_unit_skills.size
-
 
 ap x.all_units_by_wikiname['Dagr Sunny Bloom']
-ap x.all_skills_by_wikiname['Reposition Gait']
-
-ap x.all_skills_by_wikiname['SpdRes Rein 3']
+ap(x.all_skills.find { |s| s['WikiName'] == 'SpdRes Rein 3' })
 
 # TODO: Lyn is 4.5
 ap x.all_units_by_wikiname.keys.select { |k| k.include?('Lyn') }.sort

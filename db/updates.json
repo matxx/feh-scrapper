@@ -31,6 +31,228 @@
         "unit": "Jaffar: Angel of Death",
         "weapon": "Deathly Dagger"
       }
+    ],
+    "inheritables": [
+      {
+        "skill": "Slaying Edge+",
+        "new": true
+      },
+      {
+        "skill": "Slaying Lance+",
+        "new": true
+      },
+      {
+        "skill": "Slaying Axe+",
+        "new": true
+      },
+      {
+        "skill": "Slaying Bow+",
+        "new": true
+      },
+      {
+        "skill": "Armorsmasher+",
+        "new": true
+      },
+      {
+        "skill": "Slaying Spear+",
+        "new": true
+      },
+      {
+        "skill": "Slaying Hammer+",
+        "new": true
+      },
+      {
+        "skill": "Guard Bow+",
+        "new": true
+      },
+      {
+        "skill": "Keen Rauðrwolf+",
+        "new": true
+      },
+      {
+        "skill": "Keen Blárwolf+",
+        "new": true
+      },
+      {
+        "skill": "Keen Gronnwolf+",
+        "new": true
+      },
+      {
+        "skill": "Candlelight+",
+        "new": true
+      },
+      {
+        "skill": "Absorb+",
+        "new": true
+      },
+      {
+        "skill": "Fear+",
+        "new": true
+      },
+      {
+        "skill": "Slow+",
+        "new": true
+      },
+      {
+        "skill": "Gravity+",
+        "new": true
+      },
+      {
+        "skill": "Pain+",
+        "new": true
+      },
+      {
+        "skill": "Panic+",
+        "new": true
+      },
+      {
+        "skill": "Physic+",
+        "new": true
+      },
+      {
+        "skill": "Recover+",
+        "new": true
+      },
+      {
+        "skill": "Martyr+",
+        "new": true
+      },
+      {
+        "skill": "Rehabilitate+",
+        "new": true
+      },
+      {
+        "skill": "Silver Sword+"
+      },
+      {
+        "skill": "Silver Lance+"
+      },
+      {
+        "skill": "Silver Axe+"
+      },
+      {
+        "skill": "Silver Bow+"
+      },
+      {
+        "skill": "Silver Dagger+"
+      },
+      {
+        "skill": "Bolganone+"
+      },
+      {
+        "skill": "Fenrir+"
+      },
+      {
+        "skill": "Thoron+"
+      },
+      {
+        "skill": "Rexcalibur+"
+      },
+      {
+        "skill": "Wo Dao+"
+      },
+      {
+        "skill": "Zanbato+"
+      },
+      {
+        "skill": "Ridersbane+"
+      },
+      {
+        "skill": "Smoke Dagger+"
+      },
+      {
+        "skill": "Rogue Dagger+"
+      },
+      {
+        "skill": "Rauðrowl+"
+      },
+      {
+        "skill": "Blárowl+"
+      },
+      {
+        "skill": "Gronnowl+"
+      },
+      {
+        "skill": "Flametongue+"
+      },
+      {
+        "skill": "Lightning Breath+"
+      },
+      {
+        "skill": "Light Breath+"
+      },
+      {
+        "skill": "Dark Breath+"
+      },
+      {
+        "skill": "Legion's Axe+"
+      },
+      {
+        "skill": "Clarisse's Bow+"
+      },
+      {
+        "skill": "Berkut's Lance+"
+      },
+      {
+        "skill": "Carrot Lance+"
+      },
+      {
+        "skill": "Carrot Axe+"
+      },
+      {
+        "skill": "Blue Egg+"
+      },
+      {
+        "skill": "Green Egg+"
+      },
+      {
+        "skill": "First Bite+"
+      },
+      {
+        "skill": "Cupid Arrow+"
+      },
+      {
+        "skill": "Blessed Bouquet+"
+      },
+      {
+        "skill": "Deft Harpoon+"
+      },
+      {
+        "skill": "Melon Crusher+"
+      },
+      {
+        "skill": "Refreshing Bolt+"
+      },
+      {
+        "skill": "Seashell+"
+      },
+      {
+        "skill": "Lilith Floatie+"
+      },
+      {
+        "skill": "Tomato Tome+"
+      },
+      {
+        "skill": "Sealife Tome+"
+      },
+      {
+        "skill": "Hibiscus Tome+"
+      },
+      {
+        "skill": "Dancer's Fan+"
+      },
+      {
+        "skill": "Dancer's Score+"
+      },
+      {
+        "skill": "Dancer's Ring+"
+      },
+      {
+        "skill": "Monstrous Bow+"
+      },
+      {
+        "skill": "Spectral Tome+"
+      }
     ]
   },
   {
@@ -77,19 +299,23 @@
       },
       {
         "unit": "Caeda: Talys's Heart",
-        "weapon": "Wing Sword"
+        "weapon": "Wing Sword",
+        "new": true
       },
       {
         "unit": "Hinoka: Warrior Princess",
-        "weapon": "Hinoka's Spear"
+        "weapon": "Hinoka's Spear",
+        "new": true
       },
       {
         "unit": "Raven: Peerless Fighter",
-        "weapon": "Basilikos"
+        "weapon": "Basilikos",
+        "new": true
       },
       {
         "unit": "Felicia: Maid Mayhem",
-        "weapon": "Felicia's Plate"
+        "weapon": "Felicia's Plate",
+        "new": true
       }
     ]
   },
@@ -107,7 +333,8 @@
       },
       {
         "unit": "Soren: Shrewd Strategist",
-        "weapon": "Wind's Brand"
+        "weapon": "Wind's Brand",
+        "new": true
       }
     ]
   },
@@ -117,15 +344,18 @@
     "refines": [
       {
         "unit": "Fir: Sword Student",
-        "weapon": "Nameless Blade"
+        "weapon": "Nameless Blade",
+        "new": true
       },
       {
         "unit": "Karel: Sword Demon",
-        "weapon": "Nameless Blade"
+        "weapon": "Nameless Blade",
+        "new": true
       },
       {
         "unit": "Lilina: Delightful Noble",
-        "weapon": "Forblaze"
+        "weapon": "Forblaze",
+        "new": true
       },
       {
         "unit": "Roy: Young Lion",
@@ -143,11 +373,13 @@
     "refines": [
       {
         "unit": "Clair: Highborn Flier",
-        "weapon": "Rhomphaia"
+        "weapon": "Rhomphaia",
+        "new": true
       },
       {
         "unit": "Camilla: Bewitching Beauty",
-        "weapon": "Camilla's Axe"
+        "weapon": "Camilla's Axe",
+        "new": true
       },
       {
         "unit": "Corrin: Fateful Prince",
@@ -161,11 +393,13 @@
     "refines": [
       {
         "unit": "Tiki: Dragon Scion",
-        "weapon": "Breath of Fog"
+        "weapon": "Breath of Fog",
+        "new": true
       },
       {
         "unit": "Tiki: Naga's Voice",
-        "weapon": "Breath of Fog"
+        "weapon": "Breath of Fog",
+        "new": true
       },
       {
         "unit": "Linde: Light Mage",
@@ -183,15 +417,18 @@
     "refines": [
       {
         "unit": "Katarina: Wayward One",
-        "weapon": "Reese's Tome"
+        "weapon": "Reese's Tome",
+        "new": true
       },
       {
         "unit": "Nephenee: Fierce Halberdier",
-        "weapon": "Dauntless Lance"
+        "weapon": "Dauntless Lance",
+        "new": true
       },
       {
         "unit": "Titania: Mighty Mercenary",
-        "weapon": "Draconic Poleax"
+        "weapon": "Draconic Poleax",
+        "new": true
       }
     ]
   },
@@ -219,11 +456,13 @@
     "refines": [
       {
         "unit": "Cherche: Wyvern Friend",
-        "weapon": "Cherche's Axe"
+        "weapon": "Cherche's Axe",
+        "new": true
       },
       {
         "unit": "Odin: Potent Force",
-        "weapon": "Odin's Grimoire"
+        "weapon": "Odin's Grimoire",
+        "new": true
       },
       {
         "unit": "Celica: Caring Princess",
@@ -237,7 +476,8 @@
     "refines": [
       {
         "unit": "Lon'qu: Solitary Blade",
-        "weapon": "Solitary Blade"
+        "weapon": "Solitary Blade",
+        "new": true
       },
       {
         "unit": "Tana: Winged Princess",
@@ -255,19 +495,23 @@
     "refines": [
       {
         "unit": "Saber: Driven Mercenary",
-        "weapon": "Golden Dagger"
+        "weapon": "Golden Dagger",
+        "new": true
       },
       {
         "unit": "Shanna: Sprightly Flier",
-        "weapon": "Shanna's Lance"
+        "weapon": "Shanna's Lance",
+        "new": true
       },
       {
         "unit": "Florina: Lovely Flier",
-        "weapon": "Florina's Lance"
+        "weapon": "Florina's Lance",
+        "new": true
       },
       {
         "unit": "Bartre: Fearless Warrior",
-        "weapon": "Axe of Virility"
+        "weapon": "Axe of Virility",
+        "new": true
       }
     ]
   },
@@ -277,31 +521,38 @@
     "refines": [
       {
         "unit": "Ogma: Loyal Blade",
-        "weapon": "Gladiator's Blade"
+        "weapon": "Gladiator's Blade",
+        "new": true
       },
       {
         "unit": "Navarre: Scarlet Sword",
-        "weapon": "Scarlet Sword"
+        "weapon": "Scarlet Sword",
+        "new": true
       },
       {
         "unit": "Palla: Eldest Whitewing",
-        "weapon": "Whitewing Blade"
+        "weapon": "Whitewing Blade",
+        "new": true
       },
       {
         "unit": "Catria: Middle Whitewing",
-        "weapon": "Whitewing Lance"
+        "weapon": "Whitewing Lance",
+        "new": true
       },
       {
         "unit": "Est: Junior Whitewing",
-        "weapon": "Whitewing Spear"
+        "weapon": "Whitewing Spear",
+        "new": true
       },
       {
         "unit": "Robin: High Deliverer",
-        "weapon": "Tactical Bolt"
+        "weapon": "Tactical Bolt",
+        "new": true
       },
       {
         "unit": "Robin: Mystery Tactician",
-        "weapon": "Tactical Gale"
+        "weapon": "Tactical Gale",
+        "new": true
       }
     ]
   },
@@ -311,7 +562,8 @@
     "refines": [
       {
         "unit": "Tailtiu: Thunder Noble",
-        "weapon": "Tome of Thoron"
+        "weapon": "Tome of Thoron",
+        "new": true
       },
       {
         "unit": "Seliph: Heir of Light",
@@ -333,31 +585,38 @@
     "refines": [
       {
         "unit": "Seth: Silver Knight",
-        "weapon": "Silverbrand"
+        "weapon": "Silverbrand",
+        "new": true
       },
       {
         "unit": "Hinata: Wild Samurai",
-        "weapon": "Hinata's Katana"
+        "weapon": "Hinata's Katana",
+        "new": true
       },
       {
         "unit": "Tharja: Dark Shadow",
-        "weapon": "Tharja's Hex"
+        "weapon": "Tharja's Hex",
+        "new": true
       },
       {
         "unit": "Oboro: Fierce Fighter",
-        "weapon": "Oboro's Spear"
+        "weapon": "Oboro's Spear",
+        "new": true
       },
       {
         "unit": "Amelia: Rose of the War",
-        "weapon": "Grado Poleax"
+        "weapon": "Grado Poleax",
+        "new": true
       },
       {
         "unit": "Nino: Pious Mage",
-        "weapon": "Iris's Tome"
+        "weapon": "Iris's Tome",
+        "new": true
       },
       {
         "unit": "Niles: Cruel to Be Kind",
-        "weapon": "Niles's Bow"
+        "weapon": "Niles's Bow",
+        "new": true
       },
       {
         "unit": "Eliwood: Knight of Lycia",
@@ -371,11 +630,13 @@
     "refines": [
       {
         "unit": "Sophia: Nabata Prophet",
-        "weapon": "Eternal Tome"
+        "weapon": "Eternal Tome",
+        "new": true
       },
       {
         "unit": "Klein: Silver Nobleman",
-        "weapon": "Argent Bow"
+        "weapon": "Argent Bow",
+        "new": true
       },
       {
         "unit": "Linde: Light Mage",
@@ -401,19 +662,23 @@
     "refines": [
       {
         "unit": "Cain: The Bull",
-        "weapon": "Bull Blade"
+        "weapon": "Bull Blade",
+        "new": true
       },
       {
         "unit": "Hana: Focused Samurai",
-        "weapon": "Hana's Katana"
+        "weapon": "Hana's Katana",
+        "new": true
       },
       {
         "unit": "Abel: The Panther",
-        "weapon": "Panther Lance"
+        "weapon": "Panther Lance",
+        "new": true
       },
       {
         "unit": "Peri: Playful Slayer",
-        "weapon": "Peri's Lance"
+        "weapon": "Peri's Lance",
+        "new": true
       }
     ]
   },
@@ -423,19 +688,23 @@
     "refines": [
       {
         "unit": "Faye: Devoted Heart",
-        "weapon": "Bow of Devotion"
+        "weapon": "Bow of Devotion",
+        "new": true
       },
       {
         "unit": "Lukas: Sharp Soldier",
-        "weapon": "Daybreak Lance"
+        "weapon": "Daybreak Lance",
+        "new": true
       },
       {
         "unit": "Stahl: Viridian Knight",
-        "weapon": "Panther Sword"
+        "weapon": "Panther Sword",
+        "new": true
       },
       {
         "unit": "Sully: Crimson Knight",
-        "weapon": "Bull Spear"
+        "weapon": "Bull Spear",
+        "new": true
       }
     ]
   },
@@ -445,15 +714,18 @@
     "refines": [
       {
         "unit": "Oscar: Agile Horseman",
-        "weapon": "Loyal Greatlance"
+        "weapon": "Loyal Greatlance",
+        "new": true
       },
       {
         "unit": "Saizo: Angry Ninja",
-        "weapon": "Saizo's Star"
+        "weapon": "Saizo's Star",
+        "new": true
       },
       {
         "unit": "Kagero: Honorable Ninja",
-        "weapon": "Kagero's Dart"
+        "weapon": "Kagero's Dart",
+        "new": true
       },
       {
         "unit": "Elincia: Lost Princess",
@@ -467,19 +739,23 @@
     "refines": [
       {
         "unit": "Luke: Rowdy Squire",
-        "weapon": "Rowdy Sword"
+        "weapon": "Rowdy Sword",
+        "new": true
       },
       {
         "unit": "Roderick: Steady Squire",
-        "weapon": "Steady Lance"
+        "weapon": "Steady Lance",
+        "new": true
       },
       {
         "unit": "Matthew: Faithful Spy",
-        "weapon": "Spy's Dagger"
+        "weapon": "Spy's Dagger",
+        "new": true
       },
       {
         "unit": "Raigh: Dark Child",
-        "weapon": "Hermit's Tome"
+        "weapon": "Hermit's Tome",
+        "new": true
       }
     ]
   },
@@ -489,19 +765,23 @@
     "refines": [
       {
         "unit": "Selena: Cutting Wit",
-        "weapon": "Selena's Blade"
+        "weapon": "Selena's Blade",
+        "new": true
       },
       {
         "unit": "Beruka: Quiet Assassin",
-        "weapon": "Beruka's Axe"
+        "weapon": "Beruka's Axe",
+        "new": true
       },
       {
         "unit": "Mae: Bundle of Energy",
-        "weapon": "Book of Orchids"
+        "weapon": "Book of Orchids",
+        "new": true
       },
       {
         "unit": "Boey: Skillful Survivor",
-        "weapon": "Inscribed Tome"
+        "weapon": "Inscribed Tome",
+        "new": true
       }
     ]
   },
@@ -537,15 +817,18 @@
     "refines": [
       {
         "unit": "Hawkeye: Desert Guardian",
-        "weapon": "Guardian's Axe"
+        "weapon": "Guardian's Axe",
+        "new": true
       },
       {
         "unit": "Frederick: Polite Knight",
-        "weapon": "Frederick's Axe"
+        "weapon": "Frederick's Axe",
+        "new": true
       },
       {
         "unit": "Virion: Elite Archer",
-        "weapon": "Dignified Bow"
+        "weapon": "Dignified Bow",
+        "new": true
       },
       {
         "unit": "Lute: Prodigy",
@@ -559,19 +842,23 @@
     "refines": [
       {
         "unit": "Athena: Borderland Sword",
-        "weapon": "Concealed Blade"
+        "weapon": "Concealed Blade",
+        "new": true
       },
       {
         "unit": "Subaki: Perfect Expert",
-        "weapon": "Golden Naginata"
+        "weapon": "Golden Naginata",
+        "new": true
       },
       {
         "unit": "Gordin: Altean Archer",
-        "weapon": "Renowned Bow"
+        "weapon": "Renowned Bow",
+        "new": true
       },
       {
         "unit": "Kana: Dragon Princess",
-        "weapon": "Sun Dragonstone"
+        "weapon": "Sun Dragonstone",
+        "new": true
       }
     ]
   },
@@ -581,15 +868,18 @@
     "refines": [
       {
         "unit": "Mathilda: Legendary Knight",
-        "weapon": "Knightly Lance"
+        "weapon": "Knightly Lance",
+        "new": true
       },
       {
         "unit": "Arthur: Hapless Hero",
-        "weapon": "Arthur's Axe"
+        "weapon": "Arthur's Axe",
+        "new": true
       },
       {
         "unit": "Clive: Idealistic Knight",
-        "weapon": "Lordly Lance"
+        "weapon": "Lordly Lance",
+        "new": true
       },
       {
         "unit": "Mia: Lady of Blades",
@@ -603,15 +893,18 @@
     "refines": [
       {
         "unit": "Cordelia: Knight Paragon",
-        "weapon": "Cordelia's Lance"
+        "weapon": "Cordelia's Lance",
+        "new": true
       },
       {
         "unit": "Rebecca: Wildflower",
-        "weapon": "Rebecca's Bow"
+        "weapon": "Rebecca's Bow",
+        "new": true
       },
       {
         "unit": "Henry: Twisted Mind",
-        "weapon": "Corvus Tome"
+        "weapon": "Corvus Tome",
+        "new": true
       },
       {
         "unit": "Leif: Prince of Leonster",
@@ -625,19 +918,23 @@
     "refines": [
       {
         "unit": "Laslow: Dancing Duelist",
-        "weapon": "Laslow's Blade"
+        "weapon": "Laslow's Blade",
+        "new": true
       },
       {
         "unit": "Barst: The Hatchet",
-        "weapon": "Devil Axe"
+        "weapon": "Devil Axe",
+        "new": true
       },
       {
         "unit": "Jakob: Devoted Servant",
-        "weapon": "Jakob's Tray"
+        "weapon": "Jakob's Tray",
+        "new": true
       },
       {
         "unit": "Morgan: Lass from Afar",
-        "weapon": "Father's Tactics"
+        "weapon": "Father's Tactics",
+        "new": true
       }
     ]
   },
@@ -647,15 +944,18 @@
     "refines": [
       {
         "unit": "Gray: Wry Comrade",
-        "weapon": "Laid-Back Blade"
+        "weapon": "Laid-Back Blade",
+        "new": true
       },
       {
         "unit": "Tobin: The Clueless One",
-        "weapon": "Jubilant Blade"
+        "weapon": "Jubilant Blade",
+        "new": true
       },
       {
         "unit": "Jagen: Veteran Knight",
-        "weapon": "Veteran Lance"
+        "weapon": "Veteran Lance",
+        "new": true
       },
       {
         "unit": "Olwen: Righteous Knight",
@@ -669,15 +969,18 @@
     "refines": [
       {
         "unit": "Gunter: Inveterate Soldier",
-        "weapon": "Inveterate Axe"
+        "weapon": "Inveterate Axe",
+        "new": true
       },
       {
         "unit": "Gaius: Candy Stealer",
-        "weapon": "Candied Dagger"
+        "weapon": "Candied Dagger",
+        "new": true
       },
       {
         "unit": "Ursula: Blue Crow",
-        "weapon": "Blue-Crow Tome"
+        "weapon": "Blue-Crow Tome",
+        "new": true
       },
       {
         "unit": "Eirika: Anamnesis Lady",
@@ -691,15 +994,18 @@
     "refines": [
       {
         "unit": "Narcian: Wyvern General",
-        "weapon": "Runeaxe"
+        "weapon": "Runeaxe",
+        "new": true
       },
       {
         "unit": "Gwendolyn: Adorable Knight",
-        "weapon": "Weighted Lance"
+        "weapon": "Weighted Lance",
+        "new": true
       },
       {
         "unit": "Leon: True of Heart",
-        "weapon": "Bow of Beauty"
+        "weapon": "Bow of Beauty",
+        "new": true
       },
       {
         "unit": "Siegbert: Future King",
@@ -713,15 +1019,18 @@
     "refines": [
       {
         "unit": "Draug: Gentle Giant",
-        "weapon": "Stalwart Sword"
+        "weapon": "Stalwart Sword",
+        "new": true
       },
       {
         "unit": "Donnel: Village Hero",
-        "weapon": "Hewn Lance"
+        "weapon": "Hewn Lance",
+        "new": true
       },
       {
         "unit": "Clarisse: Sniper in the Dark",
-        "weapon": "Sniper's Bow"
+        "weapon": "Sniper's Bow",
+        "new": true
       },
       {
         "unit": "Myrrh: Great Dragon",
@@ -735,15 +1044,18 @@
     "refines": [
       {
         "unit": "Berkut: Prideful Prince",
-        "weapon": "Dark Royal Spear"
+        "weapon": "Dark Royal Spear",
+        "new": true
       },
       {
         "unit": "Sheena: Princess of Gra",
-        "weapon": "Crimson Axe"
+        "weapon": "Crimson Axe",
+        "new": true
       },
       {
         "unit": "Corrin: Fateful Princess",
-        "weapon": "Gloom Breath"
+        "weapon": "Gloom Breath",
+        "new": true
       },
       {
         "unit": "Celica: Imprisoned Soul",
@@ -757,15 +1069,18 @@
     "refines": [
       {
         "unit": "Legion: Masked Maniac",
-        "weapon": "Sneering Axe"
+        "weapon": "Sneering Axe",
+        "new": true
       },
       {
         "unit": "Cecilia: Etrurian General",
-        "weapon": "Tome of Order"
+        "weapon": "Tome of Order",
+        "new": true
       },
       {
         "unit": "Setsuna: Absent Archer",
-        "weapon": "Setsuna's Yumi"
+        "weapon": "Setsuna's Yumi",
+        "new": true
       },
       {
         "unit": "Shiro: Raw Talent",
@@ -801,11 +1116,13 @@
     "refines": [
       {
         "unit": "Effie: Army of One",
-        "weapon": "Effie's Lance"
+        "weapon": "Effie's Lance",
+        "new": true
       },
       {
         "unit": "Rhajat: Black Magician",
-        "weapon": "Obsessive Curse"
+        "weapon": "Obsessive Curse",
+        "new": true
       },
       {
         "unit": "Sigurd: Holy Knight",
@@ -831,11 +1148,13 @@
     "refines": [
       {
         "unit": "Fae: Divine Dragon",
-        "weapon": "Eternal Breath"
+        "weapon": "Eternal Breath",
+        "new": true
       },
       {
         "unit": "Elise: Budding Flower",
-        "weapon": "Elise's Staff"
+        "weapon": "Elise's Staff",
+        "new": true
       },
       {
         "unit": "Valter: Dark Moonstone",
@@ -853,15 +1172,18 @@
     "refines": [
       {
         "unit": "Oliver: Admirer of Beauty",
-        "weapon": "Tome of Favors"
+        "weapon": "Tome of Favors",
+        "new": true
       },
       {
         "unit": "Nowi: Eternal Youth",
-        "weapon": "Purifying Breath"
+        "weapon": "Purifying Breath",
+        "new": true
       },
       {
         "unit": "Mist: Helpful Sister",
-        "weapon": "Elena's Staff"
+        "weapon": "Elena's Staff",
+        "new": true
       },
       {
         "unit": "Chrom: Knight Exalt",
@@ -887,11 +1209,13 @@
     "refines": [
       {
         "unit": "Arden: Strong and Tough",
-        "weapon": "Arden's Blade"
+        "weapon": "Arden's Blade",
+        "new": true
       },
       {
         "unit": "Genny: Endearing Ally",
-        "weapon": "Springtime Staff"
+        "weapon": "Springtime Staff",
+        "new": true
       },
       {
         "unit": "Lewyn: Guiding Breeze",
@@ -909,7 +1233,8 @@
     "refines": [
       {
         "unit": "Nina: Eye Spy",
-        "weapon": "Spy-Song Bow"
+        "weapon": "Spy-Song Bow",
+        "new": true
       },
       {
         "unit": "Joshua: Tempest King",
@@ -973,11 +1298,13 @@
     "refines": [
       {
         "unit": "Marisa: Crimson Flash",
-        "weapon": "Shamshir"
+        "weapon": "Shamshir",
+        "new": true
       },
       {
         "unit": "Sumia: Maid of Flowers",
-        "weapon": "Flower Lance"
+        "weapon": "Flower Lance",
+        "new": true
       },
       {
         "unit": "Morgan: Lad from Afar",
@@ -1083,7 +1410,8 @@
     "refines": [
       {
         "unit": "Gerome: Masked Rider",
-        "weapon": "Masking Axe"
+        "weapon": "Masking Axe",
+        "new": true
       },
       {
         "unit": "Fjorm: Princess of Ice",
@@ -1133,11 +1461,13 @@
     "refines": [
       {
         "unit": "Finn: Lance of Legend",
-        "weapon": "Loyalty Spear"
+        "weapon": "Loyalty Spear",
+        "new": true
       },
       {
         "unit": "Maribelle: Dire Damsel",
-        "weapon": "Punishment Staff"
+        "weapon": "Punishment Staff",
+        "new": true
       },
       {
         "unit": "Ares: Black Knight",
@@ -1171,7 +1501,8 @@
     "refines": [
       {
         "unit": "Kana: Dragon Spawn",
-        "weapon": "Dusk Dragonstone"
+        "weapon": "Dusk Dragonstone",
+        "new": true
       },
       {
         "unit": "Alm: Imperial Ascent",
@@ -1225,7 +1556,8 @@
     "refines": [
       {
         "unit": "Soleil: Adorable Adorer",
-        "weapon": "Soleil's Shine"
+        "weapon": "Soleil's Shine",
+        "new": true
       },
       {
         "unit": "Laevatein: Searing Steel",
@@ -1251,11 +1583,13 @@
     "refines": [
       {
         "unit": "Linus: Mad Dog",
-        "weapon": "Fanged Basilikos"
+        "weapon": "Fanged Basilikos",
+        "new": true
       },
       {
         "unit": "Kaze: Easygoing Ninja",
-        "weapon": "Kaze's Needle"
+        "weapon": "Kaze's Needle",
+        "new": true
       },
       {
         "unit": "Marth: Hero-King",
@@ -1305,7 +1639,8 @@
     "refines": [
       {
         "unit": "Libra: Fetching Friar",
-        "weapon": "Inviolable Axe"
+        "weapon": "Inviolable Axe",
+        "new": true
       },
       {
         "unit": "Tiki: Beachside Scion",
@@ -1331,11 +1666,13 @@
     "refines": [
       {
         "unit": "Canas: Wisdom Seeker",
-        "weapon": "Ancient Codex"
+        "weapon": "Ancient Codex",
+        "new": true
       },
       {
         "unit": "Silas: Loyal Knight",
-        "weapon": "Sworn Lance"
+        "weapon": "Sworn Lance",
+        "new": true
       },
       {
         "unit": "Eirika: Graceful Resolve",
@@ -1381,15 +1718,18 @@
     "refines": [
       {
         "unit": "Lugh: Anima Child",
-        "weapon": "Tome of Reason"
+        "weapon": "Tome of Reason",
+        "new": true
       },
       {
         "unit": "Jamke: Prince of Verdane",
-        "weapon": "Bow of Verdane"
+        "weapon": "Bow of Verdane",
+        "new": true
       },
       {
         "unit": "Legault: The Hurricane",
-        "weapon": "Hurricane Dagger"
+        "weapon": "Hurricane Dagger",
+        "new": true
       },
       {
         "unit": "Hríd: Icy Blade",
@@ -1431,15 +1771,18 @@
     "refines": [
       {
         "unit": "Shigure: Uplifting Artist",
-        "weapon": "Azure Lance"
+        "weapon": "Azure Lance",
+        "new": true
       },
       {
         "unit": "Sue: Doe of the Plains",
-        "weapon": "Quick Mulagir"
+        "weapon": "Quick Mulagir",
+        "new": true
       },
       {
         "unit": "Mikoto: Caring Mother",
-        "weapon": "Doting Staff"
+        "weapon": "Doting Staff",
+        "new": true
       },
       {
         "unit": "Gunnthrá: Year's First Dream",
@@ -1496,7 +1839,8 @@
     "refines": [
       {
         "unit": "Thea: Stormy Flier",
-        "weapon": "Icy Maltet"
+        "weapon": "Icy Maltet",
+        "new": true
       },
       {
         "unit": "Gharnef: Dark Pontifex",
@@ -1561,7 +1905,8 @@
     "refines": [
       {
         "unit": "Kjelle: Fair Fighter",
-        "weapon": "Heartbeat Lance"
+        "weapon": "Heartbeat Lance",
+        "new": true
       },
       {
         "unit": "Roy: Blazing Lion",
@@ -1600,7 +1945,8 @@
     "refines": [
       {
         "unit": "Rutger: Lone Swordsman",
-        "weapon": "Wanderer Blade"
+        "weapon": "Wanderer Blade",
+        "new": true
       },
       {
         "unit": "Keaton: Lupine Collector",
@@ -1650,7 +1996,8 @@
     "refines": [
       {
         "unit": "Haar: Black Tempest",
-        "weapon": "Tempest's Claw"
+        "weapon": "Tempest's Claw",
+        "new": true
       },
       {
         "unit": "Sothis: Girl on the Throne",
@@ -1726,11 +2073,13 @@
     "refines": [
       {
         "unit": "Cynthia: Hero Chaser",
-        "weapon": "Lance of Heroics"
+        "weapon": "Lance of Heroics",
+        "new": true
       },
       {
         "unit": "Python: Apathetic Archer",
-        "weapon": "Snide Bow"
+        "weapon": "Snide Bow",
+        "new": true
       },
       {
         "unit": "Hector: Dressed-Up Duo",
@@ -1776,7 +2125,8 @@
     "refines": [
       {
         "unit": "Hubert: Sinister Servant",
-        "weapon": "Retainer's Report"
+        "weapon": "Retainer's Report",
+        "new": true
       },
       {
         "unit": "Nah: Little Miss",
@@ -1852,11 +2202,13 @@
     "refines": [
       {
         "unit": "Sigrun: Loyal Protector",
-        "weapon": "Command Lance"
+        "weapon": "Command Lance",
+        "new": true
       },
       {
         "unit": "Norne: The Volunteer",
-        "weapon": "Volunteer Bow"
+        "weapon": "Volunteer Bow",
+        "new": true
       },
       {
         "unit": "Catria: Mild Middle Sister",
@@ -1952,15 +2304,18 @@
     "refines": [
       {
         "unit": "Bantu: Tiki's Guardian",
-        "weapon": "Wizened Breath"
+        "weapon": "Wizened Breath",
+        "new": true
       },
       {
         "unit": "Conrad: Masked Knight",
-        "weapon": "Masked Lance"
+        "weapon": "Masked Lance",
+        "new": true
       },
       {
         "unit": "Silque: Adherent of Mila",
-        "weapon": "Staff of Lilies"
+        "weapon": "Staff of Lilies",
+        "new": true
       },
       {
         "unit": "Alfonse: Askran Duo",
@@ -1978,19 +2333,23 @@
     "refines": [
       {
         "unit": "Eyvel: Mistress of Fiana",
-        "weapon": "Freeblade's Edge"
+        "weapon": "Freeblade's Edge",
+        "new": true
       },
       {
         "unit": "Ewan: Eager Student",
-        "weapon": "Pupil's Tome"
+        "weapon": "Pupil's Tome",
+        "new": true
       },
       {
         "unit": "Valbar: Open and Honest",
-        "weapon": "Valbar's Lance"
+        "weapon": "Valbar's Lance",
+        "new": true
       },
       {
         "unit": "Cormag: Aloof Lanceman",
-        "weapon": "Revenger Lance"
+        "weapon": "Revenger Lance",
+        "new": true
       },
       {
         "unit": "Líf: Lethal Swordsman",
@@ -2028,7 +2387,8 @@
     "refines": [
       {
         "unit": "Tanya: Dagdar's Kid",
-        "weapon": "Violdrake Bow"
+        "weapon": "Violdrake Bow",
+        "new": true
       },
       {
         "unit": "Igrene: Nabata Protector",
@@ -2054,11 +2414,13 @@
     "refines": [
       {
         "unit": "Gerik: Desert Tiger",
-        "weapon": "Desert-Tiger Axe"
+        "weapon": "Desert-Tiger Axe",
+        "new": true
       },
       {
         "unit": "Ross: His Father's Son",
-        "weapon": "Father's-Son Axe"
+        "weapon": "Father's-Son Axe",
+        "new": true
       },
       {
         "unit": "Kempf: Conniving General",
@@ -2104,11 +2466,13 @@
     "refines": [
       {
         "unit": "Travant: King of Thracia",
-        "weapon": "Thracia Kinglance"
+        "weapon": "Thracia Kinglance",
+        "new": true
       },
       {
         "unit": "Echidna: Unyielding Idealist",
-        "weapon": "Western Axe"
+        "weapon": "Western Axe",
+        "new": true
       },
       {
         "unit": "Seliph: Scion of Light",
@@ -2204,11 +2568,13 @@
     "refines": [
       {
         "unit": "Heath: Wandering Knight",
-        "weapon": "Hyperion Lance"
+        "weapon": "Hyperion Lance",
+        "new": true
       },
       {
         "unit": "Chad: Lycian Wildcat",
-        "weapon": "Wildcat Dagger"
+        "weapon": "Wildcat Dagger",
+        "new": true
       },
       {
         "unit": "Larcei: Keen Kin",
@@ -2230,11 +2596,13 @@
     "refines": [
       {
         "unit": "Marth: Legacied Hero",
-        "weapon": "Brilliant Rapier"
+        "weapon": "Brilliant Rapier",
+        "new": true
       },
       {
         "unit": "Flame Emperor: Bringer of War",
-        "weapon": "Flame Battleaxe"
+        "weapon": "Flame Battleaxe",
+        "new": true
       },
       {
         "unit": "Plumeria: Lewd Dream",
@@ -2280,7 +2648,8 @@
     "refines": [
       {
         "unit": "Rath: Wolf of Sacae",
-        "weapon": "Sacaen-Wolf Bow"
+        "weapon": "Sacaen-Wolf Bow",
+        "new": true
       },
       {
         "unit": "Shannan: Wielder of Astra",
@@ -2306,7 +2675,8 @@
     "refines": [
       {
         "unit": "Ferdinand: Noblest of Nobles",
-        "weapon": "Stoutheart Lance"
+        "weapon": "Stoutheart Lance",
+        "new": true
       },
       {
         "unit": "Lilina: Firelight Leader",
@@ -2356,7 +2726,8 @@
     "refines": [
       {
         "unit": "Fiora: Airborne Warrior",
-        "weapon": "Airborne Spear"
+        "weapon": "Airborne Spear",
+        "new": true
       },
       {
         "unit": "Reginn: Bearing Hope",
@@ -2406,7 +2777,8 @@
     "refines": [
       {
         "unit": "Midori: Reliable Chemist",
-        "weapon": "Lucky Bow"
+        "weapon": "Lucky Bow",
+        "new": true
       },
       {
         "unit": "Seiros: Saint of Legend",
@@ -2532,7 +2904,8 @@
     "refines": [
       {
         "unit": "Julian: Tender Thief",
-        "weapon": "Thief's Honesty"
+        "weapon": "Thief's Honesty",
+        "new": true
       },
       {
         "unit": "Ike: Zeal Unleashed",
@@ -2558,11 +2931,13 @@
     "refines": [
       {
         "unit": "Galle: Azure Rider",
-        "weapon": "Wyvern Lance"
+        "weapon": "Wyvern Lance",
+        "new": true
       },
       {
         "unit": "Mustafa: Plegian Champion",
-        "weapon": "Plegian War Axe"
+        "weapon": "Plegian War Axe",
+        "new": true
       },
       {
         "unit": "Kris: Unknown Hero",
@@ -2608,11 +2983,13 @@
     "refines": [
       {
         "unit": "Gatrie: Armored Amour",
-        "weapon": "Mercenary Lance"
+        "weapon": "Mercenary Lance",
+        "new": true
       },
       {
         "unit": "Caellach: Tiger Eye",
-        "weapon": "Tiger-Eye Axe"
+        "weapon": "Tiger-Eye Axe",
+        "new": true
       },
       {
         "unit": "Byleth: Fell Star's Duo",
@@ -2708,11 +3085,13 @@
     "refines": [
       {
         "unit": "Melady: Crimson Rider",
-        "weapon": "Crimson Lance"
+        "weapon": "Crimson Lance",
+        "new": true
       },
       {
         "unit": "Ilyana: Hungering Mage",
-        "weapon": "Craver's Tome"
+        "weapon": "Craver's Tome",
+        "new": true
       },
       {
         "unit": "Veld: Manfroy's Rock",
@@ -2734,7 +3113,8 @@
     "refines": [
       {
         "unit": "Díthorba: Cutting Knight",
-        "weapon": "Heavenly Icicle"
+        "weapon": "Heavenly Icicle",
+        "new": true
       },
       {
         "unit": "Guinivere: Princess of Bern",
@@ -2784,7 +3164,8 @@
     "refines": [
       {
         "unit": "Merlinus: Pherae's Clerk",
-        "weapon": "Convoy Dagger"
+        "weapon": "Convoy Dagger",
+        "new": true
       },
       {
         "unit": "Catherine: Thunder Knight",
@@ -2810,7 +3191,8 @@
     "refines": [
       {
         "unit": "Sonia: Inhuman Beauty",
-        "weapon": "Fimbulvetr Morn"
+        "weapon": "Fimbulvetr Morn",
+        "new": true
       },
       {
         "unit": "Ronan: Villager of Iz",
@@ -2860,11 +3242,13 @@
     "refines": [
       {
         "unit": "Annand: Knight-Defender",
-        "weapon": "Aerial Longsword"
+        "weapon": "Aerial Longsword",
+        "new": true
       },
       {
         "unit": "Knoll: Darkness Watcher",
-        "weapon": "Dark Monograph"
+        "weapon": "Dark Monograph",
+        "new": true
       },
       {
         "unit": "Tiki: Harmonic Hope",
@@ -2960,15 +3344,18 @@
     "refines": [
       {
         "unit": "Miranda: Willful Princess",
-        "weapon": "Tome of Fury"
+        "weapon": "Tome of Fury",
+        "new": true
       },
       {
         "unit": "Fernand: Traitorous Knight",
-        "weapon": "Proud Spear"
+        "weapon": "Proud Spear",
+        "new": true
       },
       {
         "unit": "Dedue: Dimitri's Vassal",
-        "weapon": "Taciturn Axe"
+        "weapon": "Taciturn Axe",
+        "new": true
       },
       {
         "unit": "Erinys: Earnest Knight",
@@ -2986,11 +3373,13 @@
     "refines": [
       {
         "unit": "Arete: Requiem's Beauty",
-        "weapon": "Tome of Grief"
+        "weapon": "Tome of Grief",
+        "new": true
       },
       {
         "unit": "Louise: Lady of Violets",
-        "weapon": "Noble Bow"
+        "weapon": "Noble Bow",
+        "new": true
       },
       {
         "unit": "Morgan: Fated Darkness",
@@ -3036,11 +3425,13 @@
     "refines": [
       {
         "unit": "Erk: Studious Mage",
-        "weapon": "General-to-Be"
+        "weapon": "General-to-Be",
+        "new": true
       },
       {
         "unit": "Pelleas: Ashnard's Orphan",
-        "weapon": "Vision of Daein"
+        "weapon": "Vision of Daein",
+        "new": true
       },
       {
         "unit": "Palla: Kind Eldest Sister",
@@ -3062,11 +3453,13 @@
     "refines": [
       {
         "unit": "Aelfric: Custodian Monk",
-        "weapon": "Cardinal's Tome"
+        "weapon": "Cardinal's Tome",
+        "new": true
       },
       {
         "unit": "Luthier: Odd Wayfarer",
-        "weapon": "Recluse's Tome"
+        "weapon": "Recluse's Tome",
+        "new": true
       },
       {
         "unit": "Nanna: Beloved Princess",
@@ -3112,7 +3505,8 @@
     "refines": [
       {
         "unit": "Sedgar: Coyote's Dutiful",
-        "weapon": "Howling Bow"
+        "weapon": "Howling Bow",
+        "new": true
       },
       {
         "unit": "Nyx: Rulebreaker Mage",
@@ -3138,7 +3532,8 @@
     "refines": [
       {
         "unit": "Bertram: Dread Cavalier",
-        "weapon": "Clouded Blade"
+        "weapon": "Clouded Blade",
+        "new": true
       },
       {
         "unit": "Robin: Exalt's Deliverer",
@@ -3188,7 +3583,8 @@
     "refines": [
       {
         "unit": "Tatiana: Devoted Saint",
-        "weapon": "Saintship Tome"
+        "weapon": "Saintship Tome",
+        "new": true
       },
       {
         "unit": "Yen'fay: Blade Legend",
@@ -3238,7 +3634,8 @@
     "refines": [
       {
         "unit": "Benny: Sensitive Soul",
-        "weapon": "Soulful Lance"
+        "weapon": "Soulful Lance",
+        "new": true
       },
       {
         "unit": "Constance: Fallen Noble",
@@ -3314,11 +3711,13 @@
     "refines": [
       {
         "unit": "Balthus: King of Grappling",
-        "weapon": "Grappler's Axe"
+        "weapon": "Grappler's Axe",
+        "new": true
       },
       {
         "unit": "Gonzalez: Kindly Bandit",
-        "weapon": "Altruist's Axe"
+        "weapon": "Altruist's Axe",
+        "new": true
       },
       {
         "unit": "Severa: Bitter Blossom",
@@ -3364,11 +3763,13 @@
     "refines": [
       {
         "unit": "Salem: Dark Sage",
-        "weapon": "Dark Faith"
+        "weapon": "Dark Faith",
+        "new": true
       },
       {
         "unit": "Vyland: Coyote's Justice",
-        "weapon": "Catalyst Axe"
+        "weapon": "Catalyst Axe",
+        "new": true
       },
       {
         "unit": "Volke: Man of Mysteries",
@@ -3414,7 +3815,8 @@
     "refines": [
       {
         "unit": "Roshea: Coyote's Faithful",
-        "weapon": "Rearguard Lance"
+        "weapon": "Rearguard Lance",
+        "new": true
       },
       {
         "unit": "Flavia: Feroxi East-Khan",
@@ -3464,7 +3866,8 @@
     "refines": [
       {
         "unit": "Tanith: Bright Blade",
-        "weapon": "Sonic Sword"
+        "weapon": "Sonic Sword",
+        "new": true
       },
       {
         "unit": "Priam: Radiant Hero",
@@ -3490,15 +3893,18 @@
     "refines": [
       {
         "unit": "Marcia: Petulant Knight",
-        "weapon": "Petulant Lance"
+        "weapon": "Petulant Lance",
+        "new": true
       },
       {
         "unit": "Rennac: Rich \"Merchant\"",
-        "weapon": "Thief's Dagger"
+        "weapon": "Thief's Dagger",
+        "new": true
       },
       {
         "unit": "Niime: Mountain Hermit",
-        "weapon": "Darkness Tome"
+        "weapon": "Darkness Tome",
+        "new": true
       },
       {
         "unit": "Eirika: Twin Refulgence",
@@ -3540,7 +3946,8 @@
     "refines": [
       {
         "unit": "Miriel: Rapier Intellect",
-        "weapon": "Clever Notations"
+        "weapon": "Clever Notations",
+        "new": true
       },
       {
         "unit": "Neimi: Tearful Archer",
@@ -3566,11 +3973,13 @@
     "refines": [
       {
         "unit": "Basilio: Feroxi West-Khan",
-        "weapon": "Hero's Greataxe"
+        "weapon": "Hero's Greataxe",
+        "new": true
       },
       {
         "unit": "Brigand Boss: Known Criminal",
-        "weapon": "Axe of Troubles"
+        "weapon": "Axe of Troubles",
+        "new": true
       },
       {
         "unit": "Shanna: Bridal Novice",
@@ -3616,7 +4025,8 @@
     "refines": [
       {
         "unit": "Colm: Capable Thief",
-        "weapon": "Lark Dagger"
+        "weapon": "Lark Dagger",
+        "new": true
       },
       {
         "unit": "Mareeta: Astra Awakened",
@@ -3692,11 +4102,13 @@
     "refines": [
       {
         "unit": "Galzus: Dark Blade of Od",
-        "weapon": "Isaach's Brand"
+        "weapon": "Isaach's Brand",
+        "new": true
       },
       {
         "unit": "Cath: Master Thief",
-        "weapon": "Master Dagger"
+        "weapon": "Master Dagger",
+        "new": true
       },
       {
         "unit": "Holst: Hero of Leicester",
@@ -3742,15 +4154,18 @@
     "refines": [
       {
         "unit": "Karin: Driven Knight",
-        "weapon": "Learner's Lance"
+        "weapon": "Learner's Lance",
+        "new": true
       },
       {
         "unit": "Cervantes: Invincible General",
-        "weapon": "Hirsute Lance"
+        "weapon": "Hirsute Lance",
+        "new": true
       },
       {
         "unit": "Arthur: Furious Mage",
-        "weapon": "Storm Doctrine"
+        "weapon": "Storm Doctrine",
+        "new": true
       },
       {
         "unit": "Lilith: Silent Broodling",
@@ -3792,7 +4207,8 @@
     "refines": [
       {
         "unit": "Matthis: Brother to Lena",
-        "weapon": "Caring Lance"
+        "weapon": "Caring Lance",
+        "new": true
       },
       {
         "unit": "Freyr: Estival Dreams",

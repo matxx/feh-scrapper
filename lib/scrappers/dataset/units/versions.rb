@@ -8,7 +8,7 @@ module Scrappers
       module Versions
         def fill_units_with_versions
           all_units.each do |unit|
-            f_unit = fandom_unit(unit)
+            f_unit = asset_unit(unit)
             if f_unit['ReleaseDate'].blank?
               errors[:units_without_release_date] << unit[:wikiname] unless f_unit['Properties']&.include?('enemy')
               next

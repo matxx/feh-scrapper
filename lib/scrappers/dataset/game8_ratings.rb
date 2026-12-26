@@ -105,8 +105,8 @@ module Scrappers
       def retrieve_game8_skill_ratings
         f_skills_by_cat = skills.relevant_skills_without_refine.group_by { |s| s[:category] }
         f_skill_by_cat_and_name =
-          f_skills_by_cat.transform_values { |list| list.index_by { |s| skills.fandom_skill(s)['Name'] } }
-        f_seals_by_name = skills.all_seals.index_by { |s| skills.fandom_skill(s)['Name'] }
+          f_skills_by_cat.transform_values { |list| list.index_by { |s| skills.asset_skill(s)['Name'] } }
+        f_seals_by_name = skills.all_seals.index_by { |s| skills.asset_skill(s)['Name'] }
 
         missing_categories = CATEGORY_GAME8_TO_FANDOM.values - f_skill_by_cat_and_name.keys
         errors[:missing_categories] << missing_categories if missing_categories.any?
@@ -178,7 +178,7 @@ module Scrappers
       }.freeze
 
       def retrieve_game8_unit_ratings
-        unit_names = fandom.all_units_by_pagename.keys
+        unit_names = feh_assets.all_units_by_pagename.keys
 
         game8.all_units.each do |g_unit|
           g_full_name = "#{g_unit['name']}: #{g_unit['title']}"
@@ -249,7 +249,7 @@ module Scrappers
       end
 
       def skill_id_bis(name)
-        fandom.all_skills_by_wikiname[name]['TagID']
+        feh_assets.all_skills_by_wikiname[name]['TagID']
       end
 
       def store_skill(id, g_skill, with_rating: true)
@@ -279,7 +279,7 @@ module Scrappers
       end
 
       def unit_id(name)
-        fandom.all_units_by_pagename[name]['TagID']
+        feh_assets.all_units_by_pagename[name]['TagID']
       end
 
       def store_unit(id, g_unit)

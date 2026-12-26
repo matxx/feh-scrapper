@@ -80,9 +80,9 @@ module Scrappers
 
         def custom_skills_owners(suffix = nil)
           [
-            [SKILL_CAT_DUO, fandom.all_duo_heroes, 'DuoSkill'],
-            [SKILL_CAT_HARMONIZED, fandom.all_harmonized_heroes, 'HarmonizedSkill'],
-            [SKILL_CAT_EMBLEM, fandom.all_emblem_heroes, 'Effect'],
+            [SKILL_CAT_DUO, feh_assets.all_duo_heroes, 'DuoSkill'],
+            [SKILL_CAT_HARMONIZED, feh_assets.all_harmonized_heroes, 'HarmonizedSkill'],
+            [SKILL_CAT_EMBLEM, feh_assets.all_emblem_heroes, 'Effect'],
           ].flat_map do |category, heroes, desc_key|
             error_key = [category, 'skill_without_owner', suffix].compact.join('_').to_sym
             custom_skill_owners(heroes, error_key).map do |hero, owner|
@@ -108,13 +108,13 @@ module Scrappers
             tier: 1,
 
             # addition_date: owner['AdditionDate'],
-            release_date:  units.fandom_unit(owner)['ReleaseDate'],
+            release_date:  units.asset_unit(owner)['ReleaseDate'],
             version:       owner[:version],
           }
         end
 
         def skill_as_json(skill)
-          f_skill = fandom_skill(skill)
+          f_skill = asset_skill(skill)
           category = skill[:category]
 
           tier = skill[:tier]
@@ -129,9 +129,7 @@ module Scrappers
           constants[:skills_max_might] = might if might && constants[:skills_max_might] < might
           constants[:skills_max_range] = range if range && constants[:skills_max_range] < range
 
-          # filled from the previous export (manually verified)
-          # (cf. `fill_skills_with_release_dates`)
-          # addition_date = skill[:addition_date]
+          # filled from the updates (cf. `fill_skills_with_updates`)
           release_date  = skill[:release_date]
           version       = skill[:version]
 
@@ -148,9 +146,13 @@ module Scrappers
             if unit.nil?
               errors[:owner_not_found] << first_owner_detail['WikiName']
             else
-              # addition_date = unit['AdditionDate']
-              release_date  = units.fandom_unit(unit)['ReleaseDate']
-              version       = unit[:version]
+              release_date  = first_owner_detail['additionDate']
+              version       =
+                if release_date == units.asset_unit(unit)['ReleaseDate']
+                  unit[:version]
+                else
+                  version_for_date(release_date)
+                end
             end
           elsif category != SKILL_CAT_SACRED_SEAL
             data =
@@ -230,7 +232,7 @@ module Scrappers
             might:,
 
             has_refine: true_or_nil(skill[:refine_ids].present?),
-            refines_max_sp: skill[:refine_ids]&.map { |id| fandom_skill(all_skills_by_tag_id[id])['SP'].to_i }&.max,
+            refines_max_sp: skill[:refine_ids]&.map { |id| asset_skill(all_skills_by_tag_id[id])['SP'].to_i }&.max,
             refine_kind:,
 
             cd:,
@@ -309,14 +311,14 @@ module Scrappers
         end
 
         def skill_description_as_json(skill)
-          full = sanitize_description(fandom_skill(skill)['Description'])
+          full = sanitize_description(asset_skill(skill)['Description'])
           return if full.nil?
 
           parts = full.split('<br><br>【')
           base = parts[0].presence
           base_keywords = parts[1..].map { |l| "【#{l}" }.presence
 
-          if (upgrade = fandom.all_weapon_upgrades_by_wikiname[skill[:wikiname]])
+          if (upgrade = feh_assets.all_weapon_upgrades_by_wikiname[skill[:wikiname]])
             base_desc = sanitize_description(upgrade['BaseDesc'])
             base_parts = base_desc.split('<br><br>【')
             base = base_parts[0].presence
@@ -434,7 +436,7 @@ module Scrappers
         end
 
         def units_skills_as_json
-          fandom.all_unit_skills.map { |unit_skill| unit_skill_as_json(unit_skill) }.compact +
+          feh_assets.all_unit_skills.map { |unit_skill| unit_skill_as_json(unit_skill) }.compact +
             custom_skills_owners(:forth).map do |category, _hero, owner, _desc|
               custom_unit_skill_as_json(owner[:id], custom_id(category, owner))
             end
@@ -455,9 +457,9 @@ module Scrappers
           end
           return unless relevant_skill?(skill)
 
-          # by default, fandom fills `additionDate` with the unit release date
+          # by default, `additionDate` is filled with the unit release date
           addition_date = unit_skill['additionDate'].presence
-          release_date = units.fandom_unit(unit)['ReleaseDate'].presence
+          release_date = units.asset_unit(unit)['ReleaseDate'].presence
           addition_date = nil if addition_date && addition_date.to_date == release_date&.to_date
 
           {
