@@ -118,4 +118,86 @@ RSpec.describe Scrappers::FehAssets do
 
     expect { feh_assets.scrap_everything }.to raise_error(/no file found/)
   end
+
+  it 'keeps the line breaks around the lines framing a style in the descriptions' do
+    write(
+      'USEN/Message/Data',
+      [{
+        key: 'MSID_H_剣',
+        value: "$aUnit can use the\nfollowing【Style】:\n――― Wind Sword Style ―――\nUnit can attack\nfoes.\n\n" \
+               "Once per\nturn.\n――――――――――\nGrants\nAtk+5.\n\n【Style】\nChange\nStyle.",
+      }],
+    )
+    feh_assets.scrap_everything
+
+    expect(feh_assets.all_skills.first['Description']).to eq(
+      'Unit can use the following【Style】:<br>――― Wind Sword Style ―――<br>Unit can attack foes.<br><br>' \
+      'Once per turn.<br>――――――――――<br>Grants Atk+5.<br><br>【Style】<br>Change Style.',
+    )
+  end
+
+  it 'keeps the line breaks of the lists in the descriptions' do
+    write(
+      'USEN/Message/Data',
+      [{
+        key: 'MSID_H_剣',
+        value: "If both conditions\nare met:\n  - Unit's Special is\n    ready.\n  - Foe initiates\ncombat.\n" \
+               "(Once per\ncombat.)\n\nInflicts Atk-X (X = 16,\n- foe's max Special count × 2).\n(Does not stack.)",
+      }],
+    )
+    feh_assets.scrap_everything
+
+    expect(feh_assets.all_skills.first['Description']).to eq(
+      "If both conditions are met:<br>- Unit's Special is ready.<br>- Foe initiates combat.<br>(Once per combat.)" \
+      "<br><br>Inflicts Atk-X (X = 16, - foe's max Special count × 2). (Does not stack.)",
+    )
+  end
+
+  it 'does not add spaces around the keywords when a line is wrapped there' do
+    write(
+      'USEN/Message/Data',
+      [{
+        key: 'MSID_H_剣',
+        value: "$aGrants\n【Dodge】,\n【Bulwark】\nto unit\nand【Canto】\n(once).\n\n【Dodge】\nIf\n【Canto】\nis active.",
+      }],
+    )
+    feh_assets.scrap_everything
+
+    expect(feh_assets.all_skills.first['Description']).to eq(
+      'Grants【Dodge】,【Bulwark】to unit and【Canto】(once).<br><br>【Dodge】<br>If【Canto】is active.',
+    )
+  end
+
+  it 'keeps the line breaks after the first sentences of a paragraph & before the effects in the descriptions' do
+    write(
+      'USEN/Message/Data',
+      [{
+        key: 'MSID_H_剣',
+        value: "Grants Res+5.\nInflicts Atk-3. (Max 8.)\nIf unit\ninitiates combat, grants Atk+1.\nGrants\nSpd+1.\n" \
+               "Effect:【K】\n\nUnit can move. (That turn only.\nDoes not stack.)\n\n【K】\nGrants Def+1.\nGrants\nRes+1.",
+      }],
+    )
+    feh_assets.scrap_everything
+
+    expect(feh_assets.all_skills.first['Description']).to eq(
+      'Grants Res+5.<br>Inflicts Atk-3. (Max 8.)<br>If unit initiates combat, grants Atk+1. Grants Spd+1.' \
+      '<br>Effect:【K】<br><br>Unit can move. (That turn only. Does not stack.)' \
+      '<br><br>【K】<br>Grants Def+1.<br>Grants Res+1.',
+    )
+  end
+
+  it 'keeps the line break after a short line & joins the stats without spaces in the descriptions' do
+    write(
+      'USEN/Message/Data',
+      [{
+        key: 'MSID_H_剣',
+        value: "Grants bonus to unit's Atk/Spd/\nDef/Res during combat (min 1,\nmax 2).\n(For 1 turn.)",
+      }],
+    )
+    feh_assets.scrap_everything
+
+    expect(feh_assets.all_skills.first['Description']).to eq(
+      "Grants bonus to unit's Atk/Spd/Def/Res during combat (min 1, max 2).<br>(For 1 turn.)",
+    )
+  end
 end
