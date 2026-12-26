@@ -118,4 +118,21 @@ RSpec.describe Scrappers::FehAssets do
 
     expect { feh_assets.scrap_everything }.to raise_error(/no file found/)
   end
+
+  it 'keeps the line breaks around the lines framing a style in the descriptions' do
+    write(
+      'USEN/Message/Data',
+      [{
+        key: 'MSID_H_剣',
+        value: "$aUnit can use the\nfollowing【Style】:\n――― Wind Sword Style ―――\nUnit can attack\nfoes.\n\n" \
+               "Once per\nturn.\n――――――――――\nGrants\nAtk+5.\n\n【Style】\nChange\nStyle.",
+      }],
+    )
+    feh_assets.scrap_everything
+
+    expect(feh_assets.all_skills.first['Description']).to eq(
+      'Unit can use the following【Style】:<br>――― Wind Sword Style ―――<br>Unit can attack foes.<br><br>' \
+      'Once per turn.<br>――――――――――<br>Grants Atk+5.<br><br>【Style】<br>Change Style.',
+    )
+  end
 end

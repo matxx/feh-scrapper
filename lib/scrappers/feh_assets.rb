@@ -66,6 +66,10 @@ module Scrappers
       'Red Beast', 'Blue Beast', 'Green Beast', 'Colorless Beast',
     ].freeze
 
+    # the line breaks before & after a line framing a style in a description
+    # (ex: "――――― Wind Sword Style ―――――", "―――――――――――――")
+    STYLE_FRAME_LINE_BREAK = /\n(?=――)|(?<=――)\n/
+
     ELEMENTS = [nil, 'Fire', 'Water', 'Wind', 'Earth', 'Light', 'Dark', 'Astra', 'Anima'].freeze
     MYTHIC_ELEMENTS = ['Light', 'Dark', 'Astra', 'Anima'].freeze
 
@@ -241,7 +245,9 @@ module Scrappers
     end
 
     # the wiki format of a description: paragraphs separated by "<br><br>", the line breaks are removed
-    # (except after the name of a keyword, at the start of its definition: "【Canto (２)】<br>After an attack...")
+    # except:
+    # - after the name of a keyword, at the start of its definition: "【Canto (２)】<br>After an attack..."
+    # - around the lines framing a style: "...【Style】:<br>――― Wind Sword Style ―――<br>Unit can...<br>――――――<br>..."
     def description(key)
       text = message(key)
       return if text.nil?
@@ -251,7 +257,12 @@ module Scrappers
         .tr('’', "'")
         .gsub(/(?<=[a-z]-)\n(?=[a-z])/, '') # ex: "area-of-\neffect"
         .split(/\n{2,}/)
-        .map { |paragraph| paragraph.sub(/\A(【[^】]*】)\n/, '\\1<br>').gsub("\n", ' ') }
+        .map do |paragraph|
+          paragraph
+            .sub(/\A(【[^】]*】)\n/, '\\1<br>')
+            .gsub(STYLE_FRAME_LINE_BREAK, '<br>')
+            .gsub("\n", ' ')
+        end
         .join('<br><br>')
     end
 
