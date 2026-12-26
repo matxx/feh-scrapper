@@ -6,8 +6,8 @@
 #
 # Reads the "What's in Store for the X.Y.0 Update" notification of each version (official site when it still has
 # it, else the wiki) and writes its entry in db/updates.json:
-#   { version, date, refines: [{ unit, weapon }], remixes: [{ unit, skills }] }
-# - refines: the weapons refined by the update, and the new character-specific weapons
+#   { version, date, refines: [{ unit, weapon, new }], remixes: [{ unit, skills }] }
+# - refines: the weapons refined by the update, and the new character-specific weapons (with `new: true`)
 # - remixes: the skills (not weapons) added to the Legendary/Mythic/Emblem Heroes of the remixes: all the skills
 #   listed for them, not only the brand new ones (flagged as new on the page), plus the EXCEPTIONS
 # The keys of the empty lists are left out.
@@ -165,10 +165,11 @@ module UpdateNotes
     clean(text).split(/(?:,\s*(?:and\s+)?|\s+and\s+)(?=[^,:]*:)/).map(&:strip).reject(&:empty?)
   end
 
-  # { new: [[weapon, units]], refine: [[weapon, units]], unparsed: [section header] }
+  # { new: [[weapon, units]], refine: [[weapon, units]], new_lines: [line], unparsed: [section header] }
+  # (new_lines: text about the new weapons, cf. `new_weapon?`)
   # (unparsed: weapon sections where no hero was found)
   def weapons(lines, version)
-    res = { new: [], refine: [], unparsed: [] }
+    res = { new: [], refine: [], new_lines: [], unparsed: [] }
     sections(lines).each do |sec|
       next unless sec.first.match?(/weapon|refin|stave|staff/i)
 
@@ -179,6 +180,7 @@ module UpdateNotes
         state = :refine if line.match?(/special effects|can now be (?:strengthened|upgraded)/)
         next if state.nil? || clean(line).empty? || line.include?('→') # evolutions are not refines
 
+        res[:new_lines] << clean(line) if state == :new
         found = weapon_and_units(sec, index, version)
         res[state] << found if found
       end
@@ -318,18 +320,34 @@ module UpdateNotes
     version.split('.').map(&:to_i)
   end
 
+  # only the character-specific weapons (the unknown names are kept and reported)
+  def keep_weapon?(weapon)
+    known = weapons_by_name.key?(weapon)
+    puts "  SKIP   not a character-specific weapon: #{weapon}" if known && !exclusive_weapon?(weapon)
+    !known || exclusive_weapon?(weapon)
+  end
+
+  # some new weapons are only listed with their Hero among the refined weapons, but they are announced before,
+  # alone on their line (2.2) or at the end of a sentence (2.3: "Soren: ... has a new ... skill at 5: Wind's Brand.")
+  def new_weapon?(weapon, new_lines)
+    new_lines.any? { |line| line.match?(/(?:\A|: )#{Regexp.escape(weapon)}\.?\z/) }
+  end
+
+  # `new` is only present for the new weapons
+  def refine(unit, weapon, is_new)
+    { unit:, weapon:, new: is_new || nil }.compact
+  end
+
   def entry_for(version)
     date, lines = official(version) || wiki(version)
     return if lines.nil?
 
     found = weapons(lines, version)
-    # only the character-specific weapons (the unknown names are kept and reported)
-    weapons = (found[:new] + found[:refine]).select do |weapon, _|
-      known = weapons_by_name.key?(weapon)
-      puts "  SKIP   not a character-specific weapon: #{weapon}" if known && !exclusive_weapon?(weapon)
-      !known || exclusive_weapon?(weapon)
-    end
-    refines = weapons.flat_map { |weapon, units| units.map { |unit| { unit:, weapon: } } }.uniq
+    weapons = (found[:new] + found[:refine]).select { |weapon, _| keep_weapon?(weapon) }
+    refines = weapons.flat_map do |weapon, units|
+      is_new = new_weapon?(weapon, found[:new_lines])
+      units.map { |unit| refine(unit, weapon, is_new) }
+    end.uniq
     added = Hash.new { |h, k| h[k] = [] }
     remixes(lines).each { |unit, skill| added[unit] << skill }
     EXCEPTIONS.fetch(version, []).each { |e| added[e[:unit]] += e[:skills] }
@@ -368,7 +386,7 @@ module UpdateNotes
 
       entry = found[:entry]
       puts "===== #{version} (#{entry[:date]})"
-      entry.fetch(:refines, []).each { |e| puts "  REFINE #{e[:unit]} | #{e[:weapon]}" }
+      entry.fetch(:refines, []).each { |e| puts "  #{e[:new] ? 'NEW   ' : 'REFINE'} #{e[:unit]} | #{e[:weapon]}" }
       entry.fetch(:remixes, []).each { |e| puts "  REMIX  #{e[:unit]} | #{e[:skills].join(', ')}" }
       check(entry, found[:unparsed])
       entry

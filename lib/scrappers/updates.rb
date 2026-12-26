@@ -7,8 +7,8 @@ require 'scrappers/base'
 module Scrappers
   # Refines & remixes of each version update, from db/updates.json
   # (cf. the "update-refines-and-remixes" Claude skill):
-  #   { version, date, refines: [{ unit, weapon }], remixes: [{ unit, skills }] }
-  # - refines: the weapons refined by the update, and the new character-specific weapons
+  #   { version, date, refines: [{ unit, weapon, new }], remixes: [{ unit, skills }] }
+  # - refines: the weapons refined by the update, and the new character-specific weapons (`new: true`)
   # - remixes: the skills (not weapons) added to Legendary/Mythic/Emblem Heroes
   class Updates < Base
     FILE = File.expand_path('../../db/updates.json', __dir__)

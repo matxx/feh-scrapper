@@ -10,7 +10,7 @@ module Scrappers
         # (more accurate than the release date of the skill owner)
         RELEASE_DATE_VERIFIED_MANUALLY = 'manually'
 
-        # the refines of the weapons, and the skills first released in a remix, get the date of their update
+        # the new weapons, the refines, and the skills first released in a remix, get the date of their update
         # must be launched after `fill_skills_with_availabilities` (cf. `:owner_details`)
         def fill_skills_with_updates
           fill_refines_with_updates
@@ -28,7 +28,11 @@ module Scrappers
               next if unit.nil?
 
               weapon = weapon_from_update(unit, refine['weapon'], update)
-              weapon&.dig(:refine_ids)&.each { |id| fill_skill_with_update(all_skills_by_tag_id[id], update) }
+              next if weapon.nil?
+
+              # a new weapon comes with its refines, else only the refines are new
+              fill_skill_with_update(weapon, update) if refine['new']
+              weapon[:refine_ids]&.each { |id| fill_skill_with_update(all_skills_by_tag_id[id], update) }
             end
           end
         end

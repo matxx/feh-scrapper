@@ -159,7 +159,7 @@ module Scrappers
       end
 
       # date of the remix (cf. `Updates`) that added the skill to the unit, if any
-      # (not for the weapons: the updates do not tell the refined weapons from the new ones)
+      # (not for the weapons: the new ones get the date of their update in `Dataset::Skills::ReleaseDates`)
       def unit_skill_addition_date(person, skill)
         return if skill.nil? || SKILL_CATEGORIES[skill['category']] == 'weapon'
 

@@ -13,13 +13,18 @@ concerned. They are kept in `db/updates.json`, one entry per version, sorted by 
 {
   "version": "10.10",
   "date": "2026-10-06",
-  "refines": [{ "unit": "Ike: Of Radiance", "weapon": "Emblem Ragnell" }],
+  "refines": [
+    { "unit": "Mist: Helpful Sister", "weapon": "Elena's Staff", "new": true },
+    { "unit": "Ike: Of Radiance", "weapon": "Emblem Ragnell" }
+  ],
   "remixes": [{ "unit": "Ike: Of Radiance", "skills": ["Great Aether E", "Patience"] }]
 }
 ```
 
 - `refines`: every character-specific weapon (PRF) of the update, one entry per weapon and unit: the refined
   weapons and the new character-specific weapons ("can now learn these new character-specific weapon skills").
+  `"new": true` marks the new character-specific weapons: the weapon itself gets the date of the update in the export,
+  not only its refines. The key is left out for the refined weapons, which already existed.
   The other weapons (inheritable weapons refined in 2.x, `SKIP` lines) are left out.
 - `remixes`: the skills other than weapons added to the Legendary/Mythic/Emblem Heroes of the "New skills have been
   added for …" (or "are being added for …") sections: **all** the skills listed for each Hero, not only the brand new ones (flagged as new on the
