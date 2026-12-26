@@ -47,5 +47,31 @@ RSpec.describe Scrappers::Dataset::Skills do
       expect(skills.all_skills_by_wikiname['Sword SKILL1']).to include(dated)
       expect(skills.all_skills_by_wikiname['Sword']).to include(dated)
     end
+
+    context 'with an inheritable skill' do
+      let(:update) { { 'version' => '5.0', 'date' => '2020-12-08', 'inheritables' => [row] } }
+      let(:row) { { 'skill' => 'Sword' } }
+
+      it 'only gives the date of the update to the refines of a refined weapon' do
+        skills.fill_skills_with_updates
+
+        expect(skills.all_skills_by_wikiname['Sword SKILL1']).to include(dated)
+        expect(skills.all_skills_by_wikiname['Sword']).not_to include(:release_date)
+      end
+
+      it 'gives the date of the update to a new skill & its refines' do
+        row['new'] = true
+        skills.fill_skills_with_updates
+
+        expect(skills.all_skills_by_wikiname.values).to all(include(dated))
+      end
+
+      it 'records the skills not found' do
+        row['skill'] = 'Unknown'
+        skills.fill_skills_with_updates
+
+        expect(errors).to eq(update_without_skill: [['5.0', nil, 'Unknown']])
+      end
+    end
   end
 end

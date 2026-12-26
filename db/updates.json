@@ -31,6 +31,228 @@
         "unit": "Jaffar: Angel of Death",
         "weapon": "Deathly Dagger"
       }
+    ],
+    "inheritables": [
+      {
+        "skill": "Slaying Edge+",
+        "new": true
+      },
+      {
+        "skill": "Slaying Lance+",
+        "new": true
+      },
+      {
+        "skill": "Slaying Axe+",
+        "new": true
+      },
+      {
+        "skill": "Slaying Bow+",
+        "new": true
+      },
+      {
+        "skill": "Armorsmasher+",
+        "new": true
+      },
+      {
+        "skill": "Slaying Spear+",
+        "new": true
+      },
+      {
+        "skill": "Slaying Hammer+",
+        "new": true
+      },
+      {
+        "skill": "Guard Bow+",
+        "new": true
+      },
+      {
+        "skill": "Keen Rauðrwolf+",
+        "new": true
+      },
+      {
+        "skill": "Keen Blárwolf+",
+        "new": true
+      },
+      {
+        "skill": "Keen Gronnwolf+",
+        "new": true
+      },
+      {
+        "skill": "Candlelight+",
+        "new": true
+      },
+      {
+        "skill": "Absorb+",
+        "new": true
+      },
+      {
+        "skill": "Fear+",
+        "new": true
+      },
+      {
+        "skill": "Slow+",
+        "new": true
+      },
+      {
+        "skill": "Gravity+",
+        "new": true
+      },
+      {
+        "skill": "Pain+",
+        "new": true
+      },
+      {
+        "skill": "Panic+",
+        "new": true
+      },
+      {
+        "skill": "Physic+",
+        "new": true
+      },
+      {
+        "skill": "Recover+",
+        "new": true
+      },
+      {
+        "skill": "Martyr+",
+        "new": true
+      },
+      {
+        "skill": "Rehabilitate+",
+        "new": true
+      },
+      {
+        "skill": "Silver Sword+"
+      },
+      {
+        "skill": "Silver Lance+"
+      },
+      {
+        "skill": "Silver Axe+"
+      },
+      {
+        "skill": "Silver Bow+"
+      },
+      {
+        "skill": "Silver Dagger+"
+      },
+      {
+        "skill": "Bolganone+"
+      },
+      {
+        "skill": "Fenrir+"
+      },
+      {
+        "skill": "Thoron+"
+      },
+      {
+        "skill": "Rexcalibur+"
+      },
+      {
+        "skill": "Wo Dao+"
+      },
+      {
+        "skill": "Zanbato+"
+      },
+      {
+        "skill": "Ridersbane+"
+      },
+      {
+        "skill": "Smoke Dagger+"
+      },
+      {
+        "skill": "Rogue Dagger+"
+      },
+      {
+        "skill": "Rauðrowl+"
+      },
+      {
+        "skill": "Blárowl+"
+      },
+      {
+        "skill": "Gronnowl+"
+      },
+      {
+        "skill": "Flametongue+"
+      },
+      {
+        "skill": "Lightning Breath+"
+      },
+      {
+        "skill": "Light Breath+"
+      },
+      {
+        "skill": "Dark Breath+"
+      },
+      {
+        "skill": "Legion's Axe+"
+      },
+      {
+        "skill": "Clarisse's Bow+"
+      },
+      {
+        "skill": "Berkut's Lance+"
+      },
+      {
+        "skill": "Carrot Lance+"
+      },
+      {
+        "skill": "Carrot Axe+"
+      },
+      {
+        "skill": "Blue Egg+"
+      },
+      {
+        "skill": "Green Egg+"
+      },
+      {
+        "skill": "First Bite+"
+      },
+      {
+        "skill": "Cupid Arrow+"
+      },
+      {
+        "skill": "Blessed Bouquet+"
+      },
+      {
+        "skill": "Deft Harpoon+"
+      },
+      {
+        "skill": "Melon Crusher+"
+      },
+      {
+        "skill": "Refreshing Bolt+"
+      },
+      {
+        "skill": "Seashell+"
+      },
+      {
+        "skill": "Lilith Floatie+"
+      },
+      {
+        "skill": "Tomato Tome+"
+      },
+      {
+        "skill": "Sealife Tome+"
+      },
+      {
+        "skill": "Hibiscus Tome+"
+      },
+      {
+        "skill": "Dancer's Fan+"
+      },
+      {
+        "skill": "Dancer's Score+"
+      },
+      {
+        "skill": "Dancer's Ring+"
+      },
+      {
+        "skill": "Monstrous Bow+"
+      },
+      {
+        "skill": "Spectral Tome+"
+      }
     ]
   },
   {

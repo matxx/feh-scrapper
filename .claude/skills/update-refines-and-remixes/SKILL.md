@@ -25,10 +25,13 @@ concerned. They are kept in `db/updates.json`, one entry per version, sorted by 
   weapons and the new character-specific weapons ("can now learn these new character-specific weapon skills").
   `"new": true` marks the new character-specific weapons: the weapon itself gets the date of the update in the export,
   not only its refines. The key is left out for the refined weapons, which already existed.
-  The other weapons (inheritable weapons refined in 2.x, `SKIP` lines) are left out.
+  The inheritable weapons of these lists (`SKIP` lines) are left out.
 - `remixes`: the skills other than weapons added to the Legendary/Mythic/Emblem Heroes of the "New skills have been
   added for …" (or "are being added for …") sections: **all** the skills listed for each Hero, not only the brand new ones (flagged as new on the
   page), since the Hero did not have them before.
+- `inheritables`: only in 2.0, `[{ "skill": "Recover+", "new": true }, { "skill": "Ridersbane+" }]`, without unit. The
+  inheritable skills added by the update (`"new": true`: the evolutions like "Slaying Edge+" and the staff skills like
+  "Recover+"), and the inheritable weapons that only got refines. The next versions do not list them.
 - Exceptions: skills added to a unit that the extraction does not find (announced in an unusual format) are listed
   in `EXCEPTIONS` (in `extract.rb`), merged into the remixes of their version. Only add one confirmed by the user or by a source, never
   deduce it from the game data (e.g. the skill slots of a unit do not tell when a skill was added):

@@ -10,6 +10,7 @@ module Scrappers
   #   { version, date, refines: [{ unit, weapon, new }], remixes: [{ unit, skills }] }
   # - refines: the weapons refined by the update, and the new character-specific weapons (`new: true`)
   # - remixes: the skills (not weapons) added to Legendary/Mythic/Emblem Heroes
+  # - inheritables: [{ skill, new }], the inheritable skills added (`new: true`) or refined by the update (2.0 only)
   class Updates < Base
     FILE = File.expand_path('../../db/updates.json', __dir__)
 

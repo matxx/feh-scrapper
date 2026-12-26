@@ -10,6 +10,7 @@
 # - refines: the weapons refined by the update, and the new character-specific weapons (with `new: true`)
 # - remixes: the skills (not weapons) added to the Legendary/Mythic/Emblem Heroes of the remixes: all the skills
 #   listed for them, not only the brand new ones (flagged as new on the page), plus the EXCEPTIONS
+# - inheritables: [{ skill, new }], the inheritable skills added (with `new: true`) or refined by the update (2.0 only)
 # The keys of the empty lists are left out.
 # The entries of the other versions are kept, sorted by version.
 # With --dry-run, prints the entries without writing the file.
@@ -41,6 +42,10 @@ module UpdateNotes
   HEROES_LINE = /\A(?:Hero(?:es)? who can learn th(?:is|ese) skills?|This skill can be learned by): *(.*)\z/
   FROM_LINE = /\A\*?\s*(.+?) \(from (.+)\)\z/ # "Weapon (from Hero)" (2.1)
   BARE_LINE = /\A\* (.+)\z/ # "* Weapon", without the heroes (2.0)
+  # last header of the "old skill, new skill" tables (2.0)
+  NEW_SKILLS_TABLE = /\A! (?:Added Skill|Skill after Refinement)\z/
+  REFINED_LIST = /\A! List of weapons that can be strengthened\z/ # "* Weapon" lines (2.0)
+  TABLE_END = '}'
   REMIX_SUFFIX = /( II|\+| E)\z/
 
   # skills added to units that the extraction does not find: { version => [{ unit:, skills: }] }
@@ -254,6 +259,26 @@ module UpdateNotes
     line.include?(NEW) || line.include?(SKILL) || line.match?(/\A(?:⟦NEW⟧)?⟦ICON:(?!Icon Class)/)
   end
 
+  # [{ skill:, new: }] for the inheritable skills of the tables of 2.0: the new ones (evolutions & staff skills), then
+  # the weapons that only got refines (the character-specific ones are in the refines, with their heroes)
+  def inheritables(lines)
+    rows = table_lines(lines, NEW_SKILLS_TABLE).flat_map { |table| table.slice_when { |line, _| line == '-' }.to_a }
+    added = rows.map { |_, skill| skill }
+    refined = table_lines(lines, REFINED_LIST).flatten.filter_map { |line| line[BARE_LINE, 1] }
+    added, refined = [added, refined].map do |names|
+      names.compact.map { |name| clean(name).sub(WEAPON_SUFFIX, '') }.uniq.reject { |name| exclusive_skill?(name) }
+    end
+
+    added.map { |skill| { skill:, new: true } } + (refined - added).map { |skill| { skill: } }
+  end
+
+  # lines of each table, from the line after the given header (and its separator) to the end of the table
+  def table_lines(lines, header)
+    lines.each_index.select { |i| lines[i].match?(header) }.map do |i|
+      lines[(i + 2)..].take_while { |line| line != TABLE_END }
+    end
+  end
+
   ##########
   # files
   ##########
@@ -306,6 +331,12 @@ module UpdateNotes
     weapons_by_name.fetch(name, []).any? { |s| s['exclusive'] }
   end
 
+  def exclusive_skill?(name)
+    @exclusive_skills ||=
+      assets('Common/SRPG/Skill').select { |s| s['exclusive'] }.to_set { |s| messages[s['name_id']] }
+    @exclusive_skills.include?(name)
+  end
+
   # heroes released before the version having the weapon
   def weapon_owners(name, version)
     tags = weapons_by_name.fetch(name, []).to_set { |s| s['id_tag'] }
@@ -354,7 +385,8 @@ module UpdateNotes
     remixes = added.map { |unit, skills| { unit:, skills: skills.uniq } }
 
     # the keys of the empty lists are left out
-    entry = { version:, date:, refines:, remixes: }.reject { |_, v| v.is_a?(Array) && v.empty? }
+    entry = { version:, date:, refines:, remixes:, inheritables: inheritables(lines) }
+    entry = entry.reject { |_, v| v.is_a?(Array) && v.empty? }
     { entry:, unparsed: found[:unparsed] }
   end
 
@@ -364,6 +396,7 @@ module UpdateNotes
     units = (refines + remixes).map { |e| e[:unit] }.uniq
     units.each { |unit| puts "  WARNING unknown unit \"#{unit}\": check the page" unless known_units.include?(unit) }
     names = refines.map { |e| e[:weapon] } + remixes.flat_map { |e| e[:skills] }
+    names += entry.fetch(:inheritables, []).map { |e| e[:skill] }
     names.uniq.each do |name|
       puts "  WARNING unknown skill \"#{name}\": check the page" unless known_skills.include?(name)
     end
@@ -388,6 +421,7 @@ module UpdateNotes
       puts "===== #{version} (#{entry[:date]})"
       entry.fetch(:refines, []).each { |e| puts "  #{e[:new] ? 'NEW   ' : 'REFINE'} #{e[:unit]} | #{e[:weapon]}" }
       entry.fetch(:remixes, []).each { |e| puts "  REMIX  #{e[:unit]} | #{e[:skills].join(', ')}" }
+      entry.fetch(:inheritables, []).each { |e| puts "  #{e[:new] ? 'NEW   ' : 'REFINE'} (inheritable) #{e[:skill]}" }
       check(entry, found[:unparsed])
       entry
     end
